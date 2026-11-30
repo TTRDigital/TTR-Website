@@ -6,16 +6,17 @@ const isDev = process.env.NODE_ENV !== "production";
 // Inline scripts are needed for Next's streamed payload and static (ISR)
 // pages, which rule out per-request nonces. Third parties are limited to
 // Google Analytics / Tag Manager, Vercel Analytics, Sanity images and the
-// Google reCAPTCHA on the lead form.
+// Google reCAPTCHA on the lead form. ttr-portal.vercel.app serves the TTR OS
+// editing bar, which only loads on draft previews (components/preview/ReviewBar.tsx).
 // If you add tags in GTM that load other scripts, add their domains here.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://*.googletagmanager.com https://va.vercel-scripts.com https://www.google.com https://www.gstatic.com https://portal.ttrdigitalmarketing.com`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://*.googletagmanager.com https://va.vercel-scripts.com https://www.google.com https://www.gstatic.com https://portal.ttrdigitalmarketing.com https://ttr-portal.vercel.app`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://cdn.sanity.io https://i.ytimg.com https://*.google-analytics.com https://*.googletagmanager.com",
+  "img-src 'self' data: blob: https://cdn.sanity.io https://ttr-portal.vercel.app https://i.ytimg.com https://*.google-analytics.com https://*.googletagmanager.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://portal.ttrdigitalmarketing.com https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://vitals.vercel-insights.com https://va.vercel-scripts.com",
-  "frame-src 'self' https://www.googletagmanager.com https://www.google.com https://recaptcha.google.com https://www.youtube-nocookie.com",
+  "connect-src 'self' https://portal.ttrdigitalmarketing.com https://ttr-portal.vercel.app https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://vitals.vercel-insights.com https://va.vercel-scripts.com",
+  "frame-src 'self' https://ttr-portal.vercel.app https://www.googletagmanager.com https://www.google.com https://recaptcha.google.com https://www.youtube-nocookie.com",
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
