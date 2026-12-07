@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ComponentType } from "react";
-import { GA_ID, GTM_ID, analyticsEnabled, flushQueuedEvents, track, type TrackEvent } from "@/lib/analytics";
+import { GA_ID, GTM_ID, analyticsEnabled, firstPhoneTap, flushQueuedEvents, track, type TrackEvent } from "@/lib/analytics";
 
 const INTERACTIONS = ["pointerdown", "keydown", "touchstart", "scroll"] as const;
 const TRACKED = new Set<string>(["click_to_call", "audit_cta_click", "generate_lead"]);
@@ -51,6 +51,8 @@ export function SiteAnalytics() {
       if (!el) return;
       const named = el.getAttribute("data-track");
       const href = el.getAttribute("href") ?? "";
+      // The conversion TTR OS counts: one per page load, alongside click_to_call.
+      if (firstPhoneTap(href)) track("phone_call_click", { page_path: window.location.pathname });
       const event = named && TRACKED.has(named) ? (named as TrackEvent) : href.startsWith("tel:") ? "click_to_call" : null;
       if (!event || event === "generate_lead") return;
       track(event, {
