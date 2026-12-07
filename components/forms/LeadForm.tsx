@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { ArrowRight, Check, CircleAlert, LoaderCircle, Phone } from "lucide-react";
 import { ATTRIBUTION_STORAGE_KEY, attributionKeys, serviceOptions } from "@/lib/lead-options";
-import { track } from "@/lib/analytics";
+import { leadDelivered, track } from "@/lib/analytics";
 import { Recaptcha, type CaptchaHandle } from "@/components/forms/Recaptcha";
 import { SMS_CONSENT, SMS_CONSENT_VERSION, type SmsConsentType } from "@/lib/sms-consent";
 
@@ -133,8 +133,10 @@ export function LeadForm({
         }
         throw new Error(String(res.status));
       }
+      const body = await res.json().catch(() => null);
       setStatus("success");
-      track("generate_lead", { service: values.service, form: variant });
+      // One generate_lead, only for a lead the server delivered (not the spam trap's quiet "ok"; TTR-3457).
+      if (leadDelivered(body)) track("generate_lead", { service: values.service, form: variant });
       window.setTimeout(() => router.push("/thank-you"), 1400);
     } catch {
       setStatus("error");
