@@ -3,6 +3,7 @@ import { leadSchema } from "@/lib/lead";
 import { MIN_FILL_MS } from "@/lib/lead-options";
 import { ghlConfig, ghlWebhookUrl, sendLeadToGhl, sendLeadToWebhook } from "@/lib/ghl";
 import { recaptchaSecret, verifyRecaptcha } from "@/lib/recaptcha";
+import { coldPitch } from "@/lib/spam-pitch";
 
 /* Best-effort per-IP rate limit (per server instance). */
 const WINDOW_MS = 10 * 60 * 1000;
@@ -73,10 +74,19 @@ export async function POST(request: Request) {
     console.warn("[lead] Dropped as spam (hidden field filled and sent in", lead.elapsed_ms, "ms)", lead.email);
     return NextResponse.json({ ok: true });
   }
+  // Cold sales pitches typed by a person or an outsourced tool (Kia, Dec 8): a bot check cannot see them, so the message is read. Not delivered, nobody is
+  // emailed, and the sender gets the normal thank-you. A single weaker phrase is still delivered, tagged "suspect".
+  const pitch = coldPitch(lead);
+  if (pitch.drop) {
+    console.warn("[lead] Dropped as a cold sales pitch (" + pitch.reasons.join("; ") + ")", lead.email);
+    return NextResponse.json({ ok: true });
+  }
   const spamCheck = trapFilled
     ? "suspect: hidden field filled"
     : tooFast
       ? `suspect: sent in ${lead.elapsed_ms} ms`
+      : pitch.suspect
+        ? `suspect: reads like a sales pitch (${pitch.reasons.join("; ")})`
       : captchaNote
         ? `suspect: ${captchaNote}`
         : "ok";
