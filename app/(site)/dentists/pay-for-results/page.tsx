@@ -137,7 +137,8 @@ const notForYou = [
   "You want paid ads. This offer is organic only",
   "You are not a dental practice. For now it is dentists only",
   "You can't give us access to your Google Business Profile",
-  "Our audit says we can't get the result in your town. If so, we tell you straight",
+  "We already work with a dental practice in your area",
+  "Our audit shows we're not the right match for your area right now",
 ];
 
 const faqs: Faq[] = [
@@ -153,7 +154,12 @@ const faqs: Faq[] = [
   {
     question: "Does every practice qualify?",
     answer:
-      "No. Every practice applies first. We audit your location, website, competitors and Google Business Profile, then within one business day send you your audit with a first look at your new homepage, whether you qualify and what timeline we're looking at. We only take practices where our audit says we can get the result.",
+      "No. Every practice applies first. We audit your location, website, competitors and Google Business Profile, then within one business day send you your audit with a first look at your new homepage, whether you qualify and what timeline we're looking at. If we're not the right match, we tell you.",
+  },
+  {
+    question: "Why do I have to apply?",
+    answer:
+      "Because this is a partnership. We only get paid when you get results, so we make sure we're the right match first. And we work with only one dental practice per area, so you're never competing with another of our clients.",
   },
   { question: "Who chooses the keywords?", answer: `We do. ${KEYWORDS}` },
   { question: "How long does it take?", answer: `${TIMING} Billing starts the month the goal is reached, even if that is month 1.` },
@@ -259,9 +265,9 @@ export default async function Page() {
         <div className="container-page">
           <SectionHeading
             id="apply-title"
-            eyebrow="Why we can't take everyone"
+            eyebrow="A partnership"
             title="Every practice applies first."
-            intro="We only take practices where our audit says we can get the result."
+            intro="This is a partnership, so we make sure we're the right match for each other first. We also work with only one dental practice per area: if we already work with a dentist near you, we can't take you on."
           />
           <ol className="mt-12 grid gap-3 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
             {applySteps.map((s, i) => (
@@ -387,7 +393,7 @@ export default async function Page() {
       {/* Who it's for */}
       <section aria-labelledby="fit-title" className="section-pad relative border-t border-line">
         <div className="container-page">
-          <SectionHeading id="fit-title" eyebrow="Who it's for" title="Built for dentists, and only where we can win." />
+          <SectionHeading id="fit-title" eyebrow="Who it's for" title="Built for dentists, one practice per area." />
           <div className="mt-14 grid gap-4 lg:mt-20 lg:grid-cols-2 lg:gap-5">
             <div data-reveal className="rounded-[20px] border border-violet-400/25 bg-[radial-gradient(100%_100%_at_0%_0%,rgb(110_31_168/0.3),transparent_60%),var(--ink-900)] p-6 sm:p-8">
               <h3 className="text-h3 font-semibold">A good fit if</h3>
