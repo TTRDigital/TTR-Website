@@ -39,6 +39,8 @@ const portalKeywords: [string, boolean][] = [
 
 // Example weekly calls and appointment requests from Google, for the portal card (made-up numbers).
 const portalLeads = [3, 4, 4, 6, 7, 9];
+// Example: was the practice named in AI answers that week (no numbers).
+const portalAi = [false, false, true, true, true, true];
 
 export function PortalMock() {
   // Semicircle gauge. Track is the full arc; the value arc stops at 75% of it.
@@ -100,6 +102,28 @@ export function PortalMock() {
             </div>
           ))}
         </div>
+      </div>
+      {/* AI mentions: reported weekly, never part of the goal and never given a number. */}
+      <div className="mt-5 border-t border-line pt-4">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-[0.6875rem] uppercase tracking-[0.14em] text-meta">Mentioned in AI answers</p>
+          <span className="shrink-0 text-[0.6875rem] text-meta">Weekly</span>
+        </div>
+        <ul className="mt-3 grid grid-cols-6 gap-2 sm:gap-3">
+          {portalAi.map((on, i) => (
+            <li key={i} className="flex flex-col items-center gap-1">
+              <span
+                className={`flex h-7 w-full items-center justify-center rounded-md text-[0.6875rem] font-medium ${
+                  on ? "bg-violet-400/25 text-lavender-100" : "bg-white/[0.05] text-meta"
+                }`}
+              >
+                {on ? "Yes" : "Not yet"}
+              </span>
+              <span className="text-[0.625rem] text-meta">W{i + 1}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2 text-[0.6875rem] text-meta">ChatGPT, Gemini and Google AI. Reported, not part of the goal.</p>
       </div>
       <div className="mt-4 flex items-center gap-2 border-t border-line pt-3 text-[0.6875rem] text-meta">
         <MapPin className="h-3.5 w-3.5 text-violet-300" strokeWidth={1.5} />

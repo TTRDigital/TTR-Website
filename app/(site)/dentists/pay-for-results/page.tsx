@@ -38,8 +38,9 @@ const CORE = "We do the work until you get the result. Then you pay. Simple as t
 // impressions plus Business Profile views, search and Maps) over 4 weeks, against the first 4 weeks.
 // AI answers are reported, never part of the goal. Keywords are reported, never a condition.
 const GOAL_LINE = "50% more visibility: your practice shown more often on Google search and the map, across all your services.";
+// The 50% is tied to Google only. AI is shown and reported, never counted or given a number.
 const SUPPORT =
-  "The same work also helps you show up in AI answers like ChatGPT and Google's AI, and across the web. But Google is what we measure, and you start paying only once you're 50% more visible there.";
+  "Your goal: 50% more visibility on Google. You pay only once you reach it. And the same work helps you show up in AI answers like ChatGPT and Google's AI.";
 // No day count or average as a claim (Ben, Dec 9). Baseline is weeks 1 to 4, so the first goal check is in weeks 8 and 9.
 const TIMING = "Your audit gives you a realistic timeline for your practice. The first goal check is in week 8 and 9.";
 const CAP =
@@ -48,11 +49,11 @@ const SPELLS_OUT = "Your audit spells out what counts for your practice.";
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
-    title: "Dental SEO: 50% More Visibility in Google | TTR Digital Marketing",
+    title: "Dental SEO: Be Seen on Google and in AI | TTR Digital Marketing",
     description:
-      "For dentists who qualify: 50% more visibility on Google search and the map, measured with Google's own numbers. You pay only after your goal is reached.",
+      "For dentists who qualify: 50% more visibility on Google search and the map, measured with Google's own numbers. You pay only after your goal is reached. The same work helps you show up in AI answers too.",
     path: PATH,
-    ogTitle: "50% more visibility in Google",
+    ogTitle: "Be seen on Google and in AI",
     eyebrow: "For dental practices",
   });
 }
@@ -220,7 +221,7 @@ export default async function Page() {
           { name: "Pay for results", href: PATH },
         ]}
         eyebrow="For dental practices"
-        title="50% more visibility in Google."
+        title="Be seen on Google and in AI."
         titleAccent="More patients calling."
         lead={<p className="text-lead text-body">{SUPPORT}</p>}
         wideVisual
