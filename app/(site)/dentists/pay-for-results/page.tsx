@@ -17,7 +17,7 @@ import { ResultsVideo } from "@/components/home/ResultsVideo";
  * sitemap, header or footer until Kia approves the words and design.
  * Copy rules: no em dashes, no top-spot or ranking guarantees, no patient
  * numbers, no day count as a promise ("90 days" only as the average in
- * TIMING), nothing beyond the goal as written below. CORE appears twice (hero
+ * TIMING), no open-ended "we keep working" (CAP sets the 6-month limit), nothing beyond the goal as written below. CORE appears twice (hero
  * and form); "your audit spells out what counts" only in the goal section and
  * the FAQ. The FAQ list feeds both the visible FAQ and its FAQPage schema.
  * Mockups are labelled "Example" and use made-up data, no client names.
@@ -32,9 +32,11 @@ const PATH = "/dentists/pay-for-results";
 const MONTHLY = "$2,500";
 
 const CORE = "We do the work until you get the result. Then you pay. Simple as that.";
-const TIMING =
-  "It might take 1 month or 4. Your audit gives you a timeline for your practice. On average, practices get there in about 90 days.";
-const LONGER = "If it takes longer, we keep working. You still pay nothing until we get there.";
+// Goal and time cap: Kia's lower-risk goal (offer doc rev 27, Dec 9).
+const GOAL_KEYWORDS = "5 of the 10 money keywords we pick from your audit on Google's page one or in the map's top 3, searched from your town";
+const TIMING = "Most practices get there in about 90 days, and your audit gives you a timeline.";
+const CAP =
+  "If we haven't reached your goal within 6 months, either of us can walk away and you owe nothing. Your website goes back the way we got it, unless we both agree to keep going.";
 const KEYWORDS =
   "Based on your audit, we choose the keywords with real potential for your practice over the next 3 months, and go after those.";
 const SPELLS_OUT = "Your audit spells out what counts for your practice.";
@@ -43,7 +45,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
     title: "Dental SEO: 50% More Visibility in Google and AI | TTR Digital Marketing",
     description:
-      "For dentists who qualify: organic only, no ads. You pay nothing until we reach the goal: 50% more search visibility in Google and AI, and money keywords on Google's first page.",
+      "For dentists who qualify: organic only, no ads. You pay nothing until we reach the goal: 50% more search visibility in Google and AI, and 5 of 10 money keywords on page one or in the map's top 3.",
     path: PATH,
     ogTitle: "50% more visibility in Google and AI",
     eyebrow: "For dental practices",
@@ -120,7 +122,7 @@ const auditItems = [
 
 const goalParts = [
   { title: "50% more search visibility", text: "How often you show up in Google and AI, up 50% against your first month." },
-  { title: "Money keywords on page one", text: "A few of your money keywords from your audit on Google's first page, searched from your town." },
+  { title: "Money keywords on page one or in the map's top 3", text: "5 of the 10 money keywords we pick from your audit, searched from your town." },
 ];
 
 const forYou = [
@@ -141,7 +143,7 @@ const notForYou = [
 const faqs: Faq[] = [
   {
     question: "What counts toward the goal?",
-    answer: `Two things: 50% more search visibility in Google and AI than your starting month, and a few of your money keywords on Google's first page, searched from your town. ${SPELLS_OUT}`,
+    answer: `Two things: 50% more search visibility in Google and AI than your starting month, and ${GOAL_KEYWORDS}. ${SPELLS_OUT}`,
   },
   {
     question: "What does 50% more visibility mean?",
@@ -157,14 +159,14 @@ const faqs: Faq[] = [
   { question: "How long does it take?", answer: `${TIMING} Billing starts the month the goal is reached, even if that is month 1.` },
   {
     question: "What do I pay before the goal is reached?",
-    answer: `Nothing. There is no setup fee, we build your new website, and there is no monthly fee until your visibility is up 50% and money keywords from your audit reach page one. From that month it is ${MONTHLY} a month, with a 6-month commitment. You never pay for the months before.`,
+    answer: `Nothing. There is no setup fee, we build your new website, and there is no monthly fee until your visibility is up 50% and 5 of your 10 money keywords reach page one or the map's top 3. From that month it is ${MONTHLY} a month, with a 6-month commitment. You never pay for the months before.`,
   },
   {
     question: "Is there a minimum?",
     answer:
       "Yes, a 6-month commitment, counted from your first paid month. Need to leave early? Give us 60 days' written notice and pay for those months. If you leave before 6 paid months, we put your website back the way we got it. After 6 paid months, everything we built is yours.",
   },
-  { question: "What if it takes longer?", answer: LONGER },
+  { question: "What if it takes longer?", answer: CAP },
   { question: "What if I leave before you reach the goal?", answer: "You owe nothing, and we put your website back the way we got it." },
   {
     question: "Do you run ads?",
@@ -340,7 +342,7 @@ export default async function Page() {
                   <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
                 </span>
                 <p className="font-display text-[1.125rem] font-semibold text-hi sm:text-[1.25rem]">
-                  Once your visibility is up 50% and money keywords from your audit reach page one, the monthly fee of {MONTHLY} starts. 6-month commitment starts with your first paid month.
+                  Once your visibility is up 50% and 5 of your 10 money keywords reach page one or the map&apos;s top 3, the monthly fee of {MONTHLY} starts. 6-month commitment starts with your first paid month.
                 </p>
               </div>
             </div>
@@ -372,7 +374,7 @@ export default async function Page() {
             <div data-reveal className="mt-8 rounded-[20px] border border-line p-6">
               <h3 className="text-[1.0625rem] font-semibold tracking-[-0.015em]">How long it takes</h3>
               <p className="mt-2 text-small text-body">
-                {TIMING} {LONGER}
+                {TIMING} {CAP}
               </p>
             </div>
           </div>
