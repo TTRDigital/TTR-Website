@@ -33,22 +33,24 @@ const PATH = "/dentists/pay-for-results";
 const MONTHLY = "$2,500";
 
 const CORE = "We do the work until you get the result. Then you pay. Simple as that.";
-// Goal and time cap: Kia's lower-risk goal (offer doc rev 27, Dec 9).
-const GOAL_KEYWORDS = "5 of the 10 money keywords we pick from your audit on Google's page one or in the map's top 3, searched from your town";
+// Goal: visibility only (offer doc rev 28, Dec 9). 50% more times shown on Google (Search Console
+// impressions plus Business Profile views, search and Maps) over 4 weeks, against the first 4 weeks.
+// AI answers are reported, never part of the goal. Keywords are reported, never a condition.
+const GOAL_LINE = "50% more visibility: your practice shown more often on Google search and the map, across all your services.";
+const SUPPORT =
+  "You'll also show up more in AI answers like ChatGPT and Google's AI, and across the web. But Google is what we measure, and you start paying only once you're 50% more visible there.";
 const TIMING = "Most practices get there in about 90 days, and your audit gives you a timeline.";
 const CAP =
   "If we haven't reached your goal within 6 months, either of us can walk away and you owe nothing. Your website goes back the way we got it, unless we both agree to keep going.";
-const KEYWORDS =
-  "Based on your audit, we choose the keywords with real potential for your practice over the next 3 months, and go after those.";
 const SPELLS_OUT = "Your audit spells out what counts for your practice.";
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
-    title: "Dental SEO: 50% More Visibility in Google and AI | TTR Digital Marketing",
+    title: "Dental SEO: 50% More Visibility in Google | TTR Digital Marketing",
     description:
-      "For dentists who qualify: organic only, no ads. You pay nothing until we reach the goal: 50% more search visibility in Google and AI, and 5 of 10 money keywords on page one or in the map's top 3.",
+      "For dentists who qualify: organic only, no ads. You pay nothing until your practice is 50% more visible on Google search and the map, measured with Google's own numbers.",
     path: PATH,
-    ogTitle: "50% more visibility in Google and AI",
+    ogTitle: "50% more visibility in Google",
     eyebrow: "For dental practices",
   });
 }
@@ -77,7 +79,7 @@ const applySteps = [
   { title: "Apply", text: "Your practice, town and main services. About a minute." },
   { title: "We audit", text: "Your location, website, competitors and Business Profile." },
   { title: "You hear back", text: "Within one business day: your audit, a first look at your new homepage, whether you qualify, and the timeline." },
-  { title: "We choose your keywords", text: `You sign a service agreement, then we get to work. ${KEYWORDS}` },
+  { title: "We get to work", text: "You sign a service agreement, then we work on your whole presence: website, Business Profile and content, across all your services." },
 ];
 
 const timeline = [
@@ -121,8 +123,8 @@ const auditItems = [
 ];
 
 const goalParts = [
-  { title: "50% more search visibility", text: "How often you show up in Google and AI, up 50% against your first month." },
-  { title: "Money keywords on page one or in the map's top 3", text: "5 of the 10 money keywords we pick from your audit, searched from your town." },
+  { title: "Measured with Google's own numbers", text: "How many times Google shows your practice in search and on the map, from Search Console and your Business Profile." },
+  { title: "Over 4 weeks, against your first 4", text: "50% more than your first 4 weeks, holding in two weekly checks in a row." },
 ];
 
 const forYou = [
@@ -144,12 +146,12 @@ const notForYou = [
 const faqs: Faq[] = [
   {
     question: "What counts toward the goal?",
-    answer: `Two things: 50% more search visibility in Google and AI than your starting month, and ${GOAL_KEYWORDS}. ${SPELLS_OUT}`,
+    answer: `How often Google shows your practice in search and on the map, from Google's own numbers in your portal, compared with your first 4 weeks. When that is 50% higher over 4 weeks, in two weekly checks in a row, you've reached the goal. AI answers are reported too, but they don't count toward the goal. ${SPELLS_OUT}`,
   },
   {
     question: "What does 50% more visibility mean?",
     answer:
-      "In your first month we measure how often your practice shows up in Google search, the Google map and AI answers. The goal is 50% more than that. Your portal shows both numbers side by side.",
+      "In your first 4 weeks we measure how often Google shows your practice in search and on the map. The goal is 50% more than that over a 4-week period. Your portal shows both numbers side by side.",
   },
   {
     question: "Does every practice qualify?",
@@ -161,11 +163,15 @@ const faqs: Faq[] = [
     answer:
       "Because this is a partnership. We only get paid when you get results, so we make sure we're the right match first. And we work with only one dental practice per area, so you're never competing with another of our clients.",
   },
-  { question: "Who chooses the keywords?", answer: `We do. ${KEYWORDS}` },
+  {
+    question: "Do you target specific keywords?",
+    answer:
+      "No. We optimize your whole presence, so you show up more across all your services. Your audit points out a few of your main money keywords with real potential, and you'll see them in your portal, but your goal is visibility, not a short list of keywords.",
+  },
   { question: "How long does it take?", answer: `${TIMING} Billing starts the month the goal is reached, even if that is month 1.` },
   {
     question: "What do I pay before the goal is reached?",
-    answer: `Nothing. There is no setup fee, we build your new website, and there is no monthly fee until your visibility is up 50% and 5 of your 10 money keywords reach page one or the map's top 3. From that month it is ${MONTHLY} a month. You never pay for the months before.`,
+    answer: `Nothing. There is no setup fee, we build your new website, and there is no monthly fee until your practice is 50% more visible on Google. From that month it is ${MONTHLY} a month. You never pay for the months before.`,
   },
   {
     question: "Is there a contract?",
@@ -186,7 +192,7 @@ const faqs: Faq[] = [
   {
     question: "Will this bring a set number of new patients?",
     answer:
-      "We don't promise a number of new patients. The goal is about where you show up in Google and AI. We do track calls and appointment requests from your website, so you can see them in your portal.",
+      "We don't promise a number of new patients. The goal is about how often you show up on Google. We do track calls and appointment requests from your website, so you can see them in your portal.",
   },
 ];
 
@@ -205,8 +211,13 @@ export default async function Page() {
           { name: "Pay for results", href: PATH },
         ]}
         eyebrow="For dental practices"
-        title="50% more visibility in Google and AI."
-        lead={<p className="font-display text-[1.375rem] font-semibold leading-snug tracking-[-0.015em] text-hi sm:text-[1.5rem]">{CORE}</p>}
+        title="50% more visibility in Google."
+        lead={
+          <>
+            <p className="text-lead text-body">{SUPPORT}</p>
+            <p className="mt-6 font-display text-[1.375rem] font-semibold leading-snug tracking-[-0.015em] text-hi sm:text-[1.5rem]">{CORE}</p>
+          </>
+        }
         intro={<p>Organic only: Google, the map and AI. No ads and no paying for clicks. You see the result before you pay.</p>}
         actions={
           <>
@@ -347,7 +358,7 @@ export default async function Page() {
                   <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
                 </span>
                 <p className="font-display text-[1.125rem] font-semibold text-hi sm:text-[1.25rem]">
-                  Once your visibility is up 50% and 5 of your 10 money keywords reach page one or the map&apos;s top 3, the monthly fee of {MONTHLY} starts.
+                  Once your practice is 50% more visible on Google, the monthly fee of {MONTHLY} starts.
                 </p>
               </div>
             </div>
@@ -359,7 +370,7 @@ export default async function Page() {
       <section aria-labelledby="measure-title" className="section-pad relative overflow-hidden border-t border-line">
         <div className="container-page grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div className="lg:col-span-5">
-            <SectionHeading id="measure-title" eyebrow="What we measure" title="One clear goal you can check every week." />
+            <SectionHeading id="measure-title" eyebrow="What we measure" title="One clear goal you can check every week." intro={GOAL_LINE} />
             <ul className="mt-10 space-y-4">
               {goalParts.map((g, i) => (
                 <li key={g.title} data-reveal style={{ "--i": i } as React.CSSProperties} className="flex gap-4">
@@ -374,7 +385,7 @@ export default async function Page() {
               ))}
             </ul>
             <p data-reveal className="mt-6 text-small text-body">
-              No hidden conditions. {SPELLS_OUT} The goal is not a promise about other searches, or about a number of new patients.
+              No hidden conditions. {SPELLS_OUT} AI answers are reported every week but are not part of the goal, and the goal is not a promise about a number of new patients.
             </p>
             <div data-reveal className="mt-8 rounded-[20px] border border-line p-6">
               <h3 className="text-[1.0625rem] font-semibold tracking-[-0.015em]">How long it takes</h3>

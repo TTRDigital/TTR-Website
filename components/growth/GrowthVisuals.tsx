@@ -127,11 +127,11 @@ export function PortalMock() {
           </svg>
           <div className="absolute inset-x-0 bottom-0 text-center">
             <p className="font-display text-[2rem] font-semibold leading-none text-hi">+50%</p>
-            <p className="mt-1 text-[0.6875rem] text-meta">Visibility vs. your first month</p>
+            <p className="mt-1 text-[0.6875rem] text-meta">Visibility on Google vs. your first 4 weeks</p>
           </div>
         </div>
         <div>
-          <p className="text-[0.6875rem] uppercase tracking-[0.14em] text-meta">Money keywords</p>
+          <p className="text-[0.6875rem] uppercase tracking-[0.14em] text-meta">Rankings we report</p>
           <ul className="mt-2 space-y-2">
             {portalKeywords.map(([k, on], i) => (
               <li

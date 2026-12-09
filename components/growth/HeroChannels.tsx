@@ -236,7 +236,7 @@ export function HeroChannels() {
         </span>
         <span className="shrink-0 whitespace-nowrap rounded-full bg-[#3ddc97]/15 px-2 py-0.5 text-[0.6875rem] font-semibold text-[#3ddc97]">+50% visibility</span>
       </div>
-      <p className="mt-2 text-[0.6875rem] text-meta">Search · Map · AI</p>
+      <p className="mt-2 text-[0.6875rem] text-meta">Google search · Map</p>
     </div>
   );
 }
