@@ -22,8 +22,8 @@ export const revalidate = 300;
 
 const PATH = "/dentists/pay-for-results";
 
-// Monthly fee, in one place. Kia's doc (rev 17) says $2,000 with no back pay; the build lane's
-// Dec 9 note says $2,500 with back pay. Waiting on confirmation before changing it.
+// Monthly fee, in one place. Final terms (Kia's doc rev 17, confirmed by Ben, Dec 9): $2,000 a month from the
+// month the goal is reached, nothing owed for the months before, no minimum on the page.
 const MONTHLY = "$2,000";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -42,6 +42,7 @@ const deal = [
   { label: "New website", value: "We build it" },
   { label: "Before the goal", value: "You pay nothing" },
   { label: "Monthly fee", value: `${MONTHLY}, from the month the goal is reached` },
+  { label: "Takes longer?", value: "We keep working. You still pay nothing" },
   { label: "Leave before the goal?", value: "You owe nothing" },
 ];
 
@@ -116,7 +117,11 @@ const faqs: Faq[] = [
   },
   {
     question: "What do I pay before the goal is reached?",
-    answer: `Nothing. There is no setup fee, we build your new website, and there is no monthly fee until the goal is reached. From that month it is ${MONTHLY} a month.`,
+    answer: `Nothing. There is no setup fee, we build your new website, and there is no monthly fee until the goal is reached. From that month it is ${MONTHLY} a month. You never pay for the months before.`,
+  },
+  {
+    question: "What if it takes longer than 90 days?",
+    answer: "If it takes longer, we keep working. You still pay nothing until we get there.",
   },
   {
     question: "What if I leave before you reach the goal?",
@@ -234,7 +239,8 @@ export default async function Page() {
             <div className="rounded-[20px] border border-line p-6 sm:p-8">
               <h3 className="text-[1.125rem] font-semibold tracking-[-0.015em]">No waiting period</h3>
               <p className="mt-4 text-small text-body">
-                Billing starts the month the goal is reached, which can be month 1. Most practices should get there within 90 days.
+                Billing starts the month the goal is reached, which can be month 1. Most practices should get there within 90 days. If
+                it takes longer, we keep working. You still pay nothing until we get there.
               </p>
             </div>
             <div className="rounded-[20px] border border-line p-6 sm:p-8">
