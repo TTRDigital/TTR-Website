@@ -35,7 +35,8 @@ export function Header({ services, mainLinks, ctaLabel, phone, phoneHref }: Prop
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeTimer = useRef<number | undefined>(undefined);
   const navRef = useRef<HTMLElement>(null);
-  const auditHref = pathname === "/" ? "#audit" : "/contact";
+  // The dentist Growth page has its own form: its audit buttons jump there, not to the general contact form.
+  const auditHref = pathname === "/" ? "#audit" : pathname === "/dentists/pay-for-results" ? "#check" : "/contact";
 
   /* Transparent at top, glass after scrolling, hide on down, show on up. */
   useEffect(() => {

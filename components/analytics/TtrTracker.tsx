@@ -1,8 +1,7 @@
 // TTR OS website tracker (visits by source and form leads; no personal data). The site key is public: it ships in this tag.
-// "off" in NEXT_PUBLIC_TTR_SITE_KEY turns it off.
+// "off" in NEXT_PUBLIC_TTR_SITE_KEY turns it off. The key and addresses live in lib/ttr-os.ts.
 // The script loads from its versioned address, cached for a year. A new script version gets a new address.
-const TTR_SITE_KEY = process.env.NEXT_PUBLIC_TTR_SITE_KEY === "off" ? "" : process.env.NEXT_PUBLIC_TTR_SITE_KEY || "IVtje4aMphQnc_SHTXgQdQ";
-const TTR_SCRIPT_SRC = "https://portal.ttrdigitalmarketing.com/api/site/script/5a23a7758595";
+import { TTR_SCRIPT_SRC, TTR_SITE_KEY } from "@/lib/ttr-os";
 
 // The tracker is added only after the page's load event. An async script in
 // the HTML holds the load event back until it has downloaded and run, and the
