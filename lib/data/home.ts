@@ -106,8 +106,8 @@ export const fallbackHome: HomeContent = {
     footnote: "Results depend on your market, competition, budget and starting point. We never promise rankings.",
     video: {
       youtubeId: "ZH0ZslLyzdg",
-      title: "Why Dr. Mehdi Adili trusts TTR with dental marketing.",
-      person: "Dr. Mehdi Adili",
+      title: "Why Dr. Adili trusts TTR with dental marketing.",
+      person: "Dr. Adili",
       business: "Ideal Dental Solutions",
     },
   },
