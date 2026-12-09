@@ -25,9 +25,10 @@ export const revalidate = 300;
 
 const PATH = "/dentists/pay-for-results";
 
-// Final terms (Kia's doc rev 17, confirmed by Ben, Dec 9): $2,000 a month from the month the goal is
-// reached, nothing owed for the months before, no minimum on the page.
-const MONTHLY = "$2,000";
+// Final terms (Kia's doc rev 21, "Price update", Dec 9 evening): $2,500 a month once the goal is reached,
+// nothing owed for the months before, and a 6-month commitment from the first paid month, shown openly.
+const MONTHLY = "$2,500";
+const COMMITMENT = "6-month commitment once billing starts";
 
 const CORE = "We do the work until you get the result. Then you pay. Simple as that.";
 const TIMING =
@@ -48,7 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const dealStrip = ["No setup fee", "We build your site", `${MONTHLY}/mo only after the goal`, "Leave anytime before, owe nothing"];
+const dealStrip = ["No setup fee", "We build your site", `${MONTHLY}/mo only after the goal`, COMMITMENT, "Leave anytime before, owe nothing"];
 
 const channels = [
   { mock: <SearchMock />, title: "Google search", text: "On page one for the searches your patients make." },
@@ -142,7 +143,11 @@ const faqs: Faq[] = [
   { question: "How long does it take?", answer: `${TIMING} Billing starts the month the goal is reached, even if that is month 1.` },
   {
     question: "What do I pay before the goal is reached?",
-    answer: `Nothing. There is no setup fee, we build your new website, and there is no monthly fee until your visibility is up 50% and money keywords from your audit reach page one. From that month it is ${MONTHLY} a month. You never pay for the months before.`,
+    answer: `Nothing. There is no setup fee, we build your new website, and there is no monthly fee until your visibility is up 50% and money keywords from your audit reach page one. From that month it is ${MONTHLY} a month, with a 6-month commitment. You never pay for the months before.`,
+  },
+  {
+    question: "Is there a minimum?",
+    answer: "Yes. Once the goal is reached and billing starts, it's a 6-month commitment. Before that you owe nothing and can leave anytime.",
   },
   { question: "What if it takes longer?", answer: LONGER },
   { question: "What if I leave before you reach the goal?", answer: "You owe nothing." },
@@ -330,7 +335,7 @@ export default async function Page() {
                   <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
                 </span>
                 <p className="font-display text-[1.125rem] font-semibold text-hi sm:text-[1.25rem]">
-                  Once your visibility is up 50% and money keywords from your audit reach page one, the monthly fee starts.
+                  Once your visibility is up 50% and money keywords from your audit reach page one, the monthly fee of {MONTHLY} starts, with a 6-month commitment.
                 </p>
               </div>
             </div>
