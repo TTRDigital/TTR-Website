@@ -47,7 +47,7 @@ const COLUMNS = [
     sub: "ChatGPT, Claude, Gemini, Google's AI",
     items: [
       "People ask AI full questions: “Who's the best implant dentist near me?” “My tooth is cracked, where should I go?” We write your content to answer those questions in plain, conversational language.",
-      "About 70% of it is the same as good SEO. The rest is how your site is built and structured, so AI tools can read it and pick it up.",
+      "Most of it is the same as good SEO. The rest is how your site is built and structured, so AI tools can read it and pick it up.",
       "Getting mentioned: AI trusts businesses that people talk about. We work on real mentions of your practice in places people trust (local news and PR, community and dental sites, and online conversations).",
       "We track when AI tools mention you, every week.",
     ],
@@ -57,7 +57,7 @@ const COLUMNS = [
 const PHASES = [
   { title: "Set up and clean up", text: "New website, profile cleanup, bad links cleaned, citations fixed, tracking set up." },
   { title: "Build", text: "Weekly content, links, citations, posts and photos, AI-ready pages." },
-  { title: "Grow", text: "We watch the numbers every week and keep pushing what works, until you reach your goal and beyond." },
+  { title: "Grow", text: "We watch the numbers every week and keep pushing what works, toward your goal and beyond." },
 ];
 
 export function HowWeDoIt() {
