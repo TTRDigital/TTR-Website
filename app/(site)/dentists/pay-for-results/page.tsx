@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, Check, LayoutTemplate, MapPin, Phone, Swords, TrendingUp, BadgeCheck, X } from "lucide-react";
+import { ArrowRight, BadgeCheck, Check, LayoutTemplate, MapPin, Phone, Search, Sparkles, Swords, TrendingUp, X } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 import { getHomeContent, getSiteSettings } from "@/lib/content";
 import type { Faq } from "@/lib/content";
@@ -8,7 +8,8 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { SectionHeading, MaskedWords } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { GrowthFormLazy } from "@/components/forms/GrowthFormLazy";
-import { AiMock, HomepagePreview, MapMock, PortalMock, SearchMock } from "@/components/growth/GrowthVisuals";
+import { HomepagePreview, PortalMock } from "@/components/growth/GrowthVisuals";
+import { VisibilityScroll } from "@/components/growth/VisibilityScroll";
 import { HeroChannels } from "@/components/growth/HeroChannels";
 import { ResultsVideo } from "@/components/home/ResultsVideo";
 
@@ -67,9 +68,9 @@ const dealStrip: { key: string; text: React.ReactNode }[] = [
 ];
 
 const channels = [
-  { mock: <SearchMock />, title: "Google search", text: "Showing up for the searches your patients make." },
-  { mock: <MapMock />, title: "Your Google Business Profile", text: "In the map, where people pick a practice near them." },
-  { mock: <AiMock />, title: "AI answers", text: "Named when patients ask ChatGPT, Gemini or Google AI." },
+  { icon: Search, title: "Google search", text: "Showing up for the searches your patients make." },
+  { icon: MapPin, title: "Your Google Business Profile", text: "In the map, where people pick a practice near them." },
+  { icon: Sparkles, title: "AI answers", text: "Named when patients ask ChatGPT, Gemini or Google AI." },
 ];
 
 const applySteps = [
@@ -221,12 +222,8 @@ export default async function Page() {
         eyebrow="For dental practices"
         title="50% more visibility in Google."
         titleAccent="More patients calling."
-        lead={
-          <>
-            <p className="text-lead text-body">{SUPPORT}</p>
-            <p className="mt-6 font-display text-[1.375rem] font-semibold leading-snug tracking-[-0.015em] text-hi sm:text-[1.5rem]">{CORE}</p>
-          </>
-        }
+        lead={<p className="text-lead text-body">{SUPPORT}</p>}
+        wideVisual
         actions={
           <>
             <Button href="#check" size="lg" magnetic track="audit_cta_click">
@@ -266,17 +263,37 @@ export default async function Page() {
             title="Organic first. Ads if you want them."
             intro="Patients who find you organically, on Google, the map and AI, are the best, highest-quality patients, and we believe organic is the best marketing a practice can invest in. That's what this offer is. If you also want ads, we run Google Ads as a separate service you can add on top, to bring in more calls while your organic visibility grows. Just ask us."
           />
-          <ul className="mt-14 grid gap-5 md:grid-cols-3 lg:mt-20">
-            {channels.map((c, i) => (
-              <li key={c.title} data-reveal style={{ "--i": i } as React.CSSProperties} className={`group/ch flex flex-col rounded-[24px] ${hoverCard}`}>
-                <div className="flex-1 [&>div]:h-full">{c.mock}</div>
-                <h3 className="mt-6 text-[1.25rem] font-semibold tracking-[-0.015em]">{c.title}</h3>
-                <p className="mt-2 text-small text-body">{c.text}</p>
+          <ul className="mt-12 grid gap-4 md:grid-cols-3 lg:mt-16 lg:gap-5">
+            {channels.map(({ icon: Icon, title, text }, i) => (
+              <li key={title} data-reveal style={{ "--i": i } as React.CSSProperties} className={`card rounded-[20px] p-6 sm:p-8 ${hoverCard}`}>
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-line-strong bg-white/[0.03] text-violet-300">
+                  <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+                </span>
+                <h3 className="mt-6 text-[1.25rem] font-semibold tracking-[-0.015em]">{title}</h3>
+                <p className="mt-2 text-small text-body">{text}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
+
+      {/* Proof: Dr. Adili's video only. Kia's decision: no client results on the public page; he shows them on demo calls. */}
+      <section aria-labelledby="proof-title" className="section-pad relative border-t border-line">
+        <div className="container-page">
+          <SectionHeading id="proof-title" eyebrow="Proof" title="What our clients see." />
+          {home.results.video ? (
+            <div className="mx-auto mt-14 max-w-4xl lg:mt-20">
+              <ResultsVideo video={home.results.video} />
+            </div>
+          ) : null}
+          <p data-reveal className="mx-auto mt-10 max-w-4xl text-lead text-body">
+            On your audit call we&apos;ll walk you through real rankings from practices like yours.
+          </p>
+          <p className="mx-auto mt-6 max-w-4xl text-micro text-meta">{home.results.footnote}</p>
+        </div>
+      </section>
+
+      <VisibilityScroll />
 
       {/* Apply first: compact row */}
       <section aria-labelledby="apply-title" className="relative border-t border-line py-16 lg:py-24">
@@ -379,7 +396,7 @@ export default async function Page() {
           </div>
           <div className="relative lg:col-span-7">
             <div aria-hidden="true" className="absolute bottom-4 left-[15px] top-2 w-px bg-line-strong">
-              <div className="growth-fill h-full w-full bg-gradient-to-b from-violet-300 via-violet-400 to-[#3ddc97] shadow-[0_0_12px_rgb(166_107_255/0.8)]" />
+              <div className="growth-fill h-full w-full bg-gradient-to-b from-violet-300 via-violet-400 to-violet-300 shadow-[0_0_12px_rgb(166_107_255/0.8)]" />
             </div>
             <div className="space-y-12">
               {timeline.map((group) => (
@@ -401,7 +418,7 @@ export default async function Page() {
                 </div>
               ))}
               <div data-reveal className="relative flex items-center gap-4">
-                <span className="relative z-[1] flex h-[31px] w-[31px] shrink-0 items-center justify-center rounded-full bg-[#3ddc97] text-ink-950 shadow-[0_0_0_6px_var(--ink-950),0_0_24px_-4px_rgb(61_220_151/0.8)]">
+                <span className="relative z-[1] flex h-[31px] w-[31px] shrink-0 items-center justify-center rounded-full bg-violet-400 text-ink-950 shadow-[0_0_0_6px_var(--ink-950),0_0_24px_-4px_rgb(166_107_255/0.8)]">
                   <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
                 </span>
                 <p className="font-display text-[1.125rem] font-semibold text-hi sm:text-[1.25rem]">
@@ -421,7 +438,7 @@ export default async function Page() {
             <ul className="mt-10 space-y-4">
               {goalParts.map((g, i) => (
                 <li key={g.title} data-reveal style={{ "--i": i } as React.CSSProperties} className="flex gap-4">
-                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#3ddc97]/15 text-[#3ddc97]">
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-400/15 text-violet-300">
                     <Check className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                   </span>
                   <div>
@@ -437,12 +454,10 @@ export default async function Page() {
             <p data-reveal className="mt-6 font-medium text-hi">
               More visibility is how new patients find you. You&apos;ll see every call and appointment request from Google in your portal each week.
             </p>
-            <div data-reveal className="mt-8 rounded-[20px] border border-line p-6">
-              <h3 className="text-[1.0625rem] font-semibold tracking-[-0.015em]">How long it takes</h3>
-              <p className="mt-2 text-small text-body">
-                {TIMING} {CAP}
-              </p>
-            </div>
+            <p data-reveal className="mt-6 text-small text-body">
+              <span className="font-semibold text-hi">How long it takes: </span>
+              {TIMING} {CAP}
+            </p>
           </div>
           <div className="lg:col-span-7">
             <PortalMock />
@@ -485,23 +500,7 @@ export default async function Page() {
         </div>
       </section>
 
-      {/* Proof: Dr. Adili's video only. Kia's decision: no client results on the public page; he shows them on demo calls. */}
-      <section aria-labelledby="proof-title" className="section-pad relative border-t border-line">
-        <div className="container-page">
-          <SectionHeading id="proof-title" eyebrow="Proof" title="What our clients see." />
-          {home.results.video ? (
-            <div className="mx-auto mt-14 max-w-4xl lg:mt-20">
-              <ResultsVideo video={home.results.video} />
-            </div>
-          ) : null}
-          <p data-reveal className="mx-auto mt-10 max-w-4xl text-lead text-body">
-            On your audit call we&apos;ll walk you through real rankings from practices like yours.
-          </p>
-          <p className="mx-auto mt-6 max-w-4xl text-micro text-meta">{home.results.footnote}</p>
-        </div>
-      </section>
-
-      <FaqSection data={{ eyebrow: "FAQ", heading: "Questions dentists ask about this offer.", items: faqs }} phone={settings.phone} phoneHref={settings.phoneHref} />
+      <FaqSection data={{ eyebrow: "FAQ", heading: "Questions dentists ask about this offer.", items: faqs }} phone={settings.phone} phoneHref={settings.phoneHref} collapsed />
 
       {/* The form */}
       <section id="check" aria-labelledby="check-title" className="section-pad relative scroll-mt-20 overflow-hidden">

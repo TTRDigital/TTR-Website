@@ -15,13 +15,15 @@ type Props = {
   lead?: ReactNode;
   /** Optional second headline line in the accent style, inside the same h1. */
   titleAccent?: string;
+  /** Give the visual half the width on desktop (6/6) instead of 5/12. */
+  wideVisual?: boolean;
 };
 
 /**
  * Hero for inner pages. Plain HTML with CSS-only entrance animations so it
  * is readable before any JavaScript runs. Optional visual on the right.
  */
-export function PageHero({ eyebrow, title, intro, breadcrumbs, actions, visual, children, compact = false, lead, titleAccent }: Props) {
+export function PageHero({ eyebrow, title, intro, breadcrumbs, actions, visual, children, compact = false, lead, titleAccent, wideVisual = false }: Props) {
   return (
     <section
       aria-labelledby="page-title"
@@ -33,7 +35,7 @@ export function PageHero({ eyebrow, title, intro, breadcrumbs, actions, visual, 
       <div className="container-page">
         {breadcrumbs ? <Breadcrumbs items={breadcrumbs} /> : null}
         <div className={`grid gap-12 ${visual ? "lg:grid-cols-12 lg:items-center lg:gap-10" : ""} ${breadcrumbs ? "mt-10 lg:mt-14" : ""}`}>
-          <div className={visual ? "lg:col-span-7" : "max-w-4xl"}>
+          <div className={visual ? (wideVisual ? "lg:col-span-6" : "lg:col-span-7") : "max-w-4xl"}>
             {eyebrow ? (
               <div className="hero-fade" style={{ "--d": "40ms" } as React.CSSProperties}>
                 <Eyebrow>{eyebrow}</Eyebrow>
@@ -62,7 +64,7 @@ export function PageHero({ eyebrow, title, intro, breadcrumbs, actions, visual, 
             {children}
           </div>
           {visual ? (
-            <div className="hero-fade lg:col-span-5" style={{ "--d": "300ms" } as React.CSSProperties}>
+            <div className={`hero-fade ${wideVisual ? "lg:col-span-6" : "lg:col-span-5"}`} style={{ "--d": "300ms" } as React.CSSProperties}>
               {visual}
             </div>
           ) : null}

@@ -4,7 +4,7 @@
    on reveal with the site's existing mock-* classes and the grid-dot rule in
    globals.css, and show their final state with reduced motion or no script. */
 import type { ReactNode } from "react";
-import { MapPin, Search, Star } from "lucide-react";
+import { MapPin } from "lucide-react";
 
 function ExampleTag() {
   return <span className="shrink-0 rounded-full border border-line-strong px-2 py-0.5 text-[0.6875rem] text-meta">Example</span>;
@@ -25,77 +25,6 @@ function Frame({ title, aside, children, className = "" }: { title: string; asid
       </div>
       <div className="mt-4">{children}</div>
     </div>
-  );
-}
-
-/* ---------- Organic band: Google results, map, AI answer ---------- */
-
-export function SearchMock() {
-  return (
-    <Frame title="Google search">
-      <div className="flex items-center gap-2 rounded-full border border-line-strong bg-white/[0.04] px-3 py-2 text-small text-hi">
-        <Search className="h-4 w-4 text-meta" strokeWidth={1.5} />
-        <span className="truncate">dental implants near me</span>
-      </div>
-      <ul className="mt-3 space-y-2">
-        <li className="mock-row rounded-xl border border-violet-400/50 bg-violet-400/10 px-3 py-2.5" style={{ "--r": 0 } as React.CSSProperties}>
-          <span className="block text-[0.6875rem] text-lavender-200">yourpractice.com</span>
-          <span className="block text-small font-medium text-hi">Dental Implants in Your Town | Your Practice</span>
-        </li>
-        {[1, 2].map((r) => (
-          <li key={r} className="mock-row rounded-xl border border-line px-3 py-2.5" style={{ "--r": r } as React.CSSProperties}>
-            <span className="block h-2 w-20 rounded-full bg-white/10" />
-            <span className="mt-2 block h-2.5 w-40 max-w-full rounded-full bg-white/[0.07]" />
-          </li>
-        ))}
-      </ul>
-    </Frame>
-  );
-}
-
-export function MapMock() {
-  return (
-    <Frame title="Google map">
-      <div className="relative h-28 overflow-hidden rounded-xl border border-line bg-[linear-gradient(rgb(255_255_255/0.05)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.05)_1px,transparent_1px)] bg-[size:28px_28px]">
-        <span className="absolute left-[18%] top-[30%] h-2.5 w-2.5 rounded-full bg-white/25" />
-        <span className="absolute left-[72%] top-[58%] h-2.5 w-2.5 rounded-full bg-white/25" />
-        <span className="absolute left-[46%] top-[22%] flex h-8 w-8 items-center justify-center rounded-full bg-[image:var(--grad-brand)] text-white shadow-[0_0_24px_-2px_rgb(166_107_255/0.9)]">
-          <MapPin className="h-4 w-4" strokeWidth={2} />
-        </span>
-        <span className="anim-pulse absolute left-[46%] top-[22%] h-8 w-8 rounded-full border border-violet-300/60" />
-      </div>
-      <div className="mock-row mt-3 rounded-xl border border-violet-400/50 bg-violet-400/10 px-3 py-2.5" style={{ "--r": 0 } as React.CSSProperties}>
-        <span className="block text-small font-medium text-hi">Your Practice</span>
-        <span className="mt-1 flex items-center gap-1 text-[0.6875rem] text-lavender-200">
-          {[0, 1, 2, 3, 4].map((s) => (
-            <Star key={s} className="h-3 w-3 fill-current" strokeWidth={0} />
-          ))}
-          <span className="ml-1">Open today · Directions</span>
-        </span>
-      </div>
-    </Frame>
-  );
-}
-
-export function AiMock() {
-  return (
-    <Frame title="AI answers">
-      <p className="mock-row ml-auto w-fit max-w-[90%] rounded-2xl rounded-br-md bg-white/[0.07] px-3.5 py-2.5 text-small text-hi" style={{ "--r": 0 } as React.CSSProperties}>
-        Who&apos;s a good dentist for implants near me?
-      </p>
-      <div className="mock-row mt-3 rounded-2xl rounded-bl-md border border-line bg-ink-950/70 p-3.5" style={{ "--r": 1 } as React.CSSProperties}>
-        <p className="text-small text-body">
-          A well-reviewed option close to you is <span className="font-medium text-hi">Your Practice</span>. They offer implants and same-week consults.
-        </p>
-        <div className="mt-3 flex gap-1.5">
-          {["ChatGPT", "Gemini", "Google AI"].map((t) => (
-            <span key={t} className="rounded-full border border-line px-2 py-0.5 text-[0.6875rem] text-meta">
-              {t}
-            </span>
-          ))}
-        </div>
-      </div>
-    </Frame>
   );
 }
 
@@ -122,7 +51,7 @@ export function PortalMock() {
             <defs>
               <linearGradient id="gw-gauge" x1="0" x2="1">
                 <stop offset="0" stopColor="#6e1fa8" />
-                <stop offset="1" stopColor="#3ddc97" />
+                <stop offset="1" stopColor="#ddc8ff" />
               </linearGradient>
             </defs>
             <path d={arc} fill="none" stroke="rgb(255 255 255 / 0.08)" strokeWidth="14" strokeLinecap="round" />
@@ -143,7 +72,7 @@ export function PortalMock() {
                 <span className="truncate text-micro text-body">{k}</span>
                 <span
                   className={`shrink-0 rounded-full px-2 py-0.5 text-[0.6875rem] font-medium ${
-                    on ? "bg-[#3ddc97]/15 text-[#3ddc97]" : "bg-violet-400/15 text-lavender-200"
+                    on ? "bg-violet-400/25 text-lavender-100" : "bg-white/[0.06] text-meta"
                   }`}
                 >
                   {on ? "Page one" : "Improving"}

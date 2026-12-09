@@ -9,10 +9,13 @@ export function FaqSection({
   data,
   phone,
   phoneHref,
+  collapsed = false,
 }: {
   data: { eyebrow: string; heading: string; items: Faq[] };
   phone: string;
   phoneHref: string;
+  /** Start with every answer closed (default: the first one is open). */
+  collapsed?: boolean;
 }) {
   return (
     <section aria-labelledby="faq-title" data-surface="light" className="surface-light section-pad relative">
@@ -33,7 +36,7 @@ export function FaqSection({
           </p>
         </div>
         <div className="lg:col-span-8">
-          <FaqAccordion items={data.items} light />
+          <FaqAccordion items={data.items} light collapsed={collapsed} />
         </div>
       </div>
     </section>
