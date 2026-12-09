@@ -198,3 +198,59 @@ export function PortalMock() {
     </Frame>
   );
 }
+
+/* ---------- Audit: a first look at the new homepage (CSS only, no images) ---------- */
+
+export function HomepagePreview() {
+  return (
+    <div aria-hidden="true" data-reveal className="mock overflow-hidden rounded-[20px] border border-line-strong bg-ink-900 shadow-[0_40px_120px_-50px_rgb(110_31_168/0.9)]">
+      {/* browser chrome */}
+      <div className="flex items-center gap-3 border-b border-line px-4 py-3">
+        <span className="flex gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+        </span>
+        <span className="min-w-0 flex-1 truncate rounded-full bg-white/[0.06] px-3 py-1 text-[0.6875rem] text-meta">yourpractice.com</span>
+        <span className="hidden shrink-0 rounded-full border border-line-strong px-2 py-0.5 text-[0.6875rem] text-meta sm:inline">Example</span>
+      </div>
+      {/* the page: a generic, clean dental homepage */}
+      <div className="bg-[#f7fbfb] p-4 text-[#0f2a2e] sm:p-5">
+        <div className="flex items-center justify-between gap-3">
+          <span className="flex items-center gap-2 text-[0.8125rem] font-semibold">
+            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#0e9f8e] text-[0.625rem] font-bold text-white">YP</span>
+            Your Practice
+          </span>
+          <span className="hidden items-center gap-3 sm:flex">
+            <span className="h-1.5 w-10 rounded-full bg-[#0f2a2e]/15" />
+            <span className="h-1.5 w-10 rounded-full bg-[#0f2a2e]/15" />
+            <span className="h-1.5 w-10 rounded-full bg-[#0f2a2e]/15" />
+          </span>
+          <span className="rounded-full bg-[#0e9f8e] px-3 py-1 text-[0.6875rem] font-medium text-white">Book a visit</span>
+        </div>
+        <div className="mt-4 grid grid-cols-5 items-center gap-3">
+          <div className="col-span-3">
+            <p className="mock-row text-[1.0625rem] font-semibold leading-tight sm:text-[1.25rem]" style={{ "--r": 0 } as React.CSSProperties}>
+              Gentle, modern dental care in Your Town
+            </p>
+            <span className="mock-row mt-2 block h-1.5 w-[90%] rounded-full bg-[#0f2a2e]/15" style={{ "--r": 1 } as React.CSSProperties} />
+            <span className="mock-row mt-1.5 block h-1.5 w-[70%] rounded-full bg-[#0f2a2e]/15" style={{ "--r": 1 } as React.CSSProperties} />
+            <span className="mock-row mt-3 inline-block rounded-full bg-[#0f2a2e] px-3 py-1 text-[0.6875rem] font-medium text-white" style={{ "--r": 2 } as React.CSSProperties}>
+              Call today
+            </span>
+          </div>
+          {/* "your photo": an abstract placeholder drawn in CSS */}
+          <div className="col-span-2 aspect-[4/5] rounded-xl sm:aspect-square bg-[radial-gradient(circle_at_50%_38%,#ffffff_0_16%,transparent_17%),radial-gradient(ellipse_at_50%_100%,#ffffff_0_38%,transparent_39%),linear-gradient(160deg,#9fe3d8,#0e9f8e)] shadow-inner" />
+        </div>
+        <div className="mt-4 grid grid-cols-3 gap-2">
+          {["Implants", "Invisalign", "Cleanings"].map((t, i) => (
+            <span key={t} className="mock-row rounded-lg border border-[#0f2a2e]/10 bg-white px-2 py-2 text-center text-[0.6875rem] font-medium" style={{ "--r": 3 + i } as React.CSSProperties}>
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+      <p className="border-t border-line px-4 py-2.5 text-[0.6875rem] text-meta">Example: your new homepage preview</p>
+    </div>
+  );
+}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, Check, Phone, X } from "lucide-react";
+import { ArrowRight, Check, LayoutTemplate, MapPin, Phone, Swords, TrendingUp, BadgeCheck, X } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 import { getSiteSettings } from "@/lib/content";
 import type { Faq } from "@/lib/content";
@@ -8,7 +8,7 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { SectionHeading, MaskedWords } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { GrowthFormLazy } from "@/components/forms/GrowthFormLazy";
-import { AiMock, MapGridVisual, MapMock, PortalMock, SearchMock } from "@/components/growth/GrowthVisuals";
+import { AiMock, HomepagePreview, MapGridVisual, MapMock, PortalMock, SearchMock } from "@/components/growth/GrowthVisuals";
 
 /*
  * Dentist landing page for the TTR Growth offer (TTR-4012). Not in the
@@ -59,7 +59,7 @@ const channels = [
 const applySteps = [
   { title: "Apply", text: "Your practice, town and main services. About a minute." },
   { title: "We audit", text: "Your location, website, competitors and Business Profile." },
-  { title: "You hear back", text: "Within one business day: whether you qualify, and the timeline." },
+  { title: "You hear back", text: "Within one business day: your audit, a first look at your new homepage, whether you qualify, and the timeline." },
   { title: "We choose your keywords", text: KEYWORDS },
 ];
 
@@ -95,6 +95,14 @@ const timeline = [
   },
 ];
 
+const auditItems = [
+  { icon: MapPin, title: "Where you rank today", text: "Searched from your town, in Google, the map and AI answers." },
+  { icon: TrendingUp, title: "Your Google traffic", text: "Your estimated Google traffic and the searches you show up for." },
+  { icon: Swords, title: "Your top local competitors", text: "Who shows up ahead of you, and why." },
+  { icon: LayoutTemplate, title: "A first look at your new website", text: "A homepage preview built from your own practice: your logo, your photos, your words." },
+  { icon: BadgeCheck, title: "Whether you qualify", text: "And the timeline we're looking at for your practice." },
+];
+
 const goalParts = [
   { title: "50% more search visibility", text: "How often you show up in Google and AI, up 50% against your first month." },
   { title: "Money keywords on page one", text: "A few of your money keywords from your audit on Google's first page, searched from your town." },
@@ -128,7 +136,7 @@ const faqs: Faq[] = [
   {
     question: "Does every practice qualify?",
     answer:
-      "No. Every practice applies first. We audit your location, website, competitors and Google Business Profile, then tell you whether you qualify and what timeline we're looking at. We only take practices where our audit says we can get the result.",
+      "No. Every practice applies first. We audit your location, website, competitors and Google Business Profile, then within one business day send you your audit with a first look at your new homepage, whether you qualify and what timeline we're looking at. We only take practices where our audit says we can get the result.",
   },
   { question: "Who chooses the keywords?", answer: `We do. ${KEYWORDS}` },
   { question: "How long does it take?", answer: `${TIMING} Billing starts the month the goal is reached, even if that is month 1.` },
@@ -259,6 +267,29 @@ export default async function Page() {
               </li>
             ))}
           </ol>
+
+          {/* What's in the free audit */}
+          <div className="mt-20 grid gap-12 lg:mt-28 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <div className="lg:col-span-5">
+              <h3 data-reveal className="text-h3 font-semibold">What&apos;s in your free audit</h3>
+              <ul className="mt-8 space-y-5">
+                {auditItems.map(({ icon: Icon, title, text }, i) => (
+                  <li key={title} data-reveal style={{ "--i": i } as React.CSSProperties} className="flex gap-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line-strong bg-white/[0.03] text-violet-300">
+                      <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="font-semibold text-hi">{title}</p>
+                      <p className="mt-1 text-small text-body">{text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="lg:col-span-7">
+              <HomepagePreview />
+            </div>
+          </div>
         </div>
       </section>
 
