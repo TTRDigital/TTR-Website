@@ -232,7 +232,7 @@ export default async function Page() {
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-violet-400/15 text-violet-300">
                 <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
               </span>
-              {d.text}
+              <span>{d.text}</span>
             </li>
           ))}
         </ul>
