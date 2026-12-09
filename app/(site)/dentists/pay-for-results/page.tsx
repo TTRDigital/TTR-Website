@@ -181,12 +181,8 @@ export default async function Page() {
         ]}
         eyebrow="For dental practices"
         title="50% more visibility in Google and AI."
-        intro={
-          <>
-            <p className="font-display text-[1.375rem] font-semibold leading-snug tracking-[-0.015em] text-hi sm:text-[1.5rem]">{CORE}</p>
-            <p className="mt-4">Organic only: Google, the map and AI. No ads and no paying for clicks. You see the result before you pay.</p>
-          </>
-        }
+        lead={<p className="font-display text-[1.375rem] font-semibold leading-snug tracking-[-0.015em] text-hi sm:text-[1.5rem]">{CORE}</p>}
+        intro={<p>Organic only: Google, the map and AI. No ads and no paying for clicks. You see the result before you pay.</p>}
         actions={
           <>
             <Button href="#check" size="lg" magnetic track="audit_cta_click">

@@ -11,13 +11,15 @@ type Props = {
   visual?: ReactNode;
   children?: ReactNode;
   compact?: boolean;
+  /** A line shown right under the title without the fade-in, so a large line paints at once (it is often the LCP). */
+  lead?: ReactNode;
 };
 
 /**
  * Hero for inner pages. Plain HTML with CSS-only entrance animations so it
  * is readable before any JavaScript runs. Optional visual on the right.
  */
-export function PageHero({ eyebrow, title, intro, breadcrumbs, actions, visual, children, compact = false }: Props) {
+export function PageHero({ eyebrow, title, intro, breadcrumbs, actions, visual, children, compact = false, lead }: Props) {
   return (
     <section
       aria-labelledby="page-title"
@@ -38,8 +40,9 @@ export function PageHero({ eyebrow, title, intro, breadcrumbs, actions, visual, 
             <h1 id="page-title" className="hero-words mt-5 text-[clamp(2.5rem,1.6rem+3.6vw,5rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
               <MaskedWords text={title} />
             </h1>
+            {lead ? <div className="mt-6 max-w-[40rem] lg:mt-8">{lead}</div> : null}
             {intro ? (
-              <div className="hero-fade mt-6 max-w-[40rem] text-lead text-body lg:mt-8" style={{ "--d": "320ms" } as React.CSSProperties}>
+              <div className={`hero-fade max-w-[40rem] text-lead text-body ${lead ? "mt-4" : "mt-6 lg:mt-8"}`} style={{ "--d": "320ms" } as React.CSSProperties}>
                 {intro}
               </div>
             ) : null}
