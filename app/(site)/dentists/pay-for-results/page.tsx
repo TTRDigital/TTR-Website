@@ -14,20 +14,25 @@ import { GrowthForm } from "@/components/forms/GrowthForm";
  * Dentist landing page for the TTR Growth offer (TTR-4012). Not in the
  * sitemap, header or footer until Kia approves the words and design.
  * Copy rules: no em dashes, no top-spot or ranking guarantees, no patient
- * numbers, nothing beyond the goal as written below.
+ * numbers, nothing beyond the goal as written below. The FAQ list feeds both
+ * the visible FAQ and its FAQPage schema, so they always match.
  */
 
 export const revalidate = 300;
 
 const PATH = "/dentists/pay-for-results";
 
+// Monthly fee, in one place. Kia's doc (rev 17) says $2,000 with no back pay; the build lane's
+// Dec 9 note says $2,500 with back pay. Waiting on confirmation before changing it.
+const MONTHLY = "$2,000";
+
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
-    title: "Dental SEO: No Page One, No Monthly Fee | TTR Digital Marketing",
+    title: "Dental SEO: 50% More Visibility in Google and AI | TTR Digital Marketing",
     description:
-      "For dentists: no setup fee and a new website. You pay $2,000 a month only once 5 of your 10 local keywords reach Google's page one or the map's top 3.",
+      "For dentists: you pay nothing until we reach the goal. 50% more visibility in Google and AI, and 5 of your 10 local keywords on page one, the map's top 3 or in AI answers.",
     path: PATH,
-    ogTitle: "Dental SEO: no page one, no monthly fee",
+    ogTitle: "50% more visibility in Google and AI",
     eyebrow: "For dental practices",
   });
 }
@@ -35,44 +40,42 @@ export async function generateMetadata(): Promise<Metadata> {
 const deal = [
   { label: "Setup fee", value: "None" },
   { label: "New website", value: "We build it" },
-  { label: "Monthly fee", value: "$2,000, only once the goal is reached" },
-  { label: "Minimum", value: "6 months, once billing starts" },
-  { label: "Missed by day 90?", value: "We keep working free until we reach it" },
+  { label: "Before the goal", value: "You pay nothing" },
+  { label: "Monthly fee", value: `${MONTHLY}, from the month the goal is reached` },
+  { label: "Leave before the goal?", value: "You owe nothing" },
 ];
 
 const steps = [
   {
     title: "Free check",
-    text: "Tell us your practice and town. We look at where you show up today, searched from your town, and whether we can win there.",
+    text: "Tell us your practice and town. We look at where you show up today in Google and AI answers, searched from your town, and whether we can win there.",
   },
   {
     title: "We pick 10 keywords together",
-    text: "Local searches your patients make, like a service plus your town. You agree to all 10 before we start.",
+    text: "Local searches your patients make, like a service plus your town. You agree to all 10, and we record your starting visibility.",
   },
   {
     title: "We build your new site",
-    text: "No setup fee. The 90 day clock starts 2 weeks after the new site goes live.",
+    text: "No setup fee. Work on Google search, the Google map and AI answers starts right away.",
   },
   {
     title: "Weekly proof in your portal",
-    text: "Log in any time to see where each keyword sits from your town, updated every week.",
+    text: "See where each keyword sits in Google and AI answers from your town, and your visibility against your first month.",
   },
   {
-    title: "You pay once 5 of 10 hit",
-    text: "$2,000 a month starts the month 5 of your 10 keywords reach page one or the map's top 3.",
+    title: "You pay once the goal is reached",
+    text: `${MONTHLY} a month starts the month we reach the goal, which can be month 1. Most practices should get there within 90 days.`,
   },
 ];
 
 const goal = [
   { title: "5 of your 10 keywords", text: "The 10 local keywords we agree on together at the start." },
-  { title: "On page one or in the map's top 3", text: "One of the top 10 Google results, or a top 3 spot in the Google map." },
+  {
+    title: "On page one, in the map's top 3 or in AI answers",
+    text: "One of the top 10 Google results, a top 3 spot in the Google map, or named in ChatGPT, Gemini or Google's AI answers.",
+  },
   { title: "Searched from your town", text: "We check from your practice's own town, because that is where your patients search." },
-  { title: "By day 90", text: "Counted from 2 weeks after your new website goes live." },
-];
-
-const alsoTracked = [
-  "How often you show up on Google, compared with the month you started",
-  "Whether ChatGPT, Gemini and Google's AI answers name your practice",
+  { title: "And 50% more visibility", text: "How often you show up in Google and AI, up 50% against the month you started." },
 ];
 
 const forYou = [
@@ -92,32 +95,32 @@ const notForYou = [
 
 const faqs: Faq[] = [
   {
-    question: "What counts as page one?",
+    question: "What counts toward the goal?",
     answer:
-      "One of the top 10 Google results, or a top 3 spot in the Google map, when someone searches from your practice's town. We check from your town because that is where your patients search.",
+      "Two things, and both must be true. First, 5 of your 10 agreed keywords are on Google's page one, in the Google map's top 3, or named in AI answers like ChatGPT, Gemini and Google's AI, searched from your town. Second, your visibility in Google and AI is up 50% against your starting month.",
+  },
+  {
+    question: "What does 50% more visibility mean?",
+    answer:
+      "In your first month we measure how often your practice shows up in Google search, the Google map and AI answers. The goal is 50% more than that. Your portal shows both numbers side by side.",
   },
   {
     question: "Who picks the 10 keywords?",
     answer:
-      "We do it together. Our free check suggests local searches we can win, like a service plus your town, and you agree to the final 10 before we start.",
+      "We do it together. Our free check suggests local searches we can win in Google and AI answers, like a service plus your town, and you agree to the final 10 before we start.",
   },
   {
-    question: "When does the 90 days start?",
+    question: "How long does it take?",
     answer:
-      "2 weeks after your new website goes live. A new site often dips for a short time while Google catches up, so we wait 2 weeks before the clock starts.",
+      "There is no waiting period. Most practices should get there within 90 days, and some sooner. Billing starts the month the goal is reached, even if that is month 1.",
   },
   {
     question: "What do I pay before the goal is reached?",
-    answer:
-      "Nothing. There is no setup fee and we build your new website. The $2,000 monthly fee starts the month 5 of your 10 keywords reach page one or the map's top 3.",
+    answer: `Nothing. There is no setup fee, we build your new website, and there is no monthly fee until the goal is reached. From that month it is ${MONTHLY} a month.`,
   },
   {
-    question: "What if you miss the goal by day 90?",
-    answer: "We keep working for free until we reach it. You don't pay the monthly fee until 5 of your 10 keywords are there.",
-  },
-  {
-    question: "Is there a minimum term?",
-    answer: "Yes, 6 months once billing starts. Before the goal is reached, you pay nothing.",
+    question: "What if I leave before you reach the goal?",
+    answer: "You owe nothing.",
   },
   {
     question: "Do you run ads?",
@@ -125,17 +128,18 @@ const faqs: Faq[] = [
   },
   {
     question: "How do I know it's working?",
-    answer: "You get a login to your own portal. It shows where each of your 10 keywords sits from your town, updated every week.",
+    answer:
+      "You get a login to your own portal. Every week it shows where each of your 10 keywords sits in Google and AI answers from your town, and your visibility against your starting month.",
   },
   {
     question: "Will this bring a set number of new patients?",
     answer:
-      "We don't promise a number of new patients. The goal is about where you show up on Google, and you can check it in your portal every week.",
+      "We don't promise a number of new patients. The goal is about where you show up in Google and AI, and you can check it in your portal every week.",
   },
   {
     question: "Why can't every practice get this offer?",
     answer:
-      "Some towns and searches are too crowded to win in 90 days. We only offer it where our free check says we can reach the goal. If your market is not one of them, we tell you.",
+      "Some towns and searches are too crowded to win. We only offer it where our free check says we can reach the goal. If your market is not one of them, we tell you.",
   },
 ];
 
@@ -162,11 +166,11 @@ export default async function Page() {
           { name: "Pay for results", href: PATH },
         ]}
         eyebrow="For dental practices"
-        title="No page one, no monthly fee."
+        title="50% more visibility in Google and AI."
         intro={
           <p>
-            No setup fee, and we build your new website. You pay $2,000 a month only once 5 of your 10 agreed local keywords reach
-            Google&apos;s page one or the map&apos;s top 3, searched from your town.
+            You pay nothing until we get you there. No setup fee, and we build your new website. The monthly fee of {MONTHLY} starts only
+            once 5 of your 10 chosen keywords are on Google&apos;s page one, in the map&apos;s top 3 or named in AI answers, searched from your town.
           </p>
         }
         actions={
@@ -213,7 +217,7 @@ export default async function Page() {
             id="measure-title"
             eyebrow="What we measure"
             title="One clear goal you can check every week."
-            intro="The monthly fee starts only when all four parts of the goal are true."
+            intro="The goal has two parts: your keywords and your visibility. The monthly fee starts only when both are true."
           />
           <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-5">
             {goal.map((g, i) => (
@@ -228,20 +232,15 @@ export default async function Page() {
           </ol>
           <div data-reveal className="mt-6 grid gap-4 lg:grid-cols-2 lg:gap-5">
             <div className="rounded-[20px] border border-line p-6 sm:p-8">
-              <h3 className="text-[1.125rem] font-semibold tracking-[-0.015em]">Also in your portal, not part of the goal</h3>
-              <ul className="mt-4 space-y-3">
-                {alsoTracked.map((t) => (
-                  <li key={t} className="flex gap-3 text-small text-body">
-                    <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400" />
-                    {t}
-                  </li>
-                ))}
-              </ul>
+              <h3 className="text-[1.125rem] font-semibold tracking-[-0.015em]">No waiting period</h3>
+              <p className="mt-4 text-small text-body">
+                Billing starts the month the goal is reached, which can be month 1. Most practices should get there within 90 days.
+              </p>
             </div>
             <div className="rounded-[20px] border border-line p-6 sm:p-8">
               <h3 className="text-[1.125rem] font-semibold tracking-[-0.015em]">What the goal does not cover</h3>
               <p className="mt-4 text-small text-body">
-                The goal is about your 10 agreed keywords only. It is not a promise about other searches, or about a number of new patients.
+                The goal is about your 10 agreed keywords and your visibility only. It is not a promise about other searches, or about a number of new patients.
               </p>
             </div>
           </div>
