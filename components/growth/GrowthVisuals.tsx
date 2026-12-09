@@ -128,10 +128,8 @@ export function PortalMock() {
             <path d={arc} fill="none" stroke="rgb(255 255 255 / 0.08)" strokeWidth="14" strokeLinecap="round" />
             <path className="mock-draw" d="M20 110 A90 90 0 0 1 173.6 46.4" fill="none" stroke="url(#gw-gauge)" strokeWidth="14" strokeLinecap="round" pathLength={1} />
           </svg>
-          <div className="absolute inset-x-0 bottom-0 text-center">
-            <p className="font-display text-[2rem] font-semibold leading-none text-hi">+50%</p>
-            <p className="mt-1 text-[0.6875rem] text-meta">Visibility on Google vs. your first 4 weeks</p>
-          </div>
+          <p className="absolute inset-x-0 top-[52%] text-center font-display text-[2rem] font-semibold leading-none text-hi">+50%</p>
+          <p className="mt-2 text-center text-[0.6875rem] text-meta">Visibility on Google vs. your first 4 weeks</p>
         </div>
         <div>
           <p className="text-[0.6875rem] uppercase tracking-[0.14em] text-meta">Rankings we report</p>
@@ -166,8 +164,8 @@ export function PortalMock() {
             <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
               <span className="text-[0.6875rem] text-body">{n}</span>
               <span
-                className="mock-bar block w-full rounded-t-md bg-gradient-to-t from-brand-600 to-violet-300"
-                style={{ height: `${(n / Math.max(...portalLeads)) * 70}%`, "--b": i } as React.CSSProperties}
+                className="block w-full rounded-t-md bg-gradient-to-t from-brand-600 to-violet-300"
+                style={{ height: `${(n / Math.max(...portalLeads)) * 70}%` }}
               />
               <span className="text-[0.625rem] text-meta">W{i + 1}</span>
             </div>

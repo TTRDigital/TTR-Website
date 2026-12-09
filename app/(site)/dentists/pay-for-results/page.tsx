@@ -16,8 +16,7 @@ import { ResultsVideo } from "@/components/home/ResultsVideo";
  * Dentist landing page for the TTR Growth offer (TTR-4012). Not in the
  * sitemap, header or footer until Kia approves the words and design.
  * Copy rules: no em dashes, no top-spot or ranking guarantees, no patient
- * numbers, no day count as a promise ("90 days" only as the average in
- * TIMING), no open-ended "we keep working" (CAP sets the 6-month limit), nothing beyond the goal as written below. CORE appears twice (hero
+ * numbers, no day count or average as a promise (TIMING), no open-ended "we keep working" (CAP sets the 6-month limit), nothing beyond the goal as written below. CORE appears twice (hero
  * and form); "your audit spells out what counts" only in the goal section and
  * the FAQ. The FAQ list feeds both the visible FAQ and its FAQPage schema.
  * Mockups are labelled "Example" and use made-up data, no client names.
@@ -39,7 +38,8 @@ const CORE = "We do the work until you get the result. Then you pay. Simple as t
 const GOAL_LINE = "50% more visibility: your practice shown more often on Google search and the map, across all your services.";
 const SUPPORT =
   "The same work also helps you show up in AI answers like ChatGPT and Google's AI, and across the web. But Google is what we measure, and you start paying only once you're 50% more visible there.";
-const TIMING = "Most practices get there in about 90 days, and your audit gives you a timeline.";
+// No day count or average as a claim (Ben, Dec 9). Baseline is weeks 1 to 4, so the first goal check is in weeks 8 and 9.
+const TIMING = "Your audit gives you a realistic timeline for your practice. The first goal check is in week 8 and 9.";
 const CAP =
   "If we haven't reached your goal within 6 months, either of us can walk away and you owe nothing. Your website goes back the way we got it, unless we both agree to keep going.";
 const SPELLS_OUT = "Your audit spells out what counts for your practice.";
@@ -168,7 +168,7 @@ const faqs: Faq[] = [
     answer:
       "No. We optimize your whole presence, so you show up more across all your services. Your audit points out a few of your main money keywords with real potential, and you'll see them in your portal, but your goal is visibility, not a short list of keywords.",
   },
-  { question: "How long does it take?", answer: `${TIMING} Billing starts the month the goal is reached, even if that is month 1.` },
+  { question: "How long does it take?", answer: `${TIMING} Billing starts the month the goal is reached.` },
   {
     question: "What do I pay before the goal is reached?",
     answer: `Nothing. There is no setup fee, we build your new website, and there is no monthly fee until your practice is 50% more visible on Google. From that month it is ${MONTHLY} a month. You never pay for the months before.`,
