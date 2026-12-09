@@ -47,7 +47,8 @@ const wireName: Record<Field, string> = {
   phone: "phone",
 };
 
-export const GROWTH_THANKS = "Thanks. We'll check where you stand from your town and get back to you within one business day.";
+export const GROWTH_THANKS =
+  "Thanks. We'll check where you stand from your town and get back to you within one business day with your audit and whether you qualify.";
 
 function storedVisit() {
   // The tracker keeps the first referrer and landing page of the visit in sessionStorage.
@@ -223,7 +224,7 @@ export function GrowthForm({ phone, phoneHref }: { phone: string; phoneHref: str
             </>
           ) : (
             <>
-              Check where I stand
+              See if you qualify
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
             </>
           )}
