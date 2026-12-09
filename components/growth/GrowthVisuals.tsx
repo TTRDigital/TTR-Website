@@ -145,7 +145,7 @@ export function PortalMock() {
                     on ? "bg-[#3ddc97]/15 text-[#3ddc97]" : "bg-violet-400/15 text-lavender-200"
                   }`}
                 >
-                  {on ? "Page one" : "Climbing"}
+                  {on ? "Page one" : "Improving"}
                 </span>
               </li>
             ))}

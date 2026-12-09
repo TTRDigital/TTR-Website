@@ -38,7 +38,7 @@ const CORE = "We do the work until you get the result. Then you pay. Simple as t
 // AI answers are reported, never part of the goal. Keywords are reported, never a condition.
 const GOAL_LINE = "50% more visibility: your practice shown more often on Google search and the map, across all your services.";
 const SUPPORT =
-  "You'll also show up more in AI answers like ChatGPT and Google's AI, and across the web. But Google is what we measure, and you start paying only once you're 50% more visible there.";
+  "The same work also helps you show up in AI answers like ChatGPT and Google's AI, and across the web. But Google is what we measure, and you start paying only once you're 50% more visible there.";
 const TIMING = "Most practices get there in about 90 days, and your audit gives you a timeline.";
 const CAP =
   "If we haven't reached your goal within 6 months, either of us can walk away and you owe nothing. Your website goes back the way we got it, unless we both agree to keep going.";
@@ -70,7 +70,7 @@ const dealStrip: { key: string; text: React.ReactNode }[] = [
 ];
 
 const channels = [
-  { mock: <SearchMock />, title: "Google search", text: "On page one for the searches your patients make." },
+  { mock: <SearchMock />, title: "Google search", text: "Showing up for the searches your patients make." },
   { mock: <MapMock />, title: "Your Google Business Profile", text: "In the map, where people pick a practice near them." },
   { mock: <AiMock />, title: "AI answers", text: "Named when patients ask ChatGPT, Gemini or Google AI." },
 ];
@@ -105,7 +105,7 @@ const timeline = [
         title: "Your own portal",
         text: "See everything we're doing, every piece of content, and your rankings from your town in Google, the map and AI answers.",
       },
-      { title: "Rankings start to climb", text: "As Google picks up the new site, rankings start to climb, step by step." },
+      { title: "We keep improving", text: "As Google picks up the new site, we keep improving it every week and you watch your rankings in your portal." },
       {
         title: "We track what counts",
         text: "Calls and appointment requests from the website, so you see how many visitors turn into calls and bookings.",
@@ -218,7 +218,6 @@ export default async function Page() {
             <p className="mt-6 font-display text-[1.375rem] font-semibold leading-snug tracking-[-0.015em] text-hi sm:text-[1.5rem]">{CORE}</p>
           </>
         }
-        intro={<p>Organic only: Google, the map and AI. No ads and no paying for clicks. You see the result before you pay.</p>}
         actions={
           <>
             <Button href="#check" size="lg" magnetic track="audit_cta_click">
