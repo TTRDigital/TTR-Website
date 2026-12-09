@@ -49,7 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
     title: "Dental SEO: 50% More Visibility in Google | TTR Digital Marketing",
     description:
-      "For dentists who qualify: organic only, no ads. You pay nothing until your practice is 50% more visible on Google search and the map, measured with Google's own numbers.",
+      "For dentists who qualify: 50% more visibility on Google search and the map, measured with Google's own numbers. You pay only after your goal is reached.",
     path: PATH,
     ogTitle: "50% more visibility in Google",
     eyebrow: "For dental practices",
@@ -61,11 +61,7 @@ const dealStrip: { key: string; text: React.ReactNode }[] = [
   { key: "site", text: "We build your site" },
   {
     key: "price",
-    text: (
-      <>
-        {MONTHLY} a month, only after your goal is reached.
-      </>
-    ),
+    text: "Pay only after your goal is reached",
   },
   { key: "leave", text: "Leave anytime before, owe nothing" },
 ];
@@ -115,6 +111,17 @@ const timeline = [
   },
 ];
 
+const included = [
+  "A new website, built for you",
+  "Hosting and security",
+  "Speed and technical SEO",
+  "Content every week",
+  "Work on your Google rankings",
+  "Your Google Business Profile, handled",
+  "Building your site's authority",
+  "Your own portal, updated every week",
+];
+
 const auditItems = [
   { icon: MapPin, title: "Where you rank today", text: "Searched from your town, in Google, the map and AI answers." },
   { icon: TrendingUp, title: "Your Google traffic", text: "Your estimated Google traffic and the searches you show up for." },
@@ -130,14 +137,14 @@ const goalParts = [
 
 const forYou = [
   "You run a dental practice in the US",
-  "You want more patients from Google search, the map and AI answers, without paid ads",
+  "You want more patients from Google search, the map and AI answers",
   "You are happy for us to build you a new website",
   "You can give us access to your website and Google Business Profile",
   "You can share real photos of your team and office",
 ];
 
 const notForYou = [
-  "You want paid ads. This offer is organic only",
+  "You only want paid ads and nothing organic",
   "You are not a dental practice. For now it is dentists only",
   "You can't give us access to your Google Business Profile",
   "We already work with a dental practice in your area",
@@ -183,7 +190,7 @@ const faqs: Faq[] = [
   {
     question: "Do you run ads?",
     answer:
-      "No. This offer is organic only: Google search, your Google Business Profile (the map) and AI answers like ChatGPT, Gemini and Google AI. You don't pay for clicks.",
+      "Yes. This offer is organic only, because we believe it's the best long-term marketing for a practice. Google Ads is a separate service you can add on top, with its own price, to bring in more calls while your organic visibility grows. Ask us on your audit call. Ads don't count toward your goal.",
   },
   {
     question: "How do I know it's working?",
@@ -255,9 +262,9 @@ export default async function Page() {
         <div className="container-page">
           <SectionHeading
             id="channels-title"
-            eyebrow="Organic only"
-            title="No ads. No paying for clicks."
-            intro="Patients who find you organically, on Google, the map and AI, are the best, highest-quality patients. We show value first: you see the result before you pay."
+            eyebrow="This offer is organic"
+            title="Organic first. Ads if you want them."
+            intro="Patients who find you organically, on Google, the map and AI, are the best, highest-quality patients, and we believe organic is the best marketing a practice can invest in. That's what this offer is. If you also want ads, we run Google Ads as a separate service you can add on top, to bring in more calls while your organic visibility grows. Just ask us."
           />
           <ul className="mt-14 grid gap-5 md:grid-cols-3 lg:mt-20">
             {channels.map((c, i) => (
@@ -317,6 +324,45 @@ export default async function Page() {
             </div>
             <div className="lg:col-span-7">
               <HomepagePreview />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section aria-labelledby="pricing-title" className="section-pad relative overflow-hidden border-t border-line">
+        <div aria-hidden="true" className="leak -right-40 top-10 h-[520px] w-[520px] opacity-30" />
+        <div className="container-page grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+          <div className="lg:col-span-5">
+            <SectionHeading id="pricing-title" eyebrow="Pricing" title="One fixed price. No other fees." />
+            <div data-reveal className="mt-10">
+              <p className="font-display text-[clamp(2.75rem,2rem+3vw,4rem)] font-semibold leading-none tracking-[-0.03em] text-hi">
+                {MONTHLY}
+                <span className="ml-2 text-[0.4em] font-medium tracking-normal text-meta">a month</span>
+              </p>
+              <p className="mt-4 text-lead text-body">Starts the month after your goal is reached. Nothing before that: no setup fee, no website fee.</p>
+            </div>
+            <div data-reveal className="mt-8">
+              <Button href="#check" size="lg" magnetic track="audit_cta_click">
+                See if you qualify
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              </Button>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <div data-reveal className="card rounded-[24px] p-6 sm:p-8">
+              <h3 className="text-[1.125rem] font-semibold tracking-[-0.015em]">Everything included</h3>
+              <ul className="mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+                {included.map((item) => (
+                  <li key={item} className="flex gap-3 text-body">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-violet-400/15 text-violet-300">
+                      <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 border-t border-line pt-4 text-small text-meta">Google Ads is a separate add-on if you want it.</p>
             </div>
           </div>
         </div>
