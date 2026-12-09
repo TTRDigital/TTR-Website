@@ -149,6 +149,11 @@ const faqs: Faq[] = [
     question: "Is there a minimum?",
     answer: "Yes. Once the goal is reached and billing starts, it's a 6-month commitment. Before that you owe nothing and can leave anytime.",
   },
+  {
+    question: "What if I don't want to continue once you reach the goal?",
+    answer:
+      "No problem. If you stop before your 6 months are complete, we put your website back to the one you had, with the same setup we received. Once your 6 months are complete, you keep everything.",
+  },
   { question: "What if it takes longer?", answer: LONGER },
   { question: "What if I leave before you reach the goal?", answer: "You owe nothing." },
   {
