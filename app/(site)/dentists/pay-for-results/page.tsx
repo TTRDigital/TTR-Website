@@ -31,12 +31,15 @@ const CORE = "We do the work until you get the result. Then you pay. Simple as t
 const TIMING =
   "It might take 1 month or 4. Your audit gives you a timeline for your practice. On average, practices get there in about 90 days.";
 const LONGER = "If it takes longer, we keep working. You still pay nothing until we get there.";
+const KEYWORDS =
+  "Based on your audit, we choose the keywords with real potential for your practice over the next 3 months, and go after those.";
+const FEE_STARTS = `The monthly fee of ${MONTHLY} starts once your visibility is up 50% and money keywords from your audit reach page one. Your audit spells out what counts for your practice.`;
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
     title: "Dental SEO: 50% More Visibility in Google and AI | TTR Digital Marketing",
     description:
-      "For dentists who qualify: you pay nothing until we reach the goal. 50% more visibility in Google and AI, and 5 of your 10 local keywords on page one, the map's top 3 or in AI answers.",
+      "For dentists who qualify: organic only, no ads. You pay nothing until we reach the goal: 50% more search visibility in Google and AI, and money keywords on Google's first page.",
     path: PATH,
     ogTitle: "50% more visibility in Google and AI",
     eyebrow: "For dental practices",
@@ -47,7 +50,7 @@ const deal = [
   { label: "Setup fee", value: "None" },
   { label: "New website", value: "We build it" },
   { label: "Before the goal", value: "You pay nothing" },
-  { label: "Monthly fee", value: `${MONTHLY}, from the month both parts of the goal are reached` },
+  { label: "Monthly fee", value: `${MONTHLY}, once visibility is up 50% and money keywords reach page one` },
   { label: "Takes longer?", value: "We keep working. You still pay nothing" },
   { label: "Leave before the goal?", value: "You owe nothing" },
 ];
@@ -69,8 +72,8 @@ const applySteps = [
     text: "Within one business day you get your audit, whether you qualify, and the timeline we're looking at for your practice.",
   },
   {
-    title: "We pick 10 keywords together",
-    text: "Local searches your patients make, like a service plus your town. You agree to all 10, and we record your starting visibility.",
+    title: "We choose your keywords",
+    text: `${KEYWORDS} We also record your starting visibility.`,
   },
 ];
 
@@ -92,13 +95,10 @@ const timeline = [
 ];
 
 const goal = [
-  { title: "5 of your 10 keywords", text: "The 10 local keywords we agree on together at the start." },
-  {
-    title: "On page one, in the map's top 3 or in AI answers",
-    text: "One of the top 10 Google results, a top 3 spot in the Google map, or named in ChatGPT, Gemini or Google AI answers.",
-  },
+  { title: "50% more search visibility", text: "How often you show up in Google and AI, up 50% against the month you started." },
+  { title: "Money keywords on page one", text: "A few of your money keywords from your audit on Google's first page." },
   { title: "Searched from your town", text: "We check from your practice's own town, because that is where your patients search." },
-  { title: "And 50% more visibility", text: "How often you show up in Google and AI, up 50% against the month you started." },
+  { title: "Written in your audit", text: "Your audit spells out what counts for your practice, so you know exactly when billing starts." },
 ];
 
 const forYou = [
@@ -120,7 +120,7 @@ const faqs: Faq[] = [
   {
     question: "What counts toward the goal?",
     answer:
-      "Two things, and both must be true. First, 5 of your 10 agreed keywords are on Google's page one, in the Google map's top 3, or named in AI answers like ChatGPT, Gemini and Google AI, searched from your town. Second, your visibility in Google and AI is up 50% against your starting month.",
+      "Two things: 50% more search visibility in Google and AI than your starting month, and a few of your money keywords on Google's first page, searched from your town. Your audit spells out what counts for your practice before we start.",
   },
   {
     question: "What does 50% more visibility mean?",
@@ -133,17 +133,16 @@ const faqs: Faq[] = [
       "No. Every practice applies first. We audit your location, website, competitors and Google Business Profile, then tell you whether you qualify and what timeline we're looking at. We only take practices where our audit says we can get the result.",
   },
   {
-    question: "Who picks the 10 keywords?",
-    answer:
-      "We do it together. Your audit suggests local searches we can win in Google, the map and AI answers, like a service plus your town, and you agree to the final 10 before we start.",
+    question: "Who chooses the keywords?",
+    answer: `We do. ${KEYWORDS}`,
   },
   {
     question: "How long does it take?",
-    answer: `${TIMING} Billing starts the month both parts of the goal are reached, even if that is month 1.`,
+    answer: `${TIMING} Billing starts the month the goal is reached, even if that is month 1.`,
   },
   {
     question: "What do I pay before the goal is reached?",
-    answer: `Nothing. There is no setup fee, we build your new website, and there is no monthly fee until both parts of the goal are reached. From that month it is ${MONTHLY} a month. You never pay for the months before.`,
+    answer: `Nothing. There is no setup fee, we build your new website, and there is no monthly fee until your visibility is up 50% and money keywords from your audit reach page one. From that month it is ${MONTHLY} a month. You never pay for the months before.`,
   },
   {
     question: "What if it takes longer?",
@@ -156,7 +155,7 @@ const faqs: Faq[] = [
   {
     question: "Do you run ads?",
     answer:
-      "No. This offer is organic only: Google search, your Google Business Profile (the map) and AI answers like ChatGPT, Gemini and Google AI. No paid ads.",
+      "No. This offer is organic only: Google search, your Google Business Profile (the map) and AI answers like ChatGPT, Gemini and Google AI. You don't pay for clicks.",
   },
   {
     question: "How do I know it's working?",
@@ -198,10 +197,9 @@ export default async function Page() {
           <>
             <p className="font-display text-[1.375rem] font-semibold leading-snug tracking-[-0.015em] text-hi">{CORE}</p>
             <p className="mt-4">
-              No setup fee, and we build your new website. The monthly fee of {MONTHLY} starts only once we reach both parts of the goal:
-              5 of your 10 chosen keywords on Google&apos;s page one, in the map&apos;s top 3 or named in AI answers, searched from your
-              town, and your visibility in Google and AI up 50%.
+              Organic only: Google, the map and AI. No ads and no paying for clicks. We show value first, so you see the result before you pay.
             </p>
+            <p className="mt-4">No setup fee, and we build your new website. {FEE_STARTS}</p>
           </>
         }
         actions={
@@ -234,7 +232,12 @@ export default async function Page() {
       {/* The three things we handle */}
       <section aria-labelledby="channels-title" className="relative border-t border-line py-16 lg:py-24">
         <div className="container-page">
-          <SectionHeading id="channels-title" eyebrow="What we handle" title="Three places patients find you." />
+          <SectionHeading
+            id="channels-title"
+            eyebrow="Organic only"
+            title="No ads. No paying for clicks."
+            intro="Patients who find you organically, on Google, the map and AI, are the best, highest-quality patients. We show value first: you see the result before you pay."
+          />
           <ul className="mt-12 grid gap-4 md:grid-cols-3 lg:mt-16 lg:gap-5">
             {channels.map(({ icon: Icon, title, text }, i) => (
               <li key={title} data-reveal style={{ "--i": i } as React.CSSProperties} className="card rounded-[20px] p-6 sm:p-8">
@@ -275,7 +278,7 @@ export default async function Page() {
             ))}
           </ol>
           <p data-reveal className="mt-8 rounded-[20px] border border-violet-400/25 bg-[radial-gradient(100%_100%_at_0%_0%,rgb(110_31_168/0.3),transparent_60%),var(--ink-900)] p-6 font-display text-[1.25rem] font-semibold text-hi sm:p-8">
-            Once the goal is reached, the monthly fee starts.
+            Once your visibility is up 50% and money keywords from your audit reach page one, the monthly fee starts.
           </p>
         </div>
       </section>
@@ -288,7 +291,7 @@ export default async function Page() {
             id="measure-title"
             eyebrow="What we measure"
             title="One clear goal you can check every week."
-            intro="The goal has two parts: your keywords and your visibility. The monthly fee starts only when both are true."
+            intro="50% more search visibility in Google and AI, and a few of your money keywords on Google's first page. No hidden conditions: your audit spells out what counts."
           />
           <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-5">
             {goal.map((g, i) => (
@@ -311,7 +314,7 @@ export default async function Page() {
             <div className="rounded-[20px] border border-line p-6 sm:p-8">
               <h3 className="text-[1.125rem] font-semibold tracking-[-0.015em]">What the goal does not cover</h3>
               <p className="mt-4 text-small text-body">
-                The goal is about your 10 agreed keywords and your visibility only. It is not a promise about other searches, or about a number of new patients.
+                The goal is about your visibility and the money keywords in your audit only. It is not a promise about other searches, or about a number of new patients.
               </p>
             </div>
           </div>
