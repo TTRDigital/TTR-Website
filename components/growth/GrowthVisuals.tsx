@@ -5,7 +5,6 @@
    globals.css, and show their final state with reduced motion or no script. */
 import type { ReactNode } from "react";
 import { MapPin, Search, Star } from "lucide-react";
-import { GridDots } from "@/components/growth/GridDots";
 
 function ExampleTag() {
   return <span className="shrink-0 rounded-full border border-line-strong px-2 py-0.5 text-[0.6875rem] text-meta">Example</span>;
@@ -26,44 +25,6 @@ function Frame({ title, aside, children, className = "" }: { title: string; asid
       </div>
       <div className="mt-4">{children}</div>
     </div>
-  );
-}
-
-/* ---------- Hero: 9x9 map grid around the practice, red to green ---------- */
-
-const RED = "#ff6b81";
-const AMBER = "#ffb86b";
-const GREEN = "#3ddc97";
-
-export function MapGridVisual() {
-  return (
-    <Frame title="The map around your practice">
-      <div className="relative mx-auto aspect-square w-full max-w-[22rem] rounded-2xl border border-line bg-[radial-gradient(circle_at_50%_50%,rgb(110_31_168/0.25),transparent_70%),var(--ink-950)] p-3 sm:p-4">
-        {/* faint street lines */}
-        <div className="absolute inset-0 rounded-2xl bg-[linear-gradient(rgb(255_255_255/0.04)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.04)_1px,transparent_1px)] bg-[size:22%_22%]" />
-        <GridDots />
-        <span className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-[85%] items-center justify-center rounded-full bg-[image:var(--grad-brand)] text-white shadow-[0_0_30px_-2px_rgb(166_107_255/0.9)]">
-          <MapPin className="h-4 w-4" strokeWidth={2} />
-        </span>
-      </div>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[0.6875rem] text-meta">
-        <span className="flex items-center gap-3">
-          <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full" style={{ background: RED }} /> Not showing
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full" style={{ background: AMBER }} /> Close
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full" style={{ background: GREEN }} /> Showing
-          </span>
-        </span>
-        <span className="flex items-center gap-2">
-          Searched from your town
-          <span className="mock-dot whitespace-nowrap rounded-full bg-[#3ddc97]/15 px-2 py-0.5 font-semibold text-[#3ddc97]">+50% visibility</span>
-        </span>
-      </div>
-    </Frame>
   );
 }
 

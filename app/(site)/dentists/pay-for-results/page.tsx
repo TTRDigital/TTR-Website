@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { ArrowRight, Check, LayoutTemplate, MapPin, Phone, Swords, TrendingUp, BadgeCheck, X } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
-import { getSiteSettings } from "@/lib/content";
+import { getHomeContent, getSiteSettings } from "@/lib/content";
 import type { Faq } from "@/lib/content";
 import { PageHero } from "@/components/sections/PageHero";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { SectionHeading, MaskedWords } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { GrowthFormLazy } from "@/components/forms/GrowthFormLazy";
-import { AiMock, HomepagePreview, MapGridVisual, MapMock, PortalMock, SearchMock } from "@/components/growth/GrowthVisuals";
+import { AiMock, HomepagePreview, MapMock, PortalMock, SearchMock } from "@/components/growth/GrowthVisuals";
+import { HeroChannels } from "@/components/growth/HeroChannels";
+import { ResultsVideo } from "@/components/home/ResultsVideo";
 
 /*
  * Dentist landing page for the TTR Growth offer (TTR-4012). Not in the
@@ -163,7 +165,7 @@ const faqs: Faq[] = [
       "Yes, a 6-month commitment, counted from your first paid month. Need to leave early? Give us 60 days' written notice and pay for those months. If you leave before 6 paid months, we put your website back the way we got it. After 6 paid months, everything we built is yours.",
   },
   { question: "What if it takes longer?", answer: LONGER },
-  { question: "What if I leave before you reach the goal?", answer: "You owe nothing." },
+  { question: "What if I leave before you reach the goal?", answer: "You owe nothing, and we put your website back the way we got it." },
   {
     question: "Do you run ads?",
     answer:
@@ -181,6 +183,15 @@ const faqs: Faq[] = [
   },
 ];
 
+/*
+ * "Real results": 2 or 3 cropped screenshots Kia picks from TTR OS, each with a
+ * one-line caption. Empty until the build lane sends the files; while empty the
+ * block renders nothing. Add entries like
+ *   { src: "/growth/result-1.webp", width: 1200, height: 750, alt: "...", caption: "..." }
+ * with the image saved under public/growth/.
+ */
+const realResults: { src: string; width: number; height: number; alt: string; caption: string }[] = [];
+
 /** Marked placeholder for Kia. Not a claim: it shows only what still needs real proof. */
 function KiaPlaceholder({ children }: { children: string }) {
   return (
@@ -196,7 +207,8 @@ function KiaPlaceholder({ children }: { children: string }) {
 const hoverCard = "transition-[transform,border-color] duration-300 ease-out-expo hover:-translate-y-1 hover:border-violet-400/35";
 
 export default async function Page() {
-  const settings = await getSiteSettings();
+  // The video testimonial and results footnote come from the home page content (Sanity, with the code fallback).
+  const [settings, home] = await Promise.all([getSiteSettings(), getHomeContent()]);
 
   return (
     <>
@@ -221,7 +233,7 @@ export default async function Page() {
             </Button>
           </>
         }
-        visual={<MapGridVisual />}
+        visual={<HeroChannels />}
       />
 
       {/* The deal, as a slim strip */}
@@ -429,6 +441,29 @@ export default async function Page() {
       <section aria-labelledby="proof-title" className="section-pad relative border-t border-line">
         <div className="container-page">
           <SectionHeading id="proof-title" eyebrow="Proof" title="What our clients see." />
+          {home.results.video ? (
+            <div className="mx-auto mt-14 max-w-4xl lg:mt-20">
+              <ResultsVideo video={home.results.video} />
+            </div>
+          ) : null}
+          {realResults.length ? (
+            <div className="mt-14 lg:mt-20">
+              <h3 data-reveal className="text-h3 font-semibold">
+                Real results
+              </h3>
+              <ul className={`mt-8 grid gap-4 lg:gap-5 ${realResults.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
+                {realResults.map((r, i) => (
+                  <li key={r.src} data-reveal style={{ "--i": i } as React.CSSProperties}>
+                    <figure className="m-0 overflow-hidden rounded-[20px] border border-line bg-ink-900">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- small cropped screenshots, sized and lazy */}
+                      <img src={r.src} width={r.width} height={r.height} alt={r.alt} loading="lazy" decoding="async" className="h-auto w-full" />
+                      <figcaption className="border-t border-line px-4 py-3 text-small text-body">{r.caption}</figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           <ul className="mt-14 grid gap-4 sm:grid-cols-3 lg:mt-20 lg:gap-5">
             {[0, 1, 2].map((i) => (
               <li key={i} data-reveal style={{ "--i": i } as React.CSSProperties} className={`card rounded-[20px] p-6 sm:p-8 ${hoverCard}`}>
@@ -441,6 +476,7 @@ export default async function Page() {
               </li>
             ))}
           </ul>
+          <p className="mt-8 text-micro text-meta">{home.results.footnote}</p>
         </div>
       </section>
 
