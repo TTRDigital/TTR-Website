@@ -1004,3 +1004,34 @@ a:focus-visible > .link-underline {
     transform: none;
   }
 }
+
+/* ==========================================================================
+   Dentist Growth page (/dentists/pay-for-results)
+   ========================================================================== */
+
+/* Map grid: dots fade from their "before" to their "after" colour on reveal */
+.grid-dot {
+  background-color: var(--to);
+  box-shadow: 0 0 10px -2px var(--to);
+  transition:
+    background-color 0.7s var(--ease-out) var(--dl, 0s),
+    box-shadow 0.7s var(--ease-out) var(--dl, 0s);
+}
+[data-reveal-ready] [data-reveal]:not([data-in]) .grid-dot {
+  background-color: var(--from);
+  box-shadow: 0 0 10px -2px var(--from);
+}
+
+/* Vertical timeline: the progress line fills with scroll where supported */
+.growth-fill {
+  transform-origin: top;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .growth-fill {
+      animation: fill-y linear both;
+      animation-timeline: view();
+      animation-range: entry 15% cover 75%;
+    }
+  }
+}

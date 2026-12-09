@@ -36,7 +36,8 @@ export function Header({ services, mainLinks, ctaLabel, phone, phoneHref }: Prop
   const closeTimer = useRef<number | undefined>(undefined);
   const navRef = useRef<HTMLElement>(null);
   // The dentist Growth page has its own form: its audit buttons jump there, not to the general contact form.
-  const auditHref = pathname === "/" ? "#audit" : pathname === "/dentists/pay-for-results" ? "#check" : "/contact";
+  const growthPage = pathname === "/dentists/pay-for-results";
+  const auditHref = pathname === "/" ? "#audit" : growthPage ? "#check" : "/contact";
 
   /* Transparent at top, glass after scrolling, hide on down, show on up. */
   useEffect(() => {
@@ -207,7 +208,7 @@ export function Header({ services, mainLinks, ctaLabel, phone, phoneHref }: Prop
                   data-track="audit_cta_click"
                   className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[image:var(--grad-brand)] px-5 text-small font-medium text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_8px_24px_-10px_rgb(138_47_208/0.9)] transition-shadow duration-300 hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.28),0_0_0_1px_rgb(196_155_255/0.45),0_12px_36px_-8px_rgb(166_107_255/0.9)]"
                 >
-                  {ctaLabel}
+                  {growthPage ? "See if you qualify" : ctaLabel}
                   <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 </Link>
               </Magnetic>
@@ -232,13 +233,13 @@ export function Header({ services, mainLinks, ctaLabel, phone, phoneHref }: Prop
         onClose={() => setMobileOpen(false)}
         services={services}
         mainLinks={mainLinks}
-        ctaLabel={ctaLabel}
+        ctaLabel={growthPage ? "See if you qualify" : ctaLabel}
         phone={phone}
         phoneHref={phoneHref}
         auditHref={auditHref}
       />
 
-      <MobileActionBar hidden={mobileOpen} phoneHref={phoneHref} auditHref={auditHref} ctaLabel={ctaLabel} />
+      <MobileActionBar hidden={mobileOpen} phoneHref={phoneHref} auditHref={auditHref} ctaLabel={growthPage ? "See if you qualify" : ctaLabel} />
     </>
   );
 }

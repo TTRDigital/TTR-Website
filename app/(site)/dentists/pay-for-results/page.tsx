@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
-import { ArrowRight, Check, MapPin, Phone, Search, Sparkles, X } from "lucide-react";
+import { ArrowRight, Check, Phone, X } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 import { getSiteSettings } from "@/lib/content";
 import type { Faq } from "@/lib/content";
 import { PageHero } from "@/components/sections/PageHero";
-import { Process } from "@/components/sections/Process";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { SectionHeading, MaskedWords } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
-import { GrowthForm } from "@/components/forms/GrowthForm";
+import { GrowthFormLazy } from "@/components/forms/GrowthFormLazy";
+import { AiMock, MapGridVisual, MapMock, PortalMock, SearchMock } from "@/components/growth/GrowthVisuals";
 
 /*
  * Dentist landing page for the TTR Growth offer (TTR-4012). Not in the
  * sitemap, header or footer until Kia approves the words and design.
  * Copy rules: no em dashes, no top-spot or ranking guarantees, no patient
  * numbers, no day count as a promise ("90 days" only as the average in
- * TIMING), nothing beyond the goal as written below. The FAQ list feeds both
- * the visible FAQ and its FAQPage schema, so they always match.
+ * TIMING), nothing beyond the goal as written below. CORE appears twice (hero
+ * and form); "your audit spells out what counts" only in the goal section and
+ * the FAQ. The FAQ list feeds both the visible FAQ and its FAQPage schema.
+ * Mockups are labelled "Example" and use made-up data, no client names.
  */
 
 export const revalidate = 300;
@@ -33,7 +35,7 @@ const TIMING =
 const LONGER = "If it takes longer, we keep working. You still pay nothing until we get there.";
 const KEYWORDS =
   "Based on your audit, we choose the keywords with real potential for your practice over the next 3 months, and go after those.";
-const FEE_STARTS = `The monthly fee of ${MONTHLY} starts once your visibility is up 50% and money keywords from your audit reach page one. Your audit spells out what counts for your practice.`;
+const SPELLS_OUT = "Your audit spells out what counts for your practice.";
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
@@ -46,66 +48,63 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const deal = [
-  { label: "Setup fee", value: "None" },
-  { label: "New website", value: "We build it" },
-  { label: "Before the goal", value: "You pay nothing" },
-  { label: "Monthly fee", value: `${MONTHLY}, once visibility is up 50% and money keywords reach page one` },
-  { label: "Takes longer?", value: "We keep working. You still pay nothing" },
-  { label: "Leave before the goal?", value: "You owe nothing" },
-];
+const dealStrip = ["No setup fee", "We build your site", `${MONTHLY}/mo only after the goal`, "Leave anytime before, owe nothing"];
 
 const channels = [
-  { icon: Search, title: "Google search", text: "Your practice on page one for the local searches your patients make." },
-  { icon: MapPin, title: "Your Google Business Profile", text: "The map: the top 3 practices people see when they search near them." },
-  { icon: Sparkles, title: "AI answers", text: "ChatGPT, Gemini and Google AI naming your practice when patients ask." },
+  { mock: <SearchMock />, title: "Google search", text: "On page one for the searches your patients make." },
+  { mock: <MapMock />, title: "Your Google Business Profile", text: "In the map, where people pick a practice near them." },
+  { mock: <AiMock />, title: "AI answers", text: "Named when patients ask ChatGPT, Gemini or Google AI." },
 ];
 
 const applySteps = [
-  { title: "Apply", text: "Tell us your practice, your town and your main services. It takes about a minute." },
-  {
-    title: "We audit your practice",
-    text: "Your location, your website, your competitors and your Google Business Profile, searched from your town.",
-  },
-  {
-    title: "You hear if you qualify",
-    text: "Within one business day you get your audit, whether you qualify, and the timeline we're looking at for your practice.",
-  },
-  {
-    title: "We choose your keywords",
-    text: `${KEYWORDS} We also record your starting visibility.`,
-  },
+  { title: "Apply", text: "Your practice, town and main services. About a minute." },
+  { title: "We audit", text: "Your location, website, competitors and Business Profile." },
+  { title: "You hear back", text: "Within one business day: whether you qualify, and the timeline." },
+  { title: "We choose your keywords", text: KEYWORDS },
 ];
 
 const timeline = [
-  { title: "A new website", text: "Clean and fast, live in 7 to 10 days." },
-  { title: "The technical side first", text: "Speed, setup, and everything Google needs to read your site." },
-  { title: "Then content every week", text: "You approve every piece before it goes live." },
-  { title: "Building your site's authority", text: "Other trusted sites mention and link to you." },
-  { title: "Your Google Business Profile", text: "We optimize it fully and post to it for you." },
   {
-    title: "Your own portal",
-    text: "See everything we're doing, every piece of content, and your rankings from your town in Google, the map and AI answers.",
+    phase: "Week 1",
+    steps: [
+      { title: "A new website", text: "Clean and fast, live in 7 to 10 days." },
+      { title: "The technical side first", text: "Speed, setup, and everything Google needs to read your site." },
+    ],
   },
-  { title: "Rankings start to climb", text: "As Google picks up the new site, rankings start to climb, step by step." },
   {
-    title: "We track what counts",
-    text: "Calls and appointment requests from the website, so you see how many visitors turn into calls and bookings.",
+    phase: "Weeks 2+",
+    steps: [
+      { title: "Content every week", text: "You approve every piece before it goes live." },
+      { title: "Building your site's authority", text: "Other trusted sites mention and link to you." },
+      { title: "Your Google Business Profile", text: "We optimize it fully and post to it for you." },
+    ],
+  },
+  {
+    phase: "Ongoing",
+    steps: [
+      {
+        title: "Your own portal",
+        text: "See everything we're doing, every piece of content, and your rankings from your town in Google, the map and AI answers.",
+      },
+      { title: "Rankings start to climb", text: "As Google picks up the new site, rankings start to climb, step by step." },
+      {
+        title: "We track what counts",
+        text: "Calls and appointment requests from the website, so you see how many visitors turn into calls and bookings.",
+      },
+    ],
   },
 ];
 
-const goal = [
-  { title: "50% more search visibility", text: "How often you show up in Google and AI, up 50% against the month you started." },
-  { title: "Money keywords on page one", text: "A few of your money keywords from your audit on Google's first page." },
-  { title: "Searched from your town", text: "We check from your practice's own town, because that is where your patients search." },
-  { title: "Written in your audit", text: "Your audit spells out what counts for your practice, so you know exactly when billing starts." },
+const goalParts = [
+  { title: "50% more search visibility", text: "How often you show up in Google and AI, up 50% against your first month." },
+  { title: "Money keywords on page one", text: "A few of your money keywords from your audit on Google's first page, searched from your town." },
 ];
 
 const forYou = [
   "You run a dental practice in the US",
-  "You want more patients to find you in Google search, the Google map and AI answers, without paid ads",
+  "You want more patients from Google search, the map and AI answers, without paid ads",
   "You are happy for us to build you a new website",
-  "You can give us access to your website and your Google Business Profile",
+  "You can give us access to your website and Google Business Profile",
   "You can share real photos of your team and office",
 ];
 
@@ -119,8 +118,7 @@ const notForYou = [
 const faqs: Faq[] = [
   {
     question: "What counts toward the goal?",
-    answer:
-      "Two things: 50% more search visibility in Google and AI than your starting month, and a few of your money keywords on Google's first page, searched from your town. Your audit spells out what counts for your practice before we start.",
+    answer: `Two things: 50% more search visibility in Google and AI than your starting month, and a few of your money keywords on Google's first page, searched from your town. ${SPELLS_OUT}`,
   },
   {
     question: "What does 50% more visibility mean?",
@@ -132,26 +130,14 @@ const faqs: Faq[] = [
     answer:
       "No. Every practice applies first. We audit your location, website, competitors and Google Business Profile, then tell you whether you qualify and what timeline we're looking at. We only take practices where our audit says we can get the result.",
   },
-  {
-    question: "Who chooses the keywords?",
-    answer: `We do. ${KEYWORDS}`,
-  },
-  {
-    question: "How long does it take?",
-    answer: `${TIMING} Billing starts the month the goal is reached, even if that is month 1.`,
-  },
+  { question: "Who chooses the keywords?", answer: `We do. ${KEYWORDS}` },
+  { question: "How long does it take?", answer: `${TIMING} Billing starts the month the goal is reached, even if that is month 1.` },
   {
     question: "What do I pay before the goal is reached?",
     answer: `Nothing. There is no setup fee, we build your new website, and there is no monthly fee until your visibility is up 50% and money keywords from your audit reach page one. From that month it is ${MONTHLY} a month. You never pay for the months before.`,
   },
-  {
-    question: "What if it takes longer?",
-    answer: LONGER,
-  },
-  {
-    question: "What if I leave before you reach the goal?",
-    answer: "You owe nothing.",
-  },
+  { question: "What if it takes longer?", answer: LONGER },
+  { question: "What if I leave before you reach the goal?", answer: "You owe nothing." },
   {
     question: "Do you run ads?",
     answer:
@@ -181,6 +167,8 @@ function KiaPlaceholder({ children }: { children: string }) {
   );
 }
 
+const hoverCard = "transition-[transform,border-color] duration-300 ease-out-expo hover:-translate-y-1 hover:border-violet-400/35";
+
 export default async function Page() {
   const settings = await getSiteSettings();
 
@@ -195,11 +183,8 @@ export default async function Page() {
         title="50% more visibility in Google and AI."
         intro={
           <>
-            <p className="font-display text-[1.375rem] font-semibold leading-snug tracking-[-0.015em] text-hi">{CORE}</p>
-            <p className="mt-4">
-              Organic only: Google, the map and AI. No ads and no paying for clicks. We show value first, so you see the result before you pay.
-            </p>
-            <p className="mt-4">No setup fee, and we build your new website. {FEE_STARTS}</p>
+            <p className="font-display text-[1.375rem] font-semibold leading-snug tracking-[-0.015em] text-hi sm:text-[1.5rem]">{CORE}</p>
+            <p className="mt-4">Organic only: Google, the map and AI. No ads and no paying for clicks. You see the result before you pay.</p>
           </>
         }
         actions={
@@ -214,23 +199,26 @@ export default async function Page() {
             </Button>
           </>
         }
-        visual={
-          <div className="glass rounded-[28px] p-6 shadow-[0_40px_120px_-50px_rgb(110_31_168/0.9)] sm:p-8">
-            <p className="text-micro font-medium uppercase tracking-[0.18em] text-lavender-200">The deal</p>
-            <dl className="mt-5 divide-y divide-line">
-              {deal.map((d) => (
-                <div key={d.label} className="flex flex-col gap-1 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                  <dt className="shrink-0 text-small text-meta">{d.label}</dt>
-                  <dd className="font-display text-[1.0625rem] font-semibold text-hi sm:text-right">{d.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        }
+        visual={<MapGridVisual />}
       />
 
-      {/* The three things we handle */}
-      <section aria-labelledby="channels-title" className="relative border-t border-line py-16 lg:py-24">
+      {/* The deal, as a slim strip */}
+      <section aria-label="The deal" className="border-y border-line bg-white/[0.02]">
+        <ul className="container-page grid grid-cols-2 gap-x-4 gap-y-3 py-5 lg:flex lg:items-center lg:justify-between lg:py-6">
+          {dealStrip.map((d) => (
+            <li key={d} className="flex items-center gap-2.5 text-small font-medium text-hi">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-violet-400/15 text-violet-300">
+                <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+              </span>
+              {d}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Organic only: three places patients find you */}
+      <section aria-labelledby="channels-title" className="section-pad relative overflow-hidden">
+        <div aria-hidden="true" className="leak -right-40 top-10 h-[520px] w-[520px] opacity-30" />
         <div className="container-page">
           <SectionHeading
             id="channels-title"
@@ -238,98 +226,129 @@ export default async function Page() {
             title="No ads. No paying for clicks."
             intro="Patients who find you organically, on Google, the map and AI, are the best, highest-quality patients. We show value first: you see the result before you pay."
           />
-          <ul className="mt-12 grid gap-4 md:grid-cols-3 lg:mt-16 lg:gap-5">
-            {channels.map(({ icon: Icon, title, text }, i) => (
-              <li key={title} data-reveal style={{ "--i": i } as React.CSSProperties} className="card rounded-[20px] p-6 sm:p-8">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-line-strong bg-white/[0.03] text-violet-300">
-                  <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
-                </span>
-                <h3 className="mt-6 text-[1.25rem] font-semibold tracking-[-0.015em]">{title}</h3>
-                <p className="mt-2 text-small text-body">{text}</p>
+          <ul className="mt-14 grid gap-5 md:grid-cols-3 lg:mt-20">
+            {channels.map((c, i) => (
+              <li key={c.title} data-reveal style={{ "--i": i } as React.CSSProperties} className={`group/ch flex flex-col rounded-[24px] ${hoverCard}`}>
+                <div className="flex-1 [&>div]:h-full">{c.mock}</div>
+                <h3 className="mt-6 text-[1.25rem] font-semibold tracking-[-0.015em]">{c.title}</h3>
+                <p className="mt-2 text-small text-body">{c.text}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <Process
-        data={{
-          eyebrow: "How it starts",
-          heading: "Every practice applies first.",
-          intro: "We don't take everybody. Your free audit tells us both whether we can get you the result and how long it should take.",
-          steps: applySteps,
-        }}
-      />
-
-      {/* How we get you there */}
-      <section aria-labelledby="timeline-title" className="section-pad relative overflow-hidden border-t border-line">
-        <div aria-hidden="true" className="leak -right-40 top-10 h-[520px] w-[520px] opacity-30" />
+      {/* Apply first: compact row */}
+      <section aria-labelledby="apply-title" className="relative border-t border-line py-16 lg:py-24">
         <div className="container-page">
-          <SectionHeading id="timeline-title" eyebrow="How we get you there" title="The work, step by step." intro={CORE} />
-          <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-5">
-            {timeline.map((t, i) => (
-              <li key={t.title} data-reveal style={{ "--i": i % 4 } as React.CSSProperties} className="card rounded-[20px] p-6 sm:p-7">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-violet-400/50 bg-ink-950 font-display text-small font-semibold text-lavender-100">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-6 text-[1.125rem] font-semibold tracking-[-0.015em]">{t.title}</h3>
-                <p className="mt-2 text-small text-body">{t.text}</p>
+          <SectionHeading
+            id="apply-title"
+            eyebrow="Why we can't take everyone"
+            title="Every practice applies first."
+            intro="We only take practices where our audit says we can get the result."
+          />
+          <ol className="mt-12 grid gap-3 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+            {applySteps.map((s, i) => (
+              <li key={s.title} data-reveal style={{ "--i": i } as React.CSSProperties} className={`card relative rounded-[20px] p-5 sm:p-6 ${hoverCard}`}>
+                <div className="flex items-center gap-3">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-violet-400/50 bg-ink-950 font-display text-micro font-semibold text-lavender-100">
+                    {i + 1}
+                  </span>
+                  <h3 className="text-[1.0625rem] font-semibold tracking-[-0.01em]">{s.title}</h3>
+                </div>
+                <p className="mt-3 text-small text-body">{s.text}</p>
+                {i < applySteps.length - 1 ? (
+                  <ArrowRight aria-hidden="true" className="absolute -right-3 top-1/2 z-[1] hidden h-5 w-5 -translate-y-1/2 text-violet-300 lg:block" strokeWidth={1.5} />
+                ) : null}
               </li>
             ))}
           </ol>
-          <p data-reveal className="mt-8 rounded-[20px] border border-violet-400/25 bg-[radial-gradient(100%_100%_at_0%_0%,rgb(110_31_168/0.3),transparent_60%),var(--ink-900)] p-6 font-display text-[1.25rem] font-semibold text-hi sm:p-8">
-            Once your visibility is up 50% and money keywords from your audit reach page one, the monthly fee starts.
-          </p>
         </div>
       </section>
 
-      {/* What we measure */}
-      <section aria-labelledby="measure-title" className="section-pad relative overflow-hidden border-t border-line">
-        <div aria-hidden="true" className="leak -left-40 top-10 h-[520px] w-[520px] opacity-30" />
-        <div className="container-page">
-          <SectionHeading
-            id="measure-title"
-            eyebrow="What we measure"
-            title="One clear goal you can check every week."
-            intro="50% more search visibility in Google and AI, and a few of your money keywords on Google's first page. No hidden conditions: your audit spells out what counts."
-          />
-          <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-5">
-            {goal.map((g, i) => (
-              <li key={g.title} data-reveal style={{ "--i": i } as React.CSSProperties} className="card rounded-[20px] p-6 sm:p-8">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-violet-400/15 text-violet-300">
-                  <Check className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                </span>
-                <h3 className="mt-6 text-[1.25rem] font-semibold tracking-[-0.015em]">{g.title}</h3>
-                <p className="mt-2 text-small text-body">{g.text}</p>
-              </li>
-            ))}
-          </ol>
-          <div data-reveal className="mt-6 grid gap-4 lg:grid-cols-2 lg:gap-5">
-            <div className="rounded-[20px] border border-line p-6 sm:p-8">
-              <h3 className="text-[1.125rem] font-semibold tracking-[-0.015em]">How long it takes</h3>
-              <p className="mt-4 text-small text-body">
-                {TIMING} {LONGER}
-              </p>
+      {/* How we get you there: vertical timeline */}
+      <section aria-labelledby="timeline-title" className="section-pad relative overflow-hidden border-t border-line">
+        <div aria-hidden="true" className="leak -left-40 top-20 h-[520px] w-[520px] opacity-30" />
+        <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-[calc(var(--header-h)+40px)]">
+              <SectionHeading id="timeline-title" eyebrow="How we get you there" title="The work, step by step." />
             </div>
-            <div className="rounded-[20px] border border-line p-6 sm:p-8">
-              <h3 className="text-[1.125rem] font-semibold tracking-[-0.015em]">What the goal does not cover</h3>
-              <p className="mt-4 text-small text-body">
-                The goal is about your visibility and the money keywords in your audit only. It is not a promise about other searches, or about a number of new patients.
-              </p>
+          </div>
+          <div className="relative lg:col-span-7">
+            <div aria-hidden="true" className="absolute bottom-4 left-[15px] top-2 w-px bg-line-strong">
+              <div className="growth-fill h-full w-full bg-gradient-to-b from-violet-300 via-violet-400 to-[#3ddc97] shadow-[0_0_12px_rgb(166_107_255/0.8)]" />
+            </div>
+            <div className="space-y-12">
+              {timeline.map((group) => (
+                <div key={group.phase}>
+                  <p data-reveal className="relative flex items-center gap-4 pl-0">
+                    <span className="relative z-[1] h-[31px] w-[31px] shrink-0 rounded-full border border-violet-400/60 bg-ink-950 shadow-[0_0_0_6px_var(--ink-950),0_0_24px_-4px_rgb(166_107_255/0.8)]">
+                      <span className="absolute inset-[9px] rounded-full bg-violet-400" />
+                    </span>
+                    <span className="text-micro font-medium uppercase tracking-[0.18em] text-lavender-200">{group.phase}</span>
+                  </p>
+                  <ol className="mt-5 space-y-4 pl-12">
+                    {group.steps.map((s, i) => (
+                      <li key={s.title} data-reveal style={{ "--i": i } as React.CSSProperties} className={`card rounded-[18px] p-5 sm:p-6 ${hoverCard}`}>
+                        <h3 className="text-[1.125rem] font-semibold tracking-[-0.015em]">{s.title}</h3>
+                        <p className="mt-1.5 text-small text-body">{s.text}</p>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+              <div data-reveal className="relative flex items-center gap-4">
+                <span className="relative z-[1] flex h-[31px] w-[31px] shrink-0 items-center justify-center rounded-full bg-[#3ddc97] text-ink-950 shadow-[0_0_0_6px_var(--ink-950),0_0_24px_-4px_rgb(61_220_151/0.8)]">
+                  <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+                </span>
+                <p className="font-display text-[1.125rem] font-semibold text-hi sm:text-[1.25rem]">
+                  Once your visibility is up 50% and money keywords from your audit reach page one, the monthly fee starts.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Who it is for */}
+      {/* The goal, timing and the portal */}
+      <section aria-labelledby="measure-title" className="section-pad relative overflow-hidden border-t border-line">
+        <div className="container-page grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="lg:col-span-5">
+            <SectionHeading id="measure-title" eyebrow="What we measure" title="One clear goal you can check every week." />
+            <ul className="mt-10 space-y-4">
+              {goalParts.map((g, i) => (
+                <li key={g.title} data-reveal style={{ "--i": i } as React.CSSProperties} className="flex gap-4">
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#3ddc97]/15 text-[#3ddc97]">
+                    <Check className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="text-[1.125rem] font-semibold tracking-[-0.015em]">{g.title}</h3>
+                    <p className="mt-1 text-small text-body">{g.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p data-reveal className="mt-6 text-small text-body">
+              No hidden conditions. {SPELLS_OUT} The goal is not a promise about other searches, or about a number of new patients.
+            </p>
+            <div data-reveal className="mt-8 rounded-[20px] border border-line p-6">
+              <h3 className="text-[1.0625rem] font-semibold tracking-[-0.015em]">How long it takes</h3>
+              <p className="mt-2 text-small text-body">
+                {TIMING} {LONGER}
+              </p>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <PortalMock />
+          </div>
+        </div>
+      </section>
+
+      {/* Who it's for */}
       <section aria-labelledby="fit-title" className="section-pad relative border-t border-line">
         <div className="container-page">
-          <SectionHeading
-            id="fit-title"
-            eyebrow="Why we can't take everyone"
-            title="Built for dentists, and only where we can win."
-            intro="We only take practices where our audit says we can get the result. Some towns and searches are too crowded, and we would rather tell you than take your time."
-          />
+          <SectionHeading id="fit-title" eyebrow="Who it's for" title="Built for dentists, and only where we can win." />
           <div className="mt-14 grid gap-4 lg:mt-20 lg:grid-cols-2 lg:gap-5">
             <div data-reveal className="rounded-[20px] border border-violet-400/25 bg-[radial-gradient(100%_100%_at_0%_0%,rgb(110_31_168/0.3),transparent_60%),var(--ink-900)] p-6 sm:p-8">
               <h3 className="text-h3 font-semibold">A good fit if</h3>
@@ -361,20 +380,22 @@ export default async function Page() {
         </div>
       </section>
 
-      {/* Proof: placeholders for Kia. No client names, no numbers until Kia adds real ones. */}
+      {/* Proof: stat card slots for Kia. No client names, no numbers until Kia adds real ones. */}
       <section aria-labelledby="proof-title" className="section-pad relative border-t border-line">
         <div className="container-page">
           <SectionHeading id="proof-title" eyebrow="Proof" title="What our clients see." />
-          <div className="mt-14 grid gap-4 lg:mt-20 lg:grid-cols-2 lg:gap-5">
-            {[0, 1].map((i) => (
-              <div key={i} data-reveal style={{ "--i": i } as React.CSSProperties} className="card rounded-[20px] p-8">
-                <p className="text-micro font-medium uppercase tracking-[0.18em] text-lavender-200">Client result</p>
-                <p className="mt-4 text-lead text-hi">
+          <ul className="mt-14 grid gap-4 sm:grid-cols-3 lg:mt-20 lg:gap-5">
+            {[0, 1, 2].map((i) => (
+              <li key={i} data-reveal style={{ "--i": i } as React.CSSProperties} className={`card rounded-[20px] p-6 sm:p-8 ${hoverCard}`}>
+                <p className="font-display text-[2.5rem] font-semibold leading-none text-hi">
+                  <KiaPlaceholder>[Kia: add number]</KiaPlaceholder>
+                </p>
+                <p className="mt-4 text-small text-body">
                   <KiaPlaceholder>[Kia: add proof]</KiaPlaceholder>
                 </p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -389,8 +410,8 @@ export default async function Page() {
             <h2 id="check-title" data-reveal-words className="text-h2 font-semibold">
               <MaskedWords text="See if you qualify." />
             </h2>
-            <p data-reveal className="mt-6 text-lead text-body">
-              Every practice applies first. We don&apos;t take everybody, only practices where our audit says we can get the result.
+            <p data-reveal className="mt-6 font-display text-[1.375rem] font-semibold leading-snug tracking-[-0.015em] text-hi">
+              {CORE}
             </p>
             <ul className="mt-10 space-y-4">
               {[
@@ -412,7 +433,7 @@ export default async function Page() {
               <h3 className="font-display text-h3 font-semibold">Apply for a free audit</h3>
               <p className="mt-2 text-small text-meta">Takes about a minute.</p>
               <div className="mt-8">
-                <GrowthForm phone={settings.phone} phoneHref={settings.phoneHref} />
+                <GrowthFormLazy phone={settings.phone} phoneHref={settings.phoneHref} />
               </div>
             </div>
           </div>
