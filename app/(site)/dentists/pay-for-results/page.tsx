@@ -12,6 +12,7 @@ import { HomepagePreview, PortalMock } from "@/components/growth/GrowthVisuals";
 import { VisibilityScroll } from "@/components/growth/VisibilityScroll";
 import { HowWeDoIt } from "@/components/growth/HowWeDoIt";
 import { HeroChannels } from "@/components/growth/HeroChannels";
+import { AiMini, MapMini, OrganicVsAds, SearchMini } from "@/components/growth/OrganicVisuals";
 import { ResultsVideo } from "@/components/home/ResultsVideo";
 
 /*
@@ -70,9 +71,9 @@ const dealStrip: { key: string; text: React.ReactNode }[] = [
 ];
 
 const channels = [
-  { icon: Search, title: "Google search", text: "Showing up for the searches your patients make." },
-  { icon: MapPin, title: "Your Google Business Profile", text: "In the map, where people pick a practice near them." },
-  { icon: Sparkles, title: "AI answers", text: "Named when patients ask ChatGPT, Gemini or Google AI." },
+  { icon: Search, title: "Google search", text: "Showing up for the searches your patients make.", Visual: SearchMini },
+  { icon: MapPin, title: "Your Google Business Profile", text: "In the map, where people pick a practice near them.", Visual: MapMini },
+  { icon: Sparkles, title: "AI answers", text: "Named when patients ask ChatGPT, Gemini or Google AI.", Visual: AiMini },
 ];
 
 const applySteps = [
@@ -227,20 +228,28 @@ export default async function Page() {
       <section aria-labelledby="channels-title" className="section-pad relative overflow-hidden">
         <div aria-hidden="true" className="leak -right-40 top-10 h-[520px] w-[520px] opacity-30" />
         <div className="container-page">
-          <SectionHeading
-            id="channels-title"
-            eyebrow="This offer is organic"
-            title="Organic first. Ads if you want them."
-            intro="Patients who find you organically, on Google, the map and AI, are the best, highest-quality patients, and we believe organic is the best marketing a practice can invest in. That's what this offer is. If you also want ads, we run Google Ads as a separate service you can add on top, to bring in more calls while your organic visibility grows. Just ask us."
-          />
-          <ul className="mt-12 grid gap-4 md:grid-cols-3 lg:mt-16 lg:gap-5">
-            {channels.map(({ icon: Icon, title, text }, i) => (
-              <li key={title} data-reveal style={{ "--i": i } as React.CSSProperties} className={`card rounded-[20px] p-6 sm:p-8 ${hoverCard}`}>
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-line-strong bg-white/[0.03] text-violet-300">
-                  <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
-                </span>
-                <h3 className="mt-6 text-[1.25rem] font-semibold tracking-[-0.015em]">{title}</h3>
-                <p className="mt-2 text-small text-body">{text}</p>
+          <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:items-center lg:gap-12 xl:gap-16">
+            <SectionHeading
+              id="channels-title"
+              eyebrow="This offer is organic"
+              title="Organic first. Ads if you want them."
+              intro="Patients who find you organically, on Google, the map and AI, are the best, highest-quality patients, and we believe organic is the best marketing a practice can invest in. That's what this offer is. If you also want ads, we run Google Ads as a separate service you can add on top, to bring in more calls while your organic visibility grows. Just ask us."
+            />
+            <div className="hidden lg:block">
+              <OrganicVsAds />
+            </div>
+          </div>
+          <ul data-anim className="mt-12 grid gap-4 md:grid-cols-3 lg:mt-16 lg:gap-5">
+            {channels.map(({ icon: Icon, title, text, Visual }, i) => (
+              <li key={title} data-reveal style={{ "--i": i } as React.CSSProperties} className="ov-hover">
+                <div className="card h-full rounded-[20px] p-4 transition-[transform,border-color,box-shadow] duration-300 ease-out-expo hover:-translate-y-1 hover:border-violet-400/40 hover:shadow-[0_0_48px_-12px_rgb(166_107_255/0.55)] sm:p-5">
+                  <Visual />
+                  <h3 className="mt-5 flex items-start gap-2 px-1 text-[1.25rem] font-semibold tracking-[-0.015em]">
+                    <Icon className="mt-[0.4em] h-4 w-4 shrink-0 text-violet-300" strokeWidth={1.75} aria-hidden="true" />
+                    {title}
+                  </h3>
+                  <p className="mt-2 px-1 text-small text-body">{text}</p>
+                </div>
               </li>
             ))}
           </ul>
