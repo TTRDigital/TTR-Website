@@ -123,8 +123,8 @@ export function VisibilityScroll() {
               <figure key={s.label} className="m-0">
                 <figcaption className="mb-3 text-small font-medium text-hi">{s.label}</figcaption>
                 <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white">
-                  <ExampleChip className="absolute bottom-2.5 right-2.5 z-[2]" />
                   <Page rank={s.rank} query={query} />
+                  <div className="flex justify-end border-t border-[#ebebeb] bg-white px-3 py-1.5"><ExampleChip /></div>
                 </div>
               </figure>
             ))}
@@ -158,8 +158,8 @@ export function VisibilityScroll() {
                 {status}
               </p>
               <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white shadow-[0_40px_100px_-30px_rgb(0_0_0/0.8)]">
-                <ExampleChip className="absolute bottom-2.5 right-2.5 z-[2]" />
                 <Page rank={stage.rank} query={query} />
+                  <div className="flex justify-end border-t border-[#ebebeb] bg-white px-3 py-1.5"><ExampleChip /></div>
               </div>
               <div aria-hidden="true" className="mt-4 h-1 overflow-hidden rounded-full bg-white/10">
                 <span className="block h-full rounded-full bg-violet-400 transition-[width] duration-200" style={{ width: `${Math.round(p * 100)}%` }} />

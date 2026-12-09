@@ -121,7 +121,6 @@ export function HeroChannels() {
       </div>
 
       <div className="relative mt-3 overflow-hidden rounded-2xl border border-white/10 bg-white shadow-[0_40px_100px_-30px_rgb(0_0_0/0.8),0_0_0_1px_rgb(255_255_255/0.04)]">
-        <ExampleChip className="absolute bottom-2.5 right-2.5 z-[2]" />
         <div className="grid">
           {TABS.map(({ key }, i) => (
             <div
@@ -136,6 +135,7 @@ export function HeroChannels() {
             </div>
           ))}
         </div>
+        <div className="flex justify-end border-t border-[#ebebeb] bg-white px-3 py-1.5"><ExampleChip /></div>
       </div>
     </div>
   );

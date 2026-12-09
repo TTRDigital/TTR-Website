@@ -55,7 +55,7 @@ const COLUMNS = [
 ];
 
 const PHASES = [
-  { title: "Set up and clean up", text: "New website, profile cleanup, bad links cleaned, citations fixed, tracking set up." },
+  { title: "Set up and clean up", text: "New website (live in 7 to 10 days), profile cleanup, bad links cleaned, citations fixed, tracking set up." },
   { title: "Build", text: "Weekly content, links, citations, posts and photos, AI-ready pages." },
   { title: "Grow", text: "We watch the numbers every week and keep pushing what works, toward your goal and beyond." },
 ];
