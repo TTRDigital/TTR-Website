@@ -183,26 +183,6 @@ const faqs: Faq[] = [
   },
 ];
 
-/*
- * "Real results": 2 or 3 cropped screenshots Kia picks from TTR OS, each with a
- * one-line caption. Empty until the build lane sends the files; while empty the
- * block renders nothing. Add entries like
- *   { src: "/growth/result-1.webp", width: 1200, height: 750, alt: "...", caption: "..." }
- * with the image saved under public/growth/.
- */
-const realResults: { src: string; width: number; height: number; alt: string; caption: string }[] = [];
-
-/** Marked placeholder for Kia. Not a claim: it shows only what still needs real proof. */
-function KiaPlaceholder({ children }: { children: string }) {
-  return (
-    <span
-      className="inline-flex items-center rounded-md border border-dashed border-cyan-400/60 bg-cyan-400/10 px-2 py-0.5 font-mono text-[0.8em] font-medium tracking-tight text-cyan-400"
-      title="Placeholder for Kia: replace with real proof before this page goes live"
-    >
-      {children}
-    </span>
-  );
-}
 
 const hoverCard = "transition-[transform,border-color] duration-300 ease-out-expo hover:-translate-y-1 hover:border-violet-400/35";
 
@@ -437,7 +417,7 @@ export default async function Page() {
         </div>
       </section>
 
-      {/* Proof: stat card slots for Kia. No client names, no numbers until Kia adds real ones. */}
+      {/* Proof: Dr. Adili's video only. Kia's decision: no client results on the public page; he shows them on demo calls. */}
       <section aria-labelledby="proof-title" className="section-pad relative border-t border-line">
         <div className="container-page">
           <SectionHeading id="proof-title" eyebrow="Proof" title="What our clients see." />
@@ -446,37 +426,10 @@ export default async function Page() {
               <ResultsVideo video={home.results.video} />
             </div>
           ) : null}
-          {realResults.length ? (
-            <div className="mt-14 lg:mt-20">
-              <h3 data-reveal className="text-h3 font-semibold">
-                Real results
-              </h3>
-              <ul className={`mt-8 grid gap-4 lg:gap-5 ${realResults.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
-                {realResults.map((r, i) => (
-                  <li key={r.src} data-reveal style={{ "--i": i } as React.CSSProperties}>
-                    <figure className="m-0 overflow-hidden rounded-[20px] border border-line bg-ink-900">
-                      {/* eslint-disable-next-line @next/next/no-img-element -- small cropped screenshots, sized and lazy */}
-                      <img src={r.src} width={r.width} height={r.height} alt={r.alt} loading="lazy" decoding="async" className="h-auto w-full" />
-                      <figcaption className="border-t border-line px-4 py-3 text-small text-body">{r.caption}</figcaption>
-                    </figure>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-          <ul className="mt-14 grid gap-4 sm:grid-cols-3 lg:mt-20 lg:gap-5">
-            {[0, 1, 2].map((i) => (
-              <li key={i} data-reveal style={{ "--i": i } as React.CSSProperties} className={`card rounded-[20px] p-6 sm:p-8 ${hoverCard}`}>
-                <p className="font-display text-[2.5rem] font-semibold leading-none text-hi">
-                  <KiaPlaceholder>[Kia: add number]</KiaPlaceholder>
-                </p>
-                <p className="mt-4 text-small text-body">
-                  <KiaPlaceholder>[Kia: add proof]</KiaPlaceholder>
-                </p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 text-micro text-meta">{home.results.footnote}</p>
+          <p data-reveal className="mx-auto mt-10 max-w-4xl text-lead text-body">
+            On your audit call we&apos;ll walk you through real rankings from practices like yours.
+          </p>
+          <p className="mx-auto mt-6 max-w-4xl text-micro text-meta">{home.results.footnote}</p>
         </div>
       </section>
 
