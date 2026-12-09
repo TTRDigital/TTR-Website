@@ -28,7 +28,6 @@ const PATH = "/dentists/pay-for-results";
 // Final terms (Kia's doc rev 21, "Price update", Dec 9 evening): $2,500 a month once the goal is reached,
 // nothing owed for the months before, and a 6-month commitment from the first paid month, shown openly.
 const MONTHLY = "$2,500";
-const COMMITMENT = "6-month commitment once billing starts";
 
 const CORE = "We do the work until you get the result. Then you pay. Simple as that.";
 const TIMING =
@@ -49,7 +48,20 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const dealStrip = ["No setup fee", "We build your site", `${MONTHLY}/mo only after the goal`, COMMITMENT, "Leave anytime before, owe nothing"];
+// "6-month commitment." is kept on one line so the hyphen never breaks on mobile.
+const dealStrip: { key: string; text: React.ReactNode }[] = [
+  { key: "setup", text: "No setup fee" },
+  { key: "site", text: "We build your site" },
+  {
+    key: "price",
+    text: (
+      <>
+        {MONTHLY} a month, only after your goal is reached. <span className="whitespace-nowrap">6-month commitment.</span>
+      </>
+    ),
+  },
+  { key: "leave", text: "Leave anytime before, owe nothing" },
+];
 
 const channels = [
   { mock: <SearchMock />, title: "Google search", text: "On page one for the searches your patients make." },
@@ -61,7 +73,7 @@ const applySteps = [
   { title: "Apply", text: "Your practice, town and main services. About a minute." },
   { title: "We audit", text: "Your location, website, competitors and Business Profile." },
   { title: "You hear back", text: "Within one business day: your audit, a first look at your new homepage, whether you qualify, and the timeline." },
-  { title: "We choose your keywords", text: KEYWORDS },
+  { title: "We choose your keywords", text: `You sign a service agreement, then we get to work. ${KEYWORDS}` },
 ];
 
 const timeline = [
@@ -147,12 +159,8 @@ const faqs: Faq[] = [
   },
   {
     question: "Is there a minimum?",
-    answer: "Yes. Once the goal is reached and billing starts, it's a 6-month commitment. Before that you owe nothing and can leave anytime.",
-  },
-  {
-    question: "What if I don't want to continue once you reach the goal?",
     answer:
-      "No problem. If you stop before your 6 months are complete, we put your website back to the one you had, with the same setup we received. Once your 6 months are complete, you keep everything.",
+      "Yes, a 6-month commitment, counted from your first paid month. Need to leave early? Give us 60 days' written notice and pay for those months. If you leave before 6 paid months, we put your website back the way we got it. After 6 paid months, everything we built is yours.",
   },
   { question: "What if it takes longer?", answer: LONGER },
   { question: "What if I leave before you reach the goal?", answer: "You owe nothing." },
@@ -220,11 +228,11 @@ export default async function Page() {
       <section aria-label="The deal" className="border-y border-line bg-white/[0.02]">
         <ul className="container-page grid grid-cols-2 gap-x-4 gap-y-3 py-5 lg:flex lg:items-center lg:justify-between lg:py-6">
           {dealStrip.map((d) => (
-            <li key={d} className="flex items-center gap-2.5 text-small font-medium text-hi">
+            <li key={d.key} className="flex items-center gap-2.5 text-small font-medium text-hi">
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-violet-400/15 text-violet-300">
                 <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
               </span>
-              {d}
+              {d.text}
             </li>
           ))}
         </ul>
@@ -340,7 +348,7 @@ export default async function Page() {
                   <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
                 </span>
                 <p className="font-display text-[1.125rem] font-semibold text-hi sm:text-[1.25rem]">
-                  Once your visibility is up 50% and money keywords from your audit reach page one, the monthly fee of {MONTHLY} starts, with a 6-month commitment.
+                  Once your visibility is up 50% and money keywords from your audit reach page one, the monthly fee of {MONTHLY} starts. 6-month commitment starts with your first paid month.
                 </p>
               </div>
             </div>
