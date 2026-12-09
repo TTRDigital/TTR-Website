@@ -1,48 +1,35 @@
 "use client";
 
 import { useEffect, useState, type ComponentType } from "react";
-import { GA_ID, GTM_ID, analyticsEnabled, firstPhoneTap, flushQueuedEvents, track, type TrackEvent } from "@/lib/analytics";
+import { GTM_ID, analyticsEnabled, firstPhoneTap, track, type TrackEvent } from "@/lib/analytics";
 
 const INTERACTIONS = ["pointerdown", "keydown", "touchstart", "scroll"] as const;
 const TRACKED = new Set<string>(["click_to_call", "audit_cta_click", "generate_lead"]);
 
 /**
- * GA4 / GTM load on the first interaction so they never cost page speed.
+ * GTM (when NEXT_PUBLIC_GTM_ID is set) loads on the first interaction so it never costs page speed. GA4 is not loaded
+ * here: the inline snippet from Ga4Tag loads it for every visitor (see ga4Snippet in lib/analytics.ts).
  * Clicks are tracked by delegation: every tel: link fires click_to_call and
  * any element with data-track="<event>" fires that event.
  */
-type Tags = { GoogleAnalytics: ComponentType<{ gaId: string }>; GoogleTagManager: ComponentType<{ gtmId: string }> };
+type Tags = { GoogleTagManager: ComponentType<{ gtmId: string }> };
 
 export function SiteAnalytics() {
   const [tags, setTags] = useState<Tags | null>(null);
-  const load = !!tags;
 
   useEffect(() => {
-    if (!analyticsEnabled) return;
+    if (!GTM_ID) return;
     // The tag components are fetched only now, so pages without a visitor
     // interaction never download them.
     const start = () => {
       for (const e of INTERACTIONS) window.removeEventListener(e, start, { capture: true });
-      import("@next/third-parties/google").then((m) => setTags({ GoogleAnalytics: m.GoogleAnalytics, GoogleTagManager: m.GoogleTagManager }));
+      import("@next/third-parties/google").then((m) => setTags({ GoogleTagManager: m.GoogleTagManager }));
     };
     for (const e of INTERACTIONS) window.addEventListener(e, start, { passive: true, capture: true });
     return () => {
       for (const e of INTERACTIONS) window.removeEventListener(e, start, { capture: true });
     };
   }, []);
-
-  useEffect(() => {
-    if (!load || !GA_ID) return;
-    // gtag is defined by the GA init script; flush anything queued before it.
-    let tries = 0;
-    const id = window.setInterval(() => {
-      if (window.gtag || ++tries > 50) {
-        window.clearInterval(id);
-        flushQueuedEvents();
-      }
-    }, 100);
-    return () => window.clearInterval(id);
-  }, [load]);
 
   useEffect(() => {
     if (!analyticsEnabled) return;
@@ -65,11 +52,6 @@ export function SiteAnalytics() {
     return () => document.removeEventListener("click", onClick, { capture: true });
   }, []);
 
-  if (!tags) return null;
-  return (
-    <>
-      {GTM_ID ? <tags.GoogleTagManager gtmId={GTM_ID} /> : null}
-      {GA_ID ? <tags.GoogleAnalytics gaId={GA_ID} /> : null}
-    </>
-  );
+  if (!tags || !GTM_ID) return null;
+  return <tags.GoogleTagManager gtmId={GTM_ID} />;
 }
