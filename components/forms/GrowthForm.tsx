@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { ArrowRight, Check, CircleAlert, LoaderCircle, Phone } from "lucide-react";
 import { TTR_FORM_ENDPOINT, TTR_SITE_KEY } from "@/lib/ttr-os";
@@ -236,9 +235,9 @@ export function GrowthForm({ phone, phoneHref }: { phone: string; phoneHref: str
       </div>
       <p className="mt-5 text-micro text-meta">
         A real person reads every request. By sending this form you agree we may contact you by phone or email about it. See our{" "}
-        <Link href="/privacy-policy" className="font-medium text-hi underline underline-offset-2">
+        <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="font-medium text-hi underline underline-offset-2">
           Privacy Policy
-        </Link>
+        </a>
         .
       </p>
     </form>

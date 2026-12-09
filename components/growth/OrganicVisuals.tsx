@@ -155,73 +155,31 @@ const channels = [
   { icon: Sparkles, label: "AI answers" },
 ];
 
-/** Desktop split illustration: organic channels glowing vs a muted Ads add-on with a toggle. */
-export function OrganicVsAds() {
+/** Desktop visual next to the organic band heading: the three channels lighting up, building every month. */
+export function OrganicChannels() {
   return (
-    <div
-      data-reveal
-      data-anim
-      style={{ "--i": 3 } as React.CSSProperties}
-      className="card relative rounded-[24px] p-5 xl:p-6"
-    >
-      <div className="grid grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-4">
-        <div>
-          <ul className="space-y-2.5">
-            {channels.map(({ icon: Icon, label }, i) => (
-              <li
-                key={label}
-                className="ov-glow relative flex items-center gap-2.5 rounded-xl border border-violet-400/40 bg-violet-400/[0.08] px-3 py-2.5 text-small font-medium text-hi"
-                style={{ "--g": i } as React.CSSProperties}
-              >
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-violet-400/20 text-violet-200">
-                  <Icon
-                    className="h-3.5 w-3.5"
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
-                </span>
-                {label}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-4 flex h-10 items-end gap-1.5" aria-hidden="true">
-            {[22, 34, 44, 58, 72, 88].map((h, i) => (
-              <span
-                key={i}
-                className="mock-bar flex-1 rounded-t-sm bg-violet-400/70"
-                style={{ height: `${h}%`, "--b": i } as React.CSSProperties}
-              />
-            ))}
-          </div>
-          <p className="mt-3 text-micro font-medium text-lavender-100">
-            Organic: builds every month
-          </p>
-        </div>
-        <label className="group flex cursor-pointer flex-col self-center rounded-xl border border-line bg-white/[0.02] p-3.5 opacity-70 transition-[opacity,border-color] duration-300 has-[:checked]:border-violet-400/40 has-[:checked]:opacity-100">
-          <span className="text-micro font-semibold uppercase tracking-[0.14em] text-meta">
-            Ads
-          </span>
-          <span className="mt-1 text-small text-body">An add-on</span>
-          <span className="mt-4 flex items-center gap-2.5">
-            <input
-              type="checkbox"
-              className="peer sr-only"
-              aria-label="Ads add-on (example toggle)"
-            />
-            <span
-              aria-hidden="true"
-              className="relative h-5 w-9 shrink-0 rounded-full bg-white/15 transition-colors duration-300 peer-checked:bg-violet-500 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-violet-300 after:absolute after:left-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-transform after:duration-300 peer-checked:after:translate-x-4"
-            />
-            <span className="text-micro text-meta peer-checked:hidden">
-              Off
+    <div data-reveal data-anim style={{ "--i": 3 } as React.CSSProperties} className="card relative rounded-[24px] p-6 xl:p-7">
+      <ul className="space-y-3">
+        {channels.map(({ icon: Icon, label }, i) => (
+          <li
+            key={label}
+            className="ov-glow relative flex items-center gap-3 rounded-xl border border-violet-400/40 bg-violet-400/[0.08] px-4 py-3 text-small font-medium text-hi"
+            style={{ "--g": i } as React.CSSProperties}
+          >
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-400/20 text-violet-200">
+              <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             </span>
-            <span className="hidden text-micro text-lavender-100 peer-checked:inline">
-              On
-            </span>
-          </span>
-        </label>
+            {label}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-6 flex h-14 items-end gap-2" aria-hidden="true">
+        {[18, 28, 38, 50, 62, 74, 86, 100].map((h, i) => (
+          <span key={i} className="mock-bar flex-1 rounded-t-sm bg-violet-400/70" style={{ height: `${h}%`, "--b": i } as React.CSSProperties} />
+        ))}
       </div>
-      <div className="mt-4 flex justify-end">
+      <div className="mt-4 flex items-center justify-between gap-3">
+        <p className="text-small font-medium text-lavender-100">Builds every month</p>
         <ExampleChip />
       </div>
     </div>

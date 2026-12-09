@@ -12,7 +12,7 @@ import { HomepagePreview, PortalMock } from "@/components/growth/GrowthVisuals";
 import { VisibilityScroll } from "@/components/growth/VisibilityScroll";
 import { HowWeDoIt } from "@/components/growth/HowWeDoIt";
 import { HeroChannels } from "@/components/growth/HeroChannels";
-import { AiMini, MapMini, OrganicVsAds, SearchMini } from "@/components/growth/OrganicVisuals";
+import { AiMini, MapMini, OrganicChannels, SearchMini } from "@/components/growth/OrganicVisuals";
 import { ResultsVideo } from "@/components/home/ResultsVideo";
 
 /*
@@ -186,10 +186,6 @@ export default async function Page() {
   return (
     <>
       <PageHero
-        breadcrumbs={[
-          { name: "Dental marketing", href: "/dental-marketing" },
-          { name: "Pay for results", href: PATH },
-        ]}
         eyebrow="For dental practices"
         title="Be seen on Google and in AI."
         titleAccent="More patients calling."
@@ -232,11 +228,17 @@ export default async function Page() {
             <SectionHeading
               id="channels-title"
               eyebrow="This offer is organic"
-              title="Organic first. Ads if you want them."
-              intro="Patients who find you organically, on Google, the map and AI, are the best, highest-quality patients, and we believe organic is the best marketing a practice can invest in. That's what this offer is. If you also want ads, we run Google Ads as a separate service you can add on top, to bring in more calls while your organic visibility grows. Just ask us."
+              title="Organic is the best marketing for your practice."
+              intro={
+                <>
+                  Patients who find you on their own, on Google, the map and AI, are the best, highest-quality patients. That&apos;s why this offer
+                  is organic. It keeps working for you month after month.
+                  <span className="mt-4 block text-small text-meta">Ads are available as an optional add-on. Just ask us.</span>
+                </>
+              }
             />
             <div className="hidden lg:block">
-              <OrganicVsAds />
+              <OrganicChannels />
             </div>
           </div>
           <ul data-anim className="mt-12 grid gap-4 md:grid-cols-3 lg:mt-16 lg:gap-5">
@@ -262,7 +264,7 @@ export default async function Page() {
           <SectionHeading id="proof-title" eyebrow="Proof" title="What our clients see." />
           {home.results.video ? (
             <div className="mx-auto mt-14 max-w-4xl lg:mt-20">
-              <ResultsVideo video={home.results.video} />
+              <ResultsVideo video={home.results.video} posterButton />
             </div>
           ) : null}
           <p data-reveal className="mx-auto mt-10 max-w-4xl text-lead text-body">
@@ -275,7 +277,7 @@ export default async function Page() {
       <VisibilityScroll />
 
       {/* Apply first: compact row */}
-      <section aria-labelledby="apply-title" className="relative border-t border-line py-16 lg:py-24">
+      <section id="how-it-works" aria-labelledby="apply-title" className="relative border-t border-line py-16 lg:py-24">
         <div className="container-page">
           <SectionHeading
             id="apply-title"
@@ -326,7 +328,7 @@ export default async function Page() {
       </section>
 
       {/* Pricing */}
-      <section aria-labelledby="pricing-title" className="section-pad relative overflow-hidden border-t border-line">
+      <section id="pricing" aria-labelledby="pricing-title" className="section-pad relative overflow-hidden border-t border-line">
         <div aria-hidden="true" className="leak -right-40 top-10 h-[520px] w-[520px] opacity-30" />
         <div className="container-page grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
           <div className="lg:col-span-5">
@@ -367,7 +369,7 @@ export default async function Page() {
       <HowWeDoIt />
 
       {/* The goal, timing and the portal */}
-      <section aria-labelledby="measure-title" className="section-pad relative overflow-hidden border-t border-line">
+      <section id="the-goal" aria-labelledby="measure-title" className="section-pad relative overflow-hidden border-t border-line">
         <div className="container-page grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeading id="measure-title" eyebrow="What we measure" title="One clear goal you can check every week." intro={GOAL_LINE} />
@@ -436,7 +438,7 @@ export default async function Page() {
         </div>
       </section>
 
-      <FaqSection data={{ eyebrow: "FAQ", heading: "Questions dentists ask about this offer.", items: faqs }} phone={settings.phone} phoneHref={settings.phoneHref} collapsed />
+      <FaqSection data={{ eyebrow: "FAQ", heading: "Questions dentists ask about this offer.", items: faqs }} phone={settings.phone} phoneHref={settings.phoneHref} collapsed id="faq" messageHref="#check" />
 
       {/* The form */}
       <section id="check" aria-labelledby="check-title" className="section-pad relative scroll-mt-20 overflow-hidden">

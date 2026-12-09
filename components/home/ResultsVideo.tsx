@@ -16,7 +16,7 @@ const ORIGIN = "https://www.youtube-nocookie.com";
  * the player reports that it is actually playing, so the box never shows an
  * empty black player (autoplay blocked, slow start, or a screenshot tool).
  */
-export function ResultsVideo({ video }: { video: TestimonialVideo }) {
+export function ResultsVideo({ video, posterButton = false }: { video: TestimonialVideo; /** Poster as a button, with no link to YouTube (standalone landing pages). */ posterButton?: boolean }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [load, setLoad] = useState(false);
@@ -111,6 +111,9 @@ export function ResultsVideo({ video }: { video: TestimonialVideo }) {
     playlist: id,
   });
   const watchUrl = `https://www.youtube.com/watch?v=${id}`;
+  // Same element either way for styling; typed as an anchor so the shared props check.
+  const PosterTag = (posterButton ? "button" : "a") as "a";
+  const posterProps = (posterButton ? { type: "button" } : { href: watchUrl, target: "_blank", rel: "noopener noreferrer" }) as React.AnchorHTMLAttributes<HTMLAnchorElement>;
 
   return (
     <figure data-reveal className="m-0">
@@ -118,11 +121,9 @@ export function ResultsVideo({ video }: { video: TestimonialVideo }) {
         ref={boxRef}
         className="relative aspect-video overflow-hidden rounded-[24px] border border-line-strong bg-ink-900 shadow-[0_30px_80px_-30px_rgb(138_47_208/0.55)]"
       >
-        {/* Poster: also a plain link to YouTube if scripts never run. */}
-        <a
-          href={watchUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+        {/* Poster: also a plain link to YouTube if scripts never run (a button on landing pages, which link nowhere else). */}
+        <PosterTag
+          {...posterProps}
           onClick={(e) => {
             e.preventDefault();
             playWithSound();
@@ -145,7 +146,7 @@ export function ResultsVideo({ video }: { video: TestimonialVideo }) {
           >
             <Play className="ml-1 h-6 w-6 fill-current" strokeWidth={1.5} />
           </span>
-        </a>
+        </PosterTag>
 
         {load ? (
           <iframe

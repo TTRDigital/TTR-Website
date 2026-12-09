@@ -1104,3 +1104,8 @@ a:focus-visible > .link-underline {
     animation: none;
   }
 }
+
+/* Standalone landing pages: in-page jumps land below the slim sticky bar. */
+.landing [id] {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
