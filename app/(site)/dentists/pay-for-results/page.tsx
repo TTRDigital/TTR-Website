@@ -28,7 +28,8 @@ export const revalidate = 300;
 const PATH = "/dentists/pay-for-results";
 
 // Final terms (Kia's doc rev 21, "Price update", Dec 9 evening): $2,500 a month once the goal is reached,
-// nothing owed for the months before, and a 6-month commitment from the first paid month, shown openly.
+// nothing owed for the months before. The commitment and notice terms are covered on the audit call
+// and in the service agreement, not on this page (Kia, Dec 9).
 const MONTHLY = "$2,500";
 
 const CORE = "We do the work until you get the result. Then you pay. Simple as that.";
@@ -52,7 +53,6 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-// "6-month commitment." is kept on one line so the hyphen never breaks on mobile.
 const dealStrip: { key: string; text: React.ReactNode }[] = [
   { key: "setup", text: "No setup fee" },
   { key: "site", text: "We build your site" },
@@ -60,7 +60,7 @@ const dealStrip: { key: string; text: React.ReactNode }[] = [
     key: "price",
     text: (
       <>
-        {MONTHLY} a month, only after your goal is reached. <span className="whitespace-nowrap">6-month commitment.</span>
+        {MONTHLY} a month, only after your goal is reached.
       </>
     ),
   },
@@ -165,12 +165,11 @@ const faqs: Faq[] = [
   { question: "How long does it take?", answer: `${TIMING} Billing starts the month the goal is reached, even if that is month 1.` },
   {
     question: "What do I pay before the goal is reached?",
-    answer: `Nothing. There is no setup fee, we build your new website, and there is no monthly fee until your visibility is up 50% and 5 of your 10 money keywords reach page one or the map's top 3. From that month it is ${MONTHLY} a month, with a 6-month commitment. You never pay for the months before.`,
+    answer: `Nothing. There is no setup fee, we build your new website, and there is no monthly fee until your visibility is up 50% and 5 of your 10 money keywords reach page one or the map's top 3. From that month it is ${MONTHLY} a month. You never pay for the months before.`,
   },
   {
-    question: "Is there a minimum?",
-    answer:
-      "Yes, a 6-month commitment, counted from your first paid month. Need to leave early? Give us 60 days' written notice and pay for those months. If you leave before 6 paid months, we put your website back the way we got it. After 6 paid months, everything we built is yours.",
+    question: "Is there a contract?",
+    answer: "Yes, a simple service agreement. We walk you through every term on your audit call, before anything is signed.",
   },
   { question: "What if it takes longer?", answer: CAP },
   { question: "What if I leave before you reach the goal?", answer: "You owe nothing, and we put your website back the way we got it." },
@@ -348,7 +347,7 @@ export default async function Page() {
                   <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
                 </span>
                 <p className="font-display text-[1.125rem] font-semibold text-hi sm:text-[1.25rem]">
-                  Once your visibility is up 50% and 5 of your 10 money keywords reach page one or the map&apos;s top 3, the monthly fee of {MONTHLY} starts. 6-month commitment starts with your first paid month.
+                  Once your visibility is up 50% and 5 of your 10 money keywords reach page one or the map&apos;s top 3, the monthly fee of {MONTHLY} starts.
                 </p>
               </div>
             </div>
