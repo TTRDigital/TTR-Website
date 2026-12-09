@@ -212,6 +212,7 @@ export default async function Page() {
         ]}
         eyebrow="For dental practices"
         title="50% more visibility in Google."
+        titleAccent="More patients calling."
         lead={
           <>
             <p className="text-lead text-body">{SUPPORT}</p>
@@ -385,6 +386,9 @@ export default async function Page() {
             </ul>
             <p data-reveal className="mt-6 text-small text-body">
               No hidden conditions. {SPELLS_OUT} AI answers are reported every week but are not part of the goal, and the goal is not a promise about a number of new patients.
+            </p>
+            <p data-reveal className="mt-6 font-medium text-hi">
+              More visibility is how new patients find you. You&apos;ll see every call and appointment request from Google in your portal each week.
             </p>
             <div data-reveal className="mt-8 rounded-[20px] border border-line p-6">
               <h3 className="text-[1.0625rem] font-semibold tracking-[-0.015em]">How long it takes</h3>

@@ -108,6 +108,9 @@ const portalKeywords: [string, boolean][] = [
   ["teeth whitening in your town", false],
 ];
 
+// Example weekly calls and appointment requests from Google, for the portal card (made-up numbers).
+const portalLeads = [3, 4, 4, 6, 7, 9];
+
 export function PortalMock() {
   // Semicircle gauge. Track is the full arc; the value arc stops at 75% of it.
   const arc = "M20 110 A90 90 0 0 1 200 110";
@@ -150,6 +153,25 @@ export function PortalMock() {
               </li>
             ))}
           </ul>
+        </div>
+      </div>
+      {/* Weekly leads: reported, not part of the goal. Example numbers only. */}
+      <div className="mt-5 border-t border-line pt-4">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-[0.6875rem] uppercase tracking-[0.14em] text-meta">Patient calls and requests from Google</p>
+          <span className="shrink-0 text-[0.6875rem] text-meta">Weekly</span>
+        </div>
+        <div className="mt-3 flex h-24 items-end gap-2 sm:gap-3">
+          {portalLeads.map((n, i) => (
+            <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
+              <span className="text-[0.6875rem] text-body">{n}</span>
+              <span
+                className="mock-bar block w-full rounded-t-md bg-gradient-to-t from-brand-600 to-violet-300"
+                style={{ height: `${(n / Math.max(...portalLeads)) * 70}%`, "--b": i } as React.CSSProperties}
+              />
+              <span className="text-[0.625rem] text-meta">W{i + 1}</span>
+            </div>
+          ))}
         </div>
       </div>
       <div className="mt-4 flex items-center gap-2 border-t border-line pt-3 text-[0.6875rem] text-meta">

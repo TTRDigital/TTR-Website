@@ -13,13 +13,15 @@ type Props = {
   compact?: boolean;
   /** A line shown right under the title without the fade-in, so a large line paints at once (it is often the LCP). */
   lead?: ReactNode;
+  /** Optional second headline line in the accent style, inside the same h1. */
+  titleAccent?: string;
 };
 
 /**
  * Hero for inner pages. Plain HTML with CSS-only entrance animations so it
  * is readable before any JavaScript runs. Optional visual on the right.
  */
-export function PageHero({ eyebrow, title, intro, breadcrumbs, actions, visual, children, compact = false, lead }: Props) {
+export function PageHero({ eyebrow, title, intro, breadcrumbs, actions, visual, children, compact = false, lead, titleAccent }: Props) {
   return (
     <section
       aria-labelledby="page-title"
@@ -39,6 +41,12 @@ export function PageHero({ eyebrow, title, intro, breadcrumbs, actions, visual, 
             ) : null}
             <h1 id="page-title" className="hero-words mt-5 text-[clamp(2.5rem,1.6rem+3.6vw,5rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
               <MaskedWords text={title} />
+              {titleAccent ? (
+                <span className="mt-2 block text-[0.62em] leading-[1.1] text-lavender-200">
+                  {" "}
+                  <MaskedWords text={titleAccent} offset={title.split(" ").length} />
+                </span>
+              ) : null}
             </h1>
             {lead ? <div className="mt-6 max-w-[40rem] lg:mt-8">{lead}</div> : null}
             {intro ? (
