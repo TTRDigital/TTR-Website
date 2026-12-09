@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { GrowthFormLazy } from "@/components/forms/GrowthFormLazy";
 import { HomepagePreview, PortalMock } from "@/components/growth/GrowthVisuals";
 import { VisibilityScroll } from "@/components/growth/VisibilityScroll";
+import { HowWeDoIt } from "@/components/growth/HowWeDoIt";
 import { HeroChannels } from "@/components/growth/HeroChannels";
 import { ResultsVideo } from "@/components/home/ResultsVideo";
 
@@ -79,38 +80,6 @@ const applySteps = [
   { title: "We audit", text: "Your location, website, competitors and Business Profile." },
   { title: "You hear back", text: "Within one business day: your audit, a first look at your new homepage, whether you qualify, and the timeline." },
   { title: "We get to work", text: "You sign a service agreement, then we work on your whole presence: website, Business Profile and content, across all your services." },
-];
-
-const timeline = [
-  {
-    phase: "Week 1",
-    steps: [
-      { title: "A new website", text: "Clean and fast, live in 7 to 10 days." },
-      { title: "The technical side first", text: "Speed, setup, and everything Google needs to read your site." },
-    ],
-  },
-  {
-    phase: "Weeks 2+",
-    steps: [
-      { title: "Content every week", text: "You approve every piece before it goes live." },
-      { title: "Building your site's authority", text: "Other trusted sites mention and link to you." },
-      { title: "Your Google Business Profile", text: "We optimize it fully and post to it for you." },
-    ],
-  },
-  {
-    phase: "Ongoing",
-    steps: [
-      {
-        title: "Your own portal",
-        text: "See everything we're doing, every piece of content, and your rankings from your town in Google, the map and AI answers.",
-      },
-      { title: "We keep improving", text: "As Google picks up the new site, we keep improving it every week and you watch your rankings in your portal." },
-      {
-        title: "We track what counts",
-        text: "Calls and appointment requests from the website, so you see how many visitors turn into calls and bookings.",
-      },
-    ],
-  },
 ];
 
 const included = [
@@ -386,50 +355,7 @@ export default async function Page() {
         </div>
       </section>
 
-      {/* How we get you there: vertical timeline */}
-      <section aria-labelledby="timeline-title" className="section-pad relative overflow-hidden border-t border-line">
-        <div aria-hidden="true" className="leak -left-40 top-20 h-[520px] w-[520px] opacity-30" />
-        <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-[calc(var(--header-h)+40px)]">
-              <SectionHeading id="timeline-title" eyebrow="How we get you there" title="The work, step by step." />
-            </div>
-          </div>
-          <div className="relative lg:col-span-7">
-            <div aria-hidden="true" className="absolute bottom-4 left-[15px] top-2 w-px bg-line-strong">
-              <div className="growth-fill h-full w-full bg-gradient-to-b from-violet-300 via-violet-400 to-violet-300 shadow-[0_0_12px_rgb(166_107_255/0.8)]" />
-            </div>
-            <div className="space-y-12">
-              {timeline.map((group) => (
-                <div key={group.phase}>
-                  <p data-reveal className="relative flex items-center gap-4 pl-0">
-                    <span className="relative z-[1] h-[31px] w-[31px] shrink-0 rounded-full border border-violet-400/60 bg-ink-950 shadow-[0_0_0_6px_var(--ink-950),0_0_24px_-4px_rgb(166_107_255/0.8)]">
-                      <span className="absolute inset-[9px] rounded-full bg-violet-400" />
-                    </span>
-                    <span className="text-micro font-medium uppercase tracking-[0.18em] text-lavender-200">{group.phase}</span>
-                  </p>
-                  <ol className="mt-5 space-y-4 pl-12">
-                    {group.steps.map((s, i) => (
-                      <li key={s.title} data-reveal style={{ "--i": i } as React.CSSProperties} className={`card rounded-[18px] p-5 sm:p-6 ${hoverCard}`}>
-                        <h3 className="text-[1.125rem] font-semibold tracking-[-0.015em]">{s.title}</h3>
-                        <p className="mt-1.5 text-small text-body">{s.text}</p>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              ))}
-              <div data-reveal className="relative flex items-center gap-4">
-                <span className="relative z-[1] flex h-[31px] w-[31px] shrink-0 items-center justify-center rounded-full bg-violet-400 text-ink-950 shadow-[0_0_0_6px_var(--ink-950),0_0_24px_-4px_rgb(166_107_255/0.8)]">
-                  <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-                </span>
-                <p className="font-display text-[1.125rem] font-semibold text-hi sm:text-[1.25rem]">
-                  Once your practice is 50% more visible on Google, the monthly fee of {MONTHLY} starts the month after.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HowWeDoIt />
 
       {/* The goal, timing and the portal */}
       <section aria-labelledby="measure-title" className="section-pad relative overflow-hidden border-t border-line">

@@ -1009,25 +1009,3 @@ a:focus-visible > .link-underline {
    Dentist Growth page (/dentists/pay-for-results)
    ========================================================================== */
 
-/* Vertical timeline: the progress line fills with scroll where supported */
-.growth-fill {
-  transform-origin: top;
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .growth-fill {
-      animation: fill-y linear both;
-      animation-timeline: view();
-      animation-range: entry 15% cover 75%;
-    }
-  }
-}
-
-/* Hero card visibility meter: grows from the starting level to +50% on reveal */
-.growth-meter {
-  transform-origin: left;
-  transition: transform 1.4s var(--ease-out) 0.6s;
-}
-[data-reveal-ready] [data-reveal]:not([data-in]) .growth-meter {
-  transform: scaleX(0.667);
-}
