@@ -26,7 +26,8 @@ export const revalidate = 300;
 
 const PATH = "/dentists/pay-for-results";
 
-// Final terms (Kia's doc rev 21, "Price update", Dec 9 evening): $2,500 a month once the goal is reached,
+// Final terms (Kia's doc rev 21, "Price update", Dec 9 evening; billing start per the agreement): $2,500 a
+// month, billed from the 1st of the month after the goal is reached,
 // nothing owed for the months before. The commitment and notice terms are covered on the audit call
 // and in the service agreement, not on this page (Kia, Dec 9).
 const MONTHLY = "$2,500";
@@ -168,10 +169,10 @@ const faqs: Faq[] = [
     answer:
       "No. We optimize your whole presence, so you show up more across all your services. Your audit points out a few of your main money keywords with real potential, and you'll see them in your portal, but your goal is visibility, not a short list of keywords.",
   },
-  { question: "How long does it take?", answer: `${TIMING} Billing starts the month the goal is reached.` },
+  { question: "How long does it take?", answer: `${TIMING} Billing starts the month after the goal is reached.` },
   {
     question: "What do I pay before the goal is reached?",
-    answer: `Nothing. There is no setup fee, we build your new website, and there is no monthly fee until your practice is 50% more visible on Google. From that month it is ${MONTHLY} a month. You never pay for the months before.`,
+    answer: `Nothing. There is no setup fee, we build your new website, and there is no monthly fee until your practice is 50% more visible on Google. Billing starts the month after, at ${MONTHLY} a month. You never pay for the months before.`,
   },
   {
     question: "Is there a contract?",
@@ -358,7 +359,7 @@ export default async function Page() {
                   <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
                 </span>
                 <p className="font-display text-[1.125rem] font-semibold text-hi sm:text-[1.25rem]">
-                  Once your practice is 50% more visible on Google, the monthly fee of {MONTHLY} starts.
+                  Once your practice is 50% more visible on Google, the monthly fee of {MONTHLY} starts the month after.
                 </p>
               </div>
             </div>
