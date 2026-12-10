@@ -15,7 +15,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://cdn.sanity.io https://ttr-portal.vercel.app https://i.ytimg.com https://*.google-analytics.com https://*.googletagmanager.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://portal.ttrdigitalmarketing.com https://ttr-portal.vercel.app https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://vitals.vercel-insights.com https://va.vercel-scripts.com",
+  "connect-src 'self' https://portal.ttrdigitalmarketing.com https://ttr-portal.vercel.app https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://stats.g.doubleclick.net https://*.googletagmanager.com https://vitals.vercel-insights.com https://va.vercel-scripts.com",
   "frame-src 'self' https://ttr-portal.vercel.app https://www.googletagmanager.com https://www.google.com https://recaptcha.google.com https://www.youtube-nocookie.com",
   "worker-src 'self' blob:",
   "object-src 'none'",
