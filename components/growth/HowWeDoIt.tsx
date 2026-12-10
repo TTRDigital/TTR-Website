@@ -3,8 +3,8 @@
 /*
  * "How we do it" on the dentist Growth page: one tab per channel (Google Maps,
  * Google Search, AI answers). Each tab opens a panel with that channel's
- * mockup and three phases joined by a line. Kia's text, used as written: no
- * timelines, no promises; "mentions" means real mentions, never fake reviews.
+ * mockup and three phases joined by a line. Kia's text, used as written: the
+ * only timeline is the website's 7 to 10 days; no promises; "mentions" means real mentions, never fake reviews.
  * Real tabs (tablist / tab / tabpanel) with arrow keys, Home and End.
  * Tab ids (how-maps, how-search, how-ai) stay linkable.
  */
@@ -45,7 +45,7 @@ const CHANNELS: { id: string; Icon: typeof MapPin; title: string; short: string;
     phases: [
       {
         name: "Foundation",
-        text: "A new website that's fast, clean and secure, built in modern code, not WordPress. The same kind of technology behind apps like Airbnb and DoorDash. Behind the scenes: structured data (schema), sitemaps, speed, and no technical problems, so Google can read and understand every page.",
+        text: "A new website, live in 7 to 10 days: fast, clean and secure, built in modern code, not WordPress. The same kind of technology behind apps like Airbnb and DoorDash. Behind the scenes: structured data (schema), sitemaps, speed, and no technical problems, so Google can read and understand every page.",
       },
       {
         name: "Grow",
