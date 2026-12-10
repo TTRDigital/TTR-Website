@@ -53,6 +53,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...industryPages.map((p) => entry(`/${p.slug}`, at(stamps?.niches, p.slug), 0.9)),
     entry("/about", at(stamps?.pages, "about"), 0.7),
     entry("/contact", at(stamps?.pages, "contact"), 0.7),
+    // Dentist Growth landing page: in the sitemap, but kept out of the site nav and menus.
+    entry("/dentists/pay-for-results", undefined, 0.8),
     entry("/blog", latest(...posts.map((p) => p.updatedAt ?? p.publishedAt)), 0.7, "weekly"),
     ...posts.map((p) => entry(`/blog/${p.slug}`, new Date(p.updatedAt ?? p.publishedAt), 0.6)),
     entry("/privacy-policy", at(stamps?.pages, "privacy"), 0.2, "yearly"),
