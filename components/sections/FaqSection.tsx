@@ -9,13 +9,22 @@ export function FaqSection({
   data,
   phone,
   phoneHref,
+  collapsed = false,
+  id,
+  messageHref = "/contact",
 }: {
   data: { eyebrow: string; heading: string; items: Faq[] };
   phone: string;
   phoneHref: string;
+  /** Start with every answer closed (default: the first one is open). */
+  collapsed?: boolean;
+  /** Optional anchor id on the section (for in-page links). */
+  id?: string;
+  /** Where "send us a message" goes (default: the contact page). */
+  messageHref?: string;
 }) {
   return (
-    <section aria-labelledby="faq-title" data-surface="light" className="surface-light section-pad relative">
+    <section id={id} aria-labelledby="faq-title" data-surface="light" className="surface-light section-pad relative">
       <JsonLd data={faqPageSchema(data.items)} />
       <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
@@ -26,14 +35,20 @@ export function FaqSection({
               Call {phone}
             </a>{" "}
             or{" "}
-            <Link href="/contact" className="link-underline font-medium text-ink-text">
-              send us a message
-            </Link>
+            {messageHref.startsWith("#") ? (
+              <a href={messageHref} className="link-underline font-medium text-ink-text">
+                send us your details
+              </a>
+            ) : (
+              <Link href={messageHref} className="link-underline font-medium text-ink-text">
+                send us a message
+              </Link>
+            )}
             .
           </p>
         </div>
         <div className="lg:col-span-8">
-          <FaqAccordion items={data.items} light />
+          <FaqAccordion items={data.items} light collapsed={collapsed} />
         </div>
       </div>
     </section>
