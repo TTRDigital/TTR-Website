@@ -113,7 +113,8 @@ If both are set, both run and the lead counts as saved when either succeeds. Wit
 
 ## Analytics
 
-- `NEXT_PUBLIC_GA_ID` (GA4) and/or `NEXT_PUBLIC_GTM_ID` (Tag Manager). Nothing loads when both are empty. When set, the tags load on the visitor's first scroll, tap or key press, so they never slow the first paint.
+- GA4 is on by default with TTR's web stream `G-JS4V4Q39JV`. `NEXT_PUBLIC_GA_ID` overrides it, and `off` turns it off. A small inline snippet in every page's HTML sets up gtag and the page view at once; `gtag.js` itself loads on the visitor's first scroll, tap or key press, or 2.5 seconds after the page's load event, whichever comes first. So every visitor is counted, and it never slows the first paint.
+- `NEXT_PUBLIC_GTM_ID` (Tag Manager) is optional. When set, GTM loads on the first scroll, tap or key press.
 - Events: `generate_lead` (form sent), `click_to_call` (any phone link), `audit_cta_click` (any "free audit" button). Each carries `link_url`, `link_text` and `page_path`; `generate_lead` carries `service` and `form`.
 - If you set both IDs, events go to GA4 directly and to the GTM dataLayer. Do not also forward them to GA4 inside GTM, or they will be counted twice.
 - In GA4, mark `generate_lead` as a key event (Admin > Events).
