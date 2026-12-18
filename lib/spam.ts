@@ -14,6 +14,8 @@ const SELLER_PHRASES = [
   "guest post", "backlink", "link building", "link-building", "outsourc", "offshore", "reseller", "partnership opportunity", "collaboration opportunity",
   "i came across", "i noticed your website", "i was looking at your", "i saw you", "i saw your", "live demo", "my portfolio", "our portfolio",
   "increase your traffic", "rank your website", "rank #1", "first page of google", "boost your", "cold email", "lead generation services",
+  "post reviews", "local guides", "gmb expert", "reviews never remove", "remove bad reviews", "pay after", "advance payment",
+  "100% guarantee", "add my whatsapp", "whatsapp number", "whatsapp link", "wa.me/", "telegram", "crypto", "casino", "seo expert", "dm me",
   "quick call this week", "15 minute call", "15-minute call", "quick chat", "extra capacity", "overflow work", "build for agencies", "for agencies",
 ];
 
@@ -27,6 +29,7 @@ export function pitchVerdict(input: { name?: string; message?: string | null; bu
   const hits = SELLER_PHRASES.filter((p) => text.includes(p));
   const links = (text.match(URL_RE) ?? []).length;
   if (links >= 3) return { spam: true, reason: "many links" };
+  if (/wa\.me\/|whatsapp/i.test(text) && (hits.length >= 1 || links >= 1)) return { spam: true, reason: "whatsapp pitch" };
   if (hits.length >= 2) return { spam: true, reason: `pitch: ${hits.slice(0, 3).join(", ")}` };
   if (hits.length >= 1 && links >= 1) return { spam: true, reason: `pitch with a link: ${hits[0]}` };
   if (/https?:\/\//i.test(String(input.name ?? ""))) return { spam: true, reason: "link in name" };
