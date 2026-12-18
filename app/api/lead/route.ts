@@ -3,6 +3,7 @@ import { leadSchema } from "@/lib/lead";
 import { MIN_FILL_MS } from "@/lib/lead-options";
 import { ghlConfig, ghlWebhookUrl, sendLeadToGhl, sendLeadToWebhook } from "@/lib/ghl";
 import { recaptchaSecret, verifyRecaptcha } from "@/lib/recaptcha";
+import { pitchVerdict } from "@/lib/spam";
 
 /* Best-effort per-IP rate limit (per server instance). */
 const WINDOW_MS = 10 * 60 * 1000;
@@ -62,6 +63,18 @@ export async function POST(request: Request) {
       return NextResponse.json(captchaError, { status: 403 });
     }
     if (check.verdict === "flag") captchaNote = check.note;
+  }
+
+  // Sellers pitching their own services through the form (lib/spam.ts): never delivered, the sender still sees success, logged for review.
+  const pitch = pitchVerdict({ name: lead.name, message: lead.message, business: lead.business });
+  if (pitch.spam) {
+    console.warn("[lead] Dropped as a pitch:", pitch.reason, lead.email);
+    return NextResponse.json({ ok: true });
+  }
+  // A filled hidden field is a bot: people never see it (autofill is kept out of it with autocomplete off). Dropped on its own.
+  if (lead.hp_ttr) {
+    console.warn("[lead] Dropped as spam (hidden field filled)", lead.email);
+    return NextResponse.json({ ok: true });
   }
 
   // Spam: drop only when both signals agree (hidden field filled AND sent
