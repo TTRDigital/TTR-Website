@@ -24,3 +24,9 @@ test("many links and links in the name are screened", () => {
 test("a single seller phrase with no link is let through", () => {
   assert.equal(pitchVerdict({ message: "We need a quick chat about our budget." }).spam, false);
 });
+
+test("review-selling pitches with a WhatsApp link are screened", () => {
+  const message = "We are members of the GMB expert team. We can post reviews from local guides account. Our reviews never remove 100% guarantee, you only pay after complete remove. Add my WhatsApp: WhatsApp Number: +17864299301 WhatsApp link: wa.me/message/DBGX5LDPYS46M1";
+  assert.equal(pitchVerdict({ name: "Karen Johanna", message }).spam, true);
+  assert.equal(pitchVerdict({ message: "Can you help us get more Google reviews? https://mysite.com" }).spam, false);
+});
