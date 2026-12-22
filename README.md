@@ -69,7 +69,7 @@ The form posts to `/api/lead`. It checks the fields, the hidden honeypot, the ti
 
 Every valid submission is POSTed as JSON to the GoHighLevel workflow webhook. Set the URL in Vercel as `GHL_WEBHOOK_URL`; it is not in the code because this repository is public and anyone with the URL could send fake leads. Fields sent:
 
-`source`, `submitted_at`, `name`, `first_name`, `last_name`, `email`, `phone` (E.164, e.g. `+17865550199`), `phone_raw`, `business_name`, `website`, `service_interest`, `message`, `tags` (`website-lead`, `service-<interest>`, the SMS tags below, plus `suspected-spam` when flagged), `spam_check` (`ok` or the reason), `page_url` (where the form was sent), `landing_page` (first page of the visit), `referrer`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `gclid`, `fbclid`, and the SMS consent fields below.
+`source`, `submitted_at`, `name`, `first_name`, `last_name`, `email`, `phone` (E.164, e.g. `+17865550199`), `phone_raw`, `business_name`, `website`, `service_interest`, `message`, `tags` (`website-lead`, `service-<interest>`, the SMS tags below, plus `suspected-spam` when flagged or `possible-pitch` when the message might be a sales pitch), `spam_check` (`ok` or the reason), `page_url` (where the form was sent), `landing_page` (first page of the visit), `referrer`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `gclid`, `fbclid`, and the SMS consent fields below.
 
 In the workflow, map these to contact fields with "Create/Update Contact", then add your notifications.
 
@@ -107,7 +107,7 @@ Setup:
 3. In the reCAPTCHA admin console (google.com/recaptcha/admin), the key's **Domains** must include `ttrdigitalmarketing.com` (covers www) and `ttr-website-nu.vercel.app`.
 4. Open `/api/status` on the live site: `captcha.active: true` means it is enforcing.
 
-**Spam handling.** A submission is dropped only when both spam signals agree: the hidden field is filled *and* it was sent in under 2.5 seconds. With just one signal (browser autofill can fill hidden fields, and some people type fast) the lead is still delivered, with the tag `suspected-spam` and a `spam_check` field saying why. Every drop and delivery is logged in Vercel (Logs, search `[lead]`).
+**Spam handling.** Two things are dropped while the visitor still sees success: a filled hidden field, and a message that is plainly a seller's offer to us (`lib/spam.ts`: two offers, or one offer with two more signs, and nothing that reads as a request; a link in the name field also counts). Anything less certain is delivered: sent in under 2.5 seconds gets the tag `suspected-spam`, otherwise a message that might be a pitch gets `possible-pitch`. The webhook's `spam_check` says why. Every drop and delivery is logged in Vercel (Logs, search `[lead]`); a dropped pitch reads `Dropped as a pitch`.
 
 If both are set, both run and the lead counts as saved when either succeeds. With neither set, the form still shows success and the server logs a warning, but leads are not saved anywhere. If every configured delivery fails (after one retry), the visitor sees a message asking them to call.
 
