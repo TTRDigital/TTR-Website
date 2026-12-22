@@ -54,6 +54,20 @@ function normalizePhone(raw: string) {
   return raw.trim().startsWith("+") ? `+${digits}` : digits;
 }
 
+/**
+ * What GoHighLevel said was wrong, fit for the log. An answer can repeat the contact's details (a duplicate comes back with the name), so only its
+ * message is kept, without anything that looks like an email address or a phone number.
+ */
+async function errorText(res: Response) {
+  const answer = await res.json().catch(() => null);
+  return [answer?.message ?? "(no message)"]
+    .flat()
+    .join("; ")
+    .replace(/[^\s"'<>;,]+@[^\s"'<>;,]+/g, "(email)")
+    .replace(/\+?\d[\d\s().-]{5,}\d/g, "(number)")
+    .slice(0, 300);
+}
+
 async function call<T>(cfg: GhlConfig, path: string, body: unknown): Promise<T> {
   let lastError: unknown;
   // One retry for rate limits, server errors and network failures.
@@ -71,9 +85,9 @@ async function call<T>(cfg: GhlConfig, path: string, body: unknown): Promise<T> 
         signal: AbortSignal.timeout(8000),
         cache: "no-store",
       });
-      if (res.ok) return (await res.json()) as T;
-      const text = await res.text().catch(() => "");
-      lastError = new Error(`GoHighLevel ${path} answered ${res.status}: ${text.slice(0, 300)}`);
+      // An accepted call is done, whatever its answer looks like: trying again would write the note twice.
+      if (res.ok) return (await res.json().catch(() => ({}))) as T;
+      lastError = new Error(`GoHighLevel ${path} answered ${res.status}: ${await errorText(res)}`);
       if (res.status !== 429 && res.status < 500) break;
     } catch (err) {
       lastError = err;
@@ -189,7 +203,7 @@ export async function sendLeadToWebhook(url: string, lead: LeadInput, meta: Subm
         cache: "no-store",
       });
       if (res.ok) return;
-      lastError = new Error(`Lead webhook answered ${res.status}: ${(await res.text().catch(() => "")).slice(0, 300)}`);
+      lastError = new Error(`Lead webhook answered ${res.status}: ${await errorText(res)}`);
       if (res.status !== 429 && res.status < 500) break;
     } catch (err) {
       lastError = err;
@@ -201,8 +215,10 @@ export async function sendLeadToWebhook(url: string, lead: LeadInput, meta: Subm
 
 /**
  * Upserts the contact, adds the tags (tags endpoint adds without replacing
- * existing ones) and attaches a note. Throws only if the contact itself could
- * not be saved; tag or note failures are logged.
+ * existing ones) and attaches a note. Throws if the contact or the note could
+ * not be saved: the message is only in the note, so without it the visitor must
+ * not be told that we got it. Sending again updates the same contact. A tag
+ * failure is logged.
  */
 export async function sendLeadToGhl(cfg: GhlConfig, lead: LeadInput, meta: SubmissionMeta, spamCheck = "ok") {
   const [firstName, ...rest] = lead.name.trim().split(/\s+/);
@@ -221,10 +237,11 @@ export async function sendLeadToGhl(cfg: GhlConfig, lead: LeadInput, meta: Submi
   if (!contactId) throw new Error("GoHighLevel upsert returned no contact id");
 
   const tags = leadTags(lead, spamCheck);
-  const results = await Promise.allSettled([
+  const [tagged, noted] = await Promise.allSettled([
     call(cfg, `/contacts/${contactId}/tags`, { tags }),
     call(cfg, `/contacts/${contactId}/notes`, { body: noteFor(lead, meta) }),
   ]);
-  for (const r of results) if (r.status === "rejected") console.error("[lead] GoHighLevel follow-up call failed", r.reason);
+  if (tagged.status === "rejected") console.error("[lead] GoHighLevel tags call failed", tagged.reason);
+  if (noted.status === "rejected") throw noted.reason;
   return contactId;
 }

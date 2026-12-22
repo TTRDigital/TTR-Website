@@ -107,9 +107,9 @@ Setup:
 3. In the reCAPTCHA admin console (google.com/recaptcha/admin), the key's **Domains** must include `ttrdigitalmarketing.com` (covers www) and `ttr-website-nu.vercel.app`.
 4. Open `/api/status` on the live site: `captcha.active: true` means it is enforcing.
 
-**Spam handling.** Two things are dropped while the visitor still sees success: a filled hidden field, and a message that is plainly a seller's offer to us (`lib/spam.ts`: two offers, or one offer with two more signs, and nothing that reads as a request; a link in the name field also counts). Anything less certain is delivered: sent in under 2.5 seconds gets the tag `suspected-spam`, otherwise a message that might be a pitch gets `possible-pitch`. The webhook's `spam_check` says why. Every drop and delivery is logged in Vercel (Logs, search `[lead]`); a dropped pitch reads `Dropped as a pitch`.
+**Spam handling.** Two things are dropped while the visitor still sees success: a filled hidden field, and a message that is plainly a seller's offer to us (`lib/spam.ts`: two offers, or one offer with two more signs, and nothing that reads as a request; a link in the name field also counts). Anything less certain is delivered: sent in under 2.5 seconds gets the tag `suspected-spam`, otherwise a message that might be a pitch gets `possible-pitch`. The webhook's `spam_check` says why. Every drop and delivery is logged in Vercel (Logs, search `[lead]`); a dropped pitch reads `Dropped as a pitch`. The reasons in the log leave out the sender's own words; a dropped or blocked send is logged with its email address, the only way to find a real person who was turned away.
 
-If both are set, both run and the lead counts as saved when either succeeds. With neither set, the form still shows success and the server logs a warning, but leads are not saved anywhere. If every configured delivery fails (after one retry), the visitor sees a message asking them to call.
+If both are set, both run and the lead counts as saved when either succeeds. With neither set, the form still shows success and the server logs a warning, but leads are not saved anywhere. The API counts as saved only when the note is saved too, because the message is in the note. If every configured delivery fails (after one retry), the visitor sees a message asking them to call.
 
 ## Analytics
 

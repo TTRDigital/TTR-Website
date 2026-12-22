@@ -127,3 +127,41 @@ test("someone who asks for help is never dropped, even with a seller's phrase", 
   assert.equal(v.spam, false);
   assert.equal(v.suspect, true);
 });
+
+test("awkward but honest messages with two seller's phrases are delivered and marked", () => {
+  for (const message of [
+    "Are you open to white label SEO? We are a web design agency with 30 clients.",
+    "We are a web design company in Queens. Interested in white label SEO for our clients.",
+    "Our old agency bought dofollow links from DA 50 sites. Is that why we dropped? https://x.example",
+    "My rankings fell after our vendor bought dofollow links from DA 50 sites. Interested in the audit. https://x.example",
+    "Yes to the free audit of your website offer, and please grow your business plan pricing too",
+    "Your homepage headline (grow your business) and the button (increase your leads) overlap on my phone.",
+    "I'm on your reseller plan pricing page and the link is broken. Also is white label development included?",
+    'Saw your ad: "We can help you get more patients. Free audit of your website." Yes please! https://brightsmiles.example',
+    "I am an SEO specialist with five years of experience applying for a position on your team. My portfolio is https://ana.example",
+    "I'm a reporter covering cold email. Interested in a comment on link building scams, DA 50 sites and dofollow links.",
+  ]) {
+    const v = pitchVerdict({ message });
+    assert.equal(v.spam, false, message);
+    assert.equal(v.suspect, true, message);
+  }
+});
+
+test("a seller who writes 'interested in', 'open to' or 'yes' is still dropped", () => {
+  for (const message of [
+    "Are you interested in high DA backlinks? We offer link building from $50.",
+    "Interested in white label SEO? We are a white label agency and work under your brand.",
+    "Are you open to white label SEO? We are a white label SEO company and work under your brand.",
+    "I'm interested in a guest post on your blog, dofollow link, what is the price?",
+    "We are interested in partnering with your agency. We offer white label SEO under your brand. https://a.example",
+    "I'm very interested in helping you increase your traffic. We offer SEO.",
+    "Just reply yes please and we can rank your website. We offer SEO at low cost.",
+    "Your rankings dropped? We can help you. We offer SEO and link building.",
+  ]) assert.equal(pitchVerdict({ message }).spam, true, message);
+});
+
+test("the reason never repeats a sender's name, number or link, because it is logged", () => {
+  const { reason } = pitchVerdict({ message: "I am Ana Diaz, no: I am ana diaz seo expert. Free ana audit of your site. WhatsApp https://wa.me/13055550142" });
+  assert.equal(reason, "pitch: i am \u2026 seo expert, free \u2026 audit of your site, whatsapp, wa.me");
+  assert.equal(pitchVerdict({ message: "Text me at wa.me/13055550142 or https://ana.example" }).reason, "wa.me, 1 link");
+});
