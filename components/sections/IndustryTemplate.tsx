@@ -166,7 +166,7 @@ export function IndustryTemplate({ page, settings, services, testimonials }: Pro
         data={{
           eyebrow: "A typical month",
           heading: "What working together looks like.",
-          intro: "Steady, visible work every week, and a clear report at the end of every month.",
+          intro: page.monthIntro ?? "Steady, visible work every week, and a clear report at the end of every month.",
           steps: page.month,
         }}
       />
