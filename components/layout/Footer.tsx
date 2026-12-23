@@ -17,6 +17,7 @@ export function Footer({ settings, services, nav }: { settings: SiteSettings; se
       links: [
         { href: "/dental-marketing", label: "Dental marketing" },
         { href: "/home-services-marketing", label: "Home services marketing" },
+        { href: "/day-spa-marketing", label: "Day spa marketing" },
       ],
     },
     {

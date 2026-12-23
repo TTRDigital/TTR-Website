@@ -23,6 +23,7 @@ type Props = {
 const industries = [
   { href: "/dental-marketing", title: "Dental practices", text: "More new patients, fewer empty chairs." },
   { href: "/home-services-marketing", title: "Home services", text: "HVAC, plumbing, roofing and more." },
+  { href: "/day-spa-marketing", title: "Day spas", text: "Massage, saunas and skin care." },
 ];
 
 type MenuKey = "services" | "industries" | null;
@@ -413,6 +414,7 @@ function MobileMenu({
     { href: "/services", label: "Services" },
     { href: "/dental-marketing", label: "Dental marketing" },
     { href: "/home-services-marketing", label: "Home services marketing" },
+    { href: "/day-spa-marketing", label: "Day spa marketing" },
     ...mainLinks,
     ...(mainLinks.some((l) => l.href === "/contact") ? [] : [{ href: "/contact", label: "Contact" }]),
   ];

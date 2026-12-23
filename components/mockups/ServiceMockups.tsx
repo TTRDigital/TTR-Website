@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { AdsMockup, RankingMockup } from "@/components/home/Mockups";
 
-export type MockupKind = "ranking" | "ads" | "ai-answer" | "meta" | "website" | "social" | "crm" | "agent";
+export type MockupKind = "ranking" | "ads" | "ai-answer" | "meta" | "website" | "social" | "crm" | "agent" | "spa-week";
 
 function Frame({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -226,6 +226,51 @@ function AgentMockup() {
   );
 }
 
+function SpaWeekMockup() {
+  const days: { day: string; full: number; tag?: string }[] = [
+    { day: "Mon", full: 38, tag: "Email" },
+    { day: "Tue", full: 26, tag: "Ad" },
+    { day: "Wed", full: 32, tag: "Ad" },
+    { day: "Thu", full: 46, tag: "Post" },
+    { day: "Fri", full: 88 },
+    { day: "Sat", full: 100 },
+    { day: "Sun", full: 90 },
+  ];
+  return (
+    <Frame title="A week at your spa">
+      <div className="grid grid-cols-7 gap-1.5 sm:gap-2">
+        {days.map(({ day, full, tag }, i) => (
+          <div key={day} className="text-center">
+            <div className="relative flex h-40 items-end overflow-hidden rounded-lg border border-line bg-ink-950/60">
+              <span
+                className={`mock-bar block w-full rounded-t-md ${tag ? "bg-violet-400/35" : "bg-white/15"}`}
+                style={{ height: `${full}%`, "--b": i } as React.CSSProperties}
+              />
+              {tag ? (
+                <span className="absolute inset-x-0.5 top-2 rounded-md border border-violet-400/50 bg-violet-400/15 py-1 text-[0.625rem] leading-none text-lavender-100">
+                  {tag}
+                </span>
+              ) : null}
+            </div>
+            <span className="mt-1.5 block text-[0.6875rem] text-meta">{day}</span>
+          </div>
+        ))}
+      </div>
+      <ul className="mt-4 space-y-1.5 border-t border-line pt-3 text-[0.6875rem]">
+        {[
+          ["Monday to Thursday", "Room left: the budget goes here"],
+          ["Friday to Sunday", "Nearly full: no ads needed"],
+        ].map(([a, b], i) => (
+          <li key={a} className="mock-row flex justify-between gap-3" style={{ "--r": i + 3 } as React.CSSProperties}>
+            <span className="shrink-0 text-hi">{a}</span>
+            <span className="text-right text-meta">{b}</span>
+          </li>
+        ))}
+      </ul>
+    </Frame>
+  );
+}
+
 export function ServiceMockup({ kind }: { kind: MockupKind }) {
   switch (kind) {
     case "ranking":
@@ -244,5 +289,7 @@ export function ServiceMockup({ kind }: { kind: MockupKind }) {
       return <CrmMockup />;
     case "agent":
       return <AgentMockup />;
+    case "spa-week":
+      return <SpaWeekMockup />;
   }
 }

@@ -29,6 +29,7 @@ const mockupOptions = [
   { title: "Content calendar", value: "social" },
   { title: "CRM pipeline", value: "crm" },
   { title: "AI agent chat", value: "agent" },
+  { title: "Week at a spa", value: "spa-week" },
 ];
 
 /* ------------------------------------------------------------ Singletons */

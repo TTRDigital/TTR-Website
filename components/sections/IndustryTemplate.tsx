@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Phone, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Phone, X } from "lucide-react";
 import type { IndustryPage } from "@/lib/data/industries";
 import type { ServiceSummary, SiteSettings, Testimonial } from "@/lib/content";
 import { isPlaceholder, showPlaceholders } from "@/lib/placeholders";
@@ -21,7 +21,7 @@ type Props = {
   testimonials: Testimonial[];
 };
 
-/** Shared layout for the dental and home services pages. */
+/** Shared layout for the industry pages (dental, home services, day spas). */
 export function IndustryTemplate({ page, settings, services, testimonials }: Props) {
   const system = page.system.map((s) => ({ ...s, service: services.find((x) => x.slug === s.slug) })).filter((s) => s.service);
   const showProof = showPlaceholders || !isPlaceholder(page.proofPlaceholder);
@@ -67,6 +67,31 @@ export function IndustryTemplate({ page, settings, services, testimonials }: Pro
         </div>
       </section>
 
+      {page.detail ? (
+        <section aria-labelledby="detail-title" className="section-pad relative overflow-clip border-t border-line">
+          <div aria-hidden="true" className="leak -left-40 top-20 h-[460px] w-[460px] opacity-30" />
+          <div className="container-page grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <div className="lg:sticky lg:top-32">
+                <SectionHeading id="detail-title" eyebrow={page.detail.eyebrow} title={page.detail.heading} />
+              </div>
+            </div>
+            <div className="space-y-12 lg:col-span-7 lg:col-start-6">
+              {page.detail.sections.map((sec) => (
+                <article key={sec.heading} data-reveal>
+                  <h3 className="text-h3 font-semibold">{sec.heading}</h3>
+                  {sec.paragraphs.map((p) => (
+                    <p key={p.slice(0, 24)} className="measure mt-4 text-body">
+                      {p}
+                    </p>
+                  ))}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       {/* The system */}
       <section aria-labelledby="system-title" className="section-pad relative overflow-hidden">
         <div aria-hidden="true" className="leak -right-40 top-10 h-[520px] w-[520px] opacity-35" />
@@ -100,13 +125,36 @@ export function IndustryTemplate({ page, settings, services, testimonials }: Pro
         <section aria-labelledby="trades-title" className="relative pb-16 lg:pb-24">
           <div className="container-page">
             <h2 id="trades-title" data-reveal className="font-sans text-micro font-medium uppercase tracking-[0.18em] text-meta">
-              Trades we work with
+              {page.tradesHeading ?? "Trades we work with"}
             </h2>
             <ul className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[20px] border border-line bg-line sm:grid-cols-4">
               {page.trades.map((t, i) => (
                 <li key={t.name} data-reveal style={{ "--i": i % 4 } as React.CSSProperties} className="bg-ink-950 p-5 sm:p-6">
                   <p className="font-display text-[1.125rem] font-semibold text-hi">{t.name}</p>
                   <p className="mt-1 text-small text-meta">{t.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
+      {page.experience ? (
+        <section aria-labelledby="experience-title" className="section-pad relative border-t border-line">
+          <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <SectionHeading id="experience-title" eyebrow={page.experience.eyebrow} title={page.experience.heading} />
+              <p data-reveal className="mt-6 text-lead text-body">
+                {page.experience.text}
+              </p>
+            </div>
+            <ul className="grid content-start gap-3 sm:grid-cols-2 lg:col-span-7">
+              {page.experience.items.map((item, i) => (
+                <li key={item} data-reveal style={{ "--i": i % 2 } as React.CSSProperties} className="card flex items-center gap-3 rounded-2xl p-5 text-body">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-violet-400/15 text-violet-300">
+                    <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                  </span>
+                  {item}
                 </li>
               ))}
             </ul>
