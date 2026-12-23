@@ -14,8 +14,8 @@ const res = await client
   .patch("homePage")
   .setIfMissing({
     resultsVideoUrl: "https://www.youtube.com/watch?v=ZH0ZslLyzdg",
-    resultsVideoTitle: "Why Dr. Medi Adili trusts TTR with dental marketing.",
-    resultsVideoPerson: "Dr. Medi Adili",
+    resultsVideoTitle: "Why Dr. Adili trusts TTR with dental marketing.",
+    resultsVideoPerson: "Dr. Adili",
     resultsVideoBusiness: "Ideal Dental Solutions",
   })
   .commit();
