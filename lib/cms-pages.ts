@@ -13,7 +13,7 @@ const pick = <T,>(value: T | null | undefined, fallback: T): T =>
 const pickList = <T,>(value: T[] | null | undefined, fallback: T[]): T[] =>
   Array.isArray(value) && value.length > 0 ? value : fallback;
 
-const mockups: MockupKind[] = ["ranking", "ads", "ai-answer", "meta", "website", "social", "crm", "agent"];
+const mockups: MockupKind[] = ["ranking", "ads", "ai-answer", "meta", "website", "social", "crm", "agent", "spa-week"];
 const pickMockup = (value: string | null | undefined, fallback: MockupKind): MockupKind =>
   mockups.includes(value as MockupKind) ? (value as MockupKind) : fallback;
 

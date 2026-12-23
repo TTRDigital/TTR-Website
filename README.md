@@ -21,7 +21,7 @@ Before every push: `npm run build` must pass. Also run `npx tsc --noEmit` and `n
 | Header and footer links, header button label | Studio > Settings > Navigation | `lib/content.ts` (`fallbackNavigation`) |
 | Home page sections | Studio > Home page | `lib/data/home.ts` |
 | Service pages | Studio > Services | `lib/data/services.ts` |
-| Dental and home services pages | Studio > Industries | `lib/data/industries.ts` |
+| Dental, home services and day spa pages | Studio > Industries | `lib/data/industries.ts` |
 | About and Contact hero, legal pages | Studio > Pages | inline in each page |
 | Blog posts, authors, categories | Studio > Blog | none |
 | Testimonials, case studies, client logos | Studio > Proof | `lib/content.ts`, `lib/data/home.ts` |
