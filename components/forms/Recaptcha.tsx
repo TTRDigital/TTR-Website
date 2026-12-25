@@ -50,6 +50,8 @@ export type CaptchaHandle = {
   /** True when the widget could not load (e.g. blocked); the server then decides. */
   unavailable: () => boolean;
   reset: () => void;
+  /** Loads the widget now, for a visitor who used the form before this script was there to notice. */
+  load: () => void;
 };
 
 export function Recaptcha({
@@ -61,6 +63,7 @@ export function Recaptcha({
   siteKey: string;
   theme: "dark" | "light";
   handleRef: React.RefObject<CaptchaHandle | null>;
+  /** Ticked, unticked again (expired), or the widget could not load. */
   onChange?: (ticked: boolean) => void;
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -86,6 +89,7 @@ export function Recaptcha({
         if (g && id !== null) g.reset(id);
         changeRef.current?.(false);
       },
+      load: () => mount(),
     };
 
     const mount = () => {
@@ -106,6 +110,7 @@ export function Recaptcha({
         .catch(() => {
           loadFailed = true;
           setFailed(true);
+          changeRef.current?.(false);
         });
     };
 
