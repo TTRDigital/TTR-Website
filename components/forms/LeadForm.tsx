@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, Check, CircleAlert, LoaderCircle, Phone } from "lucide-react";
 import { ATTRIBUTION_STORAGE_KEY, attributionKeys, serviceOptions } from "@/lib/lead-options";
 import { leadDelivered, track } from "@/lib/analytics";
+import { takeOverForm } from "@/lib/early-form";
 import { Recaptcha, type CaptchaHandle } from "@/components/forms/Recaptcha";
 import { SMS_CONSENT, SMS_CONSENT_VERSION, type SmsConsentType } from "@/lib/sms-consent";
 
@@ -55,8 +56,25 @@ export function LeadForm({
   // Both SMS opt-ins start unticked and are optional.
   const [sms, setSms] = useState<Record<SmsConsentType, boolean>>({ service: false, marketing: false });
 
-  useEffect(() => {
-    startedAt.current = Date.now();
+  // A press from before the scripts came that still needs the "I'm not a robot" tick. It goes out by itself after the tick.
+  const [waitsForTick, setWaitsForTick] = useState(false);
+  const press = () => formRef.current?.querySelector<HTMLButtonElement>("[type=submit]")?.click();
+
+  // Before anything else can happen on the page: React doesn't know the words that were typed (or that the browser put
+  // back) before the scripts came, and would blank them the next time it draws the form.
+  useLayoutEffect(() => {
+    const early = takeOverForm(formRef.current!);
+    if (early) startedAt.current = Date.now() - Math.round(performance.now()); // here since the page opened
+    else startedAt.current ||= Date.now();
+    const typed = new FormData(early?.used ?? formRef.current!);
+    setValues((v) => Object.fromEntries(Object.keys(v).map((f) => [f, String(typed.get(f) ?? v[f as Field])])) as Values);
+    setSms({ service: typed.has("sms_consent_service"), marketing: typed.has("sms_consent_marketing") });
+    if (!early) return;
+    setWaitsForTick(early.held);
+    setTimeout(() => {
+      captcha.current?.load();
+      if (early.held) press();
+    });
   }, []);
 
   const compact = variant === "compact";
@@ -82,6 +100,8 @@ export function LeadForm({
       if (msg) next[f] = msg;
     }
     setErrors(next);
+    const early = waitsForTick;
+    setWaitsForTick(false);
     setTouched(Object.fromEntries(fields.map((f) => [f, true])));
     const bad = fields.filter((f) => next[f]);
     if (bad.length) {
@@ -91,6 +111,10 @@ export function LeadForm({
     }
     const captchaToken = captchaSiteKey ? (captcha.current?.getToken() ?? null) : null;
     if (captchaSiteKey && !captchaToken && !captcha.current?.unavailable()) {
+      if (early) {
+        setWaitsForTick(true);
+        return;
+      }
       setSummary("Please tick \u201cI\u2019m not a robot\u201d below the form, then send again.");
       return;
     }
@@ -129,6 +153,7 @@ export function LeadForm({
           captcha.current?.reset();
           setSummary(data.error ?? "We could not confirm you are human. Please try again.");
           setStatus("idle");
+          document.getElementById(`${uid}-summary`)?.scrollIntoView({ block: "center" });
           return;
         }
         throw new Error(String(res.status));
@@ -201,7 +226,9 @@ export function LeadForm({
   });
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate aria-describedby={`${uid}-summary`}>
+    // method="post": in case the browser ever sends the form itself
+    // data-late: marks the form for the early press script (lib/early-form.ts), and is what it says when loading takes long
+    <form ref={formRef} method="post" data-late={`Your request has not been sent yet. Please call us at ${phone}.`} onSubmit={onSubmit} noValidate aria-describedby={`${uid}-summary`}>
       <p id={`${uid}-summary`} role="alert" aria-live="assertive" className={summary ? `mb-5 text-small font-medium ${tone.error}` : "sr-only"}>
         {summary}
       </p>
@@ -295,7 +322,7 @@ export function LeadForm({
         </p>
       </fieldset>
 
-      <Recaptcha siteKey={captchaSiteKey} theme={dark ? "dark" : "light"} handleRef={captcha} />
+      <Recaptcha siteKey={captchaSiteKey} theme={dark ? "dark" : "light"} handleRef={captcha} onChange={(ticked) => waitsForTick && (ticked || captcha.current?.unavailable()) && press()} />
 
       {status === "error" ? (
         <p role="alert" className={`mt-5 text-small ${tone.error}`}>
@@ -330,6 +357,15 @@ export function LeadForm({
           Prefer to talk? {phone}
         </a>
       </div>
+      {/* Written by the early press script, before React is there */}
+      <p data-early-note="" role="status" className={`text-small font-medium [&:not(:empty)]:mt-4 ${tone.label}`} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: "" }} />
+      <p role="status" className={`text-small font-medium [&:not(:empty)]:mt-4 ${tone.label}`}>
+        {waitsForTick ? "One more step: tick \u201cI\u2019m not a robot\u201d above, and your request goes out." : null}
+      </p>
+      <noscript>
+        <style>{"form[data-late] [type=submit]{display:none}"}</style>
+        <p className={`mt-4 text-small ${tone.label}`}>This form needs JavaScript, which is off in your browser. Please call us at {phone}.</p>
+      </noscript>
       <p className={`mt-5 text-micro ${tone.hint}`}>
         No spam and no pressure. We reply within one business day. By sending this form you agree we may contact you by phone or email about your request. We send text messages only if you tick a box above.
       </p>

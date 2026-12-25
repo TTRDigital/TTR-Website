@@ -65,7 +65,8 @@ export async function POST(request: Request) {
     if (check.verdict === "flag") captchaNote = check.note;
   }
 
-  // Sellers pitching their own services through the form (lib/spam.ts): never delivered, the sender still sees success, logged for review.
+  // Sellers pitching their own services through the form (lib/spam.ts): a plain pitch is never delivered, the sender still sees success, logged for
+  // review. A message that could be either is delivered below, marked as a possible pitch.
   const pitch = pitchVerdict({ name: lead.name, message: lead.message, business: lead.business });
   if (pitch.spam) {
     console.warn("[lead] Dropped as a pitch:", pitch.reason, lead.email);
@@ -92,7 +93,9 @@ export async function POST(request: Request) {
       ? `suspect: sent in ${lead.elapsed_ms} ms`
       : captchaNote
         ? `suspect: ${captchaNote}`
-        : "ok";
+        : pitch.suspect
+          ? `possible pitch: ${pitch.reason}`
+          : "ok";
 
   const webhookUrl = ghlWebhookUrl();
   const cfg = ghlConfig();
