@@ -65,6 +65,8 @@ Without the secret the route answers `503` and the site keeps its 5 minute refre
 
 The form posts to `/api/lead`. It checks the fields, the hidden honeypot, the time taken to fill the form and a per-IP limit, then delivers the lead in one or both of these ways.
 
+A press on the button before the page's scripts have loaded is held and sent once they are there (`lib/early-form.ts`). If the human check is on, the visitor is asked for the tick first. After 15 seconds of waiting the form shows the phone number.
+
 ### Inbound webhook (`GHL_WEBHOOK_URL`)
 
 Every valid submission is POSTed as JSON to the GoHighLevel workflow webhook. Set the URL in Vercel as `GHL_WEBHOOK_URL`; it is not in the code because this repository is public and anyone with the URL could send fake leads. Fields sent:

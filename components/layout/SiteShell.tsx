@@ -1,5 +1,6 @@
 import { ViewTransition, type ReactNode } from "react";
 import { getNavigation, getServiceSummaries, getSiteSettings } from "@/lib/content";
+import { earlyFormScript } from "@/lib/early-form";
 import { revealScript } from "@/lib/reveal-script";
 import { siteSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -23,6 +24,8 @@ export async function SiteShell({ children }: { children: ReactNode }) {
   return (
     <>
       <JsonLd data={siteSchema(settings)} />
+      {/* Before the form in the HTML: holds a press on its button until the form's own script is there */}
+      <script dangerouslySetInnerHTML={{ __html: earlyFormScript }} />
       <a
         href="#main"
         className="sr-only z-[100] rounded-full bg-hi px-5 py-3 font-medium text-ink-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
