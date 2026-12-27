@@ -53,7 +53,7 @@ export const privacyLines = [
   "If you use a computer and don't want Google Analytics to use data about your visits, you can install [Google's opt-out browser add-on](https://tools.google.com/dlpage/gaoptout).",
   "We also use Vercel Web Analytics to count page views and see which pages are popular. It does not use cookies and does not identify you personally. Vercel Speed Insights measures how fast our pages load. TTR OS counts visits and where they came from.",
   "Google reCAPTCHA loads when you come near one of our forms. It may set cookies and collect your IP address and device and browser information, to tell people from bots.",
-  "When you scroll near a YouTube video on our website, your browser loads it from YouTube, which then receives technical data such as your IP address. It may start playing without sound. The player uses YouTube's privacy-enhanced mode.",
+  "When you scroll near a YouTube video on our website, your browser loads the video from YouTube. YouTube then receives technical data such as your IP address, and may set cookies or save other information in your browser. The video may start playing without sound. The player uses YouTube's privacy-enhanced mode.",
   "We keep how you found us (your first page, the referring website and campaign tags) in your browser's session storage until you close the tab, so it can be sent with your form. We do not use the Meta Pixel or any other social media company's tracking pixel on this website.",
   "You can block or delete cookies in your browser settings. The forms may not work without the reCAPTCHA check.",
   "## How long we keep information",

@@ -20,7 +20,8 @@ const NAMED = [
 test("the policy names every outside service the site may load", () => {
   const config = readFileSync(new URL("../next.config.ts", import.meta.url), "utf8");
   const csp = config.slice(config.indexOf("const csp"), config.indexOf('].join("; ")'));
-  const hosts = new Set([...csp.matchAll(/https:\/\/(?:\*\.)?([a-z0-9.-]+)/g)].map((m) => m[1]));
+  // https:// and wss:// addresses, and a bare "https:", which allows every site and so matches no name below
+  const hosts = new Set([...csp.matchAll(/\b(?:https?|wss?):(?:\/\/(?:\*\.)?)?([^\s"';`/]*)/g)].map((m) => m[1] || m[0]));
   assert.ok(hosts.size > 10);
   for (const host of hosts) {
     const known = NAMED.find(([re]) => re.test(host));
