@@ -22,6 +22,8 @@ export const leadSchema = z.object({
   // anti-spam
   hp_ttr: optionalText(200),
   captcha_token: optionalText(4096),
+  /** The human check could not load in the visitor's browser, so there is no token. */
+  captcha_unavailable: z.boolean().optional().default(false),
   elapsed_ms: z.number().int().nonnegative().optional(),
   // attribution
   page_url: optionalText(1000),

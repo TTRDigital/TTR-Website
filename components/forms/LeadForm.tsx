@@ -7,7 +7,7 @@ import { ArrowRight, Check, CircleAlert, LoaderCircle, Phone } from "lucide-reac
 import { ATTRIBUTION_STORAGE_KEY, attributionKeys, serviceOptions } from "@/lib/lead-options";
 import { leadDelivered, track } from "@/lib/analytics";
 import { takeOverForm } from "@/lib/early-form";
-import { Recaptcha, type CaptchaHandle } from "@/components/forms/Recaptcha";
+import { Recaptcha, type CaptchaHandle, type CaptchaState } from "@/components/forms/Recaptcha";
 import { SMS_CONSENT, SMS_CONSENT_VERSION, type SmsConsentType } from "@/lib/sms-consent";
 
 type Field = "name" | "phone" | "email" | "business" | "website" | "service" | "message";
@@ -53,10 +53,11 @@ export function LeadForm({
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [summary, setSummary] = useState("");
   const captcha = useRef<CaptchaHandle | null>(null);
+  const [captchaState, setCaptchaState] = useState<CaptchaState>("loading"); // for the text; a press asks captcha itself
   // Both SMS opt-ins start unticked and are optional.
   const [sms, setSms] = useState<Record<SmsConsentType, boolean>>({ service: false, marketing: false });
 
-  // A press from before the scripts came that still needs the "I'm not a robot" tick. It goes out by itself after the tick.
+  // A press from before the scripts or the "I'm not a robot" box came. It goes out by itself after the tick, or without one if the box can't load.
   const [waitsForTick, setWaitsForTick] = useState(false);
   const press = () => formRef.current?.querySelector<HTMLButtonElement>("[type=submit]")?.click();
 
@@ -91,6 +92,11 @@ export function LeadForm({
     setErrors((e) => ({ ...e, [f]: validators[f](values[f]) }));
   };
 
+  const onCaptcha = (state: CaptchaState, ticked: boolean) => {
+    setCaptchaState(state);
+    if (waitsForTick && (ticked || state === "failed")) press();
+  };
+
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status === "sending") return;
@@ -110,8 +116,11 @@ export function LeadForm({
       return;
     }
     const captchaToken = captchaSiteKey ? (captcha.current?.getToken() ?? null) : null;
-    if (captchaSiteKey && !captchaToken && !captcha.current?.unavailable()) {
-      if (early) {
+    const box = captcha.current?.state();
+    if (captchaSiteKey && !captchaToken && box !== "failed") {
+      if (early || box === "loading") {
+        captcha.current?.load();
+        setSummary("");
         setWaitsForTick(true);
         return;
       }
@@ -137,6 +146,7 @@ export function LeadForm({
           ...values,
           hp_ttr: honeypot,
           captcha_token: captchaToken ?? "",
+          captcha_unavailable: !!captchaSiteKey && !captchaToken,
           sms_consent_service: sms.service,
           sms_consent_marketing: sms.marketing,
           sms_consent_version: SMS_CONSENT_VERSION,
@@ -322,7 +332,7 @@ export function LeadForm({
         </p>
       </fieldset>
 
-      <Recaptcha siteKey={captchaSiteKey} theme={dark ? "dark" : "light"} handleRef={captcha} onChange={(ticked) => waitsForTick && (ticked || captcha.current?.unavailable()) && press()} />
+      <Recaptcha siteKey={captchaSiteKey} theme={dark ? "dark" : "light"} handleRef={captcha} onChange={onCaptcha} />
 
       {status === "error" ? (
         <p role="alert" className={`mt-5 text-small ${tone.error}`}>
@@ -360,7 +370,11 @@ export function LeadForm({
       {/* Written by the early press script, before React is there */}
       <p data-early-note="" role="status" className={`text-small font-medium [&:not(:empty)]:mt-4 ${tone.label}`} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: "" }} />
       <p role="status" className={`text-small font-medium [&:not(:empty)]:mt-4 ${tone.label}`}>
-        {waitsForTick ? "One more step: tick \u201cI\u2019m not a robot\u201d above, and your request goes out." : null}
+        {!waitsForTick
+          ? null
+          : captchaState === "loading"
+            ? "Loading the security check. Please keep this page open."
+            : "One more step: tick \u201cI\u2019m not a robot\u201d above, and your request goes out."}
       </p>
       <noscript>
         <style>{"form[data-late] [type=submit]{display:none}"}</style>
