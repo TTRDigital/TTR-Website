@@ -27,6 +27,12 @@ declare global {
   }
 }
 
+/**
+ * With no box after this long, the form can be sent without it. Some blockers stop only a later part of the widget, which raises no
+ * error. A box that still comes after that is shown and needs its tick, as usual.
+ */
+const LOAD_MS = 10000;
+
 let loader: Promise<Grecaptcha> | null = null;
 function loadRecaptcha(): Promise<Grecaptcha> {
   if (window.grecaptcha?.render) return Promise.resolve(window.grecaptcha);
@@ -44,11 +50,13 @@ function loadRecaptcha(): Promise<Grecaptcha> {
   return loader;
 }
 
+/** "failed": the widget could not load (e.g. blocked) or stopped working, and the form can be sent without it. */
+export type CaptchaState = "loading" | "ready" | "failed";
+
 export type CaptchaHandle = {
   /** The checkbox answer, or null if not ticked (or expired). */
   getToken: () => string | null;
-  /** True when the widget could not load (e.g. blocked); the server then decides. */
-  unavailable: () => boolean;
+  state: () => CaptchaState;
   reset: () => void;
   /** Loads the widget now, for a visitor who used the form before this script was there to notice. */
   load: () => void;
@@ -63,8 +71,8 @@ export function Recaptcha({
   siteKey: string;
   theme: "dark" | "light";
   handleRef: React.RefObject<CaptchaHandle | null>;
-  /** Ticked, unticked again (expired), or the widget could not load. */
-  onChange?: (ticked: boolean) => void;
+  /** The box came, could not load, was ticked, or was unticked again (expired). */
+  onChange?: (state: CaptchaState, ticked: boolean) => void;
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
@@ -79,15 +87,21 @@ export function Recaptcha({
     if (!el || !siteKey) return;
     let g: Grecaptcha | null = null;
     let id: number | null = null;
-    let loadFailed = false;
+    let state: CaptchaState = "loading";
+    let timer: number | undefined;
+    const change = (next: CaptchaState, ticked = false) => {
+      state = next;
+      setFailed(next === "failed");
+      changeRef.current?.(next, ticked);
+    };
     let started = false;
 
     handleRef.current = {
       getToken: () => (g && id !== null ? g.getResponse(id) || null : null),
-      unavailable: () => loadFailed,
+      state: () => state,
       reset: () => {
         if (g && id !== null) g.reset(id);
-        changeRef.current?.(false);
+        change(state);
       },
       load: () => mount(),
     };
@@ -95,6 +109,7 @@ export function Recaptcha({
     const mount = () => {
       if (started) return;
       started = true;
+      timer = window.setTimeout(() => change("failed"), LOAD_MS);
       loadRecaptcha()
         .then((api) => {
           g = api;
@@ -102,16 +117,14 @@ export function Recaptcha({
             sitekey: siteKey,
             theme,
             size: el.clientWidth < 304 ? "compact" : "normal",
-            callback: () => changeRef.current?.(true),
-            "expired-callback": () => changeRef.current?.(false),
-            "error-callback": () => changeRef.current?.(false),
+            callback: () => change("ready", true),
+            "expired-callback": () => change("ready"),
+            "error-callback": () => change("failed"),
           });
+          change("ready");
         })
-        .catch(() => {
-          loadFailed = true;
-          setFailed(true);
-          changeRef.current?.(false);
-        });
+        .catch(() => change("failed"))
+        .finally(() => window.clearTimeout(timer));
     };
 
     // Both must be true before the widget loads: the form is near the
@@ -140,6 +153,7 @@ export function Recaptcha({
     );
     io.observe(el);
     return () => {
+      window.clearTimeout(timer);
       io.disconnect();
       for (const e of INTERACTIONS) window.removeEventListener(e, onInteract, { capture: true });
       handleRef.current = null;
