@@ -24,9 +24,13 @@ Before every push: `npm run build` must pass. Also run `npx tsc --noEmit` and `n
 | Dental and home services pages | Studio > Industries | `lib/data/industries.ts` |
 | About and Contact hero, legal pages | Studio > Pages | inline in each page |
 | Blog posts, authors, categories | Studio > Blog | none |
-| Testimonials, case studies, client logos | Studio > Proof | `lib/content.ts`, `lib/data/home.ts` |
+| Testimonials, case studies, client logos | Studio > Proof | `lib/data/home.ts` (none for testimonials) |
 
 Sanity wins field by field. An empty field in the studio shows the built-in copy, so a half-filled document never breaks a page.
+
+Numbers, testimonials and case studies show only when their **Show on site** switch is on in the studio. Switch one on with a current source and the client's yes.
+
+The studio was filled from this code, so it can still hold an earlier version of a line. `lib/current-wording.ts` lists those lines and shows the current ones instead. When you change a default that the studio also holds, add the pair there or change it in the studio.
 
 Text in `[SQUARE BRACKETS]` is a placeholder. Any block that still contains one is hidden on the site; fill the field in `/cms` and it appears. Set `NEXT_PUBLIC_SHOW_PLACEHOLDERS=true` (on a preview only) to see them marked up.
 

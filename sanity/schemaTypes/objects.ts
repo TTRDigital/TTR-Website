@@ -63,13 +63,14 @@ export const stat = defineType({
   type: "object",
   description: "Real numbers only.",
   fields: [
-    defineField({ name: "value", title: "Value as shown", type: "string", description: "For example 411% or 10-15.", validation: (r) => r.required() }),
+    defineField({ name: "value", title: "Value as shown", type: "string", description: "For example 24% or 10-15.", validation: (r) => r.required() }),
     defineField({ name: "label", type: "string", validation: (r) => r.required() }),
     defineField({ name: "countTo", title: "Count up to (optional)", type: "number", description: "Number to animate to. Leave empty for no animation." }),
     defineField({ name: "prefix", type: "string" }),
     defineField({ name: "suffix", type: "string", description: "For example %." }),
+    defineField({ name: "show", title: "Show on site", type: "boolean", initialValue: false, description: "Switch on only with a current source for the number." }),
   ],
-  preview: { select: { title: "value", subtitle: "label" } },
+  preview: { select: { title: "value", label: "label", show: "show" }, prepare: ({ title, label, show }) => ({ title, subtitle: `${show ? "Shown" : "Hidden"}: ${label ?? ""}` }) },
 });
 
 export const linkItem = defineType({

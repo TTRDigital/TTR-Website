@@ -20,7 +20,7 @@ const layout: Record<string, string> = {
 };
 
 const largeCopy: Record<string, { kicker: string; line: string }> = {
-  seo: { kicker: "SEO + AI search", line: "Rank in Google and the map pack, and get recommended in AI answers." },
+  seo: { kicker: "SEO + AI search", line: "Work on your place in Google, the map results and AI answers." },
   "google-ads": { kicker: "Google Ads", line: "Show up the moment someone searches, and pay for calls, not wasted clicks." },
 };
 

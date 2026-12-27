@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
-import { ArrowRight, BarChart3, Clock, Eye, Layers, MapPin, Phone, Sparkles } from "lucide-react";
+import { ArrowRight, BarChart3, Clock, Layers, MapPin, Phone, Sparkles } from "lucide-react";
 import { getSiteSettings } from "@/lib/content";
 import { getCmsPage } from "@/lib/pages";
 import { PageHero } from "@/components/sections/PageHero";
@@ -16,7 +16,7 @@ export const revalidate = 300;
 const fallbackSeo = {
   title: "About TTR Digital Marketing | Digital Marketing Agency",
   description:
-    "Meet TTR Digital Marketing, a digital marketing agency helping local businesses grow since 2015 with SEO, ads, websites, CRM and AI.",
+    "Meet TTR Digital Marketing, a digital marketing agency helping local businesses grow with SEO, ads, websites, CRM and AI.",
 };
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -31,8 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const different = [
-  { icon: BarChart3, title: "Outcomes over vanity metrics", text: "We measure success in calls, booked jobs and new patients, and that is what our reports show." },
-  { icon: Eye, title: "100% campaign transparency", text: "You always know what we are doing, why we are doing it and what it brought in." },
+  { icon: BarChart3, title: "Outcomes first", text: "We plan the work around calls, booked jobs and new patients, not vanity metrics." },
   { icon: Layers, title: "One team, one system", text: "SEO, ads, websites, CRM and AI agents are planned together, so nothing falls between vendors." },
   { icon: Sparkles, title: "Built for the AI search era", text: "We help you show up in Google and in AI answers, not just in the classic blue links." },
 ];
@@ -41,7 +40,7 @@ const values = [
   { title: "Honesty first", text: "We never promise rankings, and we tell you when something is not working. Straight answers build better plans." },
   { title: "Plain English", text: "No jargon and no mystery. If we cannot explain what we are doing simply, we should not be doing it." },
   { title: "Speed matters", text: "Fast replies to you, and fast replies to your leads. In local business, the first to answer often wins." },
-  { title: "You own it", text: "Your ad accounts, your website, your CRM data. Everything we build for you belongs to you." },
+  { title: "You own it", text: "Your ad accounts, your website, your CRM data. Everything we build for you belongs to you once it's paid for." },
 ];
 
 export default async function AboutPage() {
@@ -57,7 +56,7 @@ export default async function AboutPage() {
         intro={
           <p>
             {cms?.intro ||
-              `TTR Digital Marketing is a digital marketing agency for local businesses. Since ${settings.foundedYear} we have helped local businesses get found online and turn that attention into calls and booked jobs, with SEO, ads, websites, CRM and AI working together.`}
+              `TTR Digital Marketing is a digital marketing agency for local businesses. We help local businesses get found online and turn that attention into calls and booked jobs, with SEO, ads, websites, CRM and AI working together.`}
           </p>
         }
         actions={
@@ -69,7 +68,7 @@ export default async function AboutPage() {
         visual={
           <dl className="glass grid grid-cols-2 gap-px overflow-hidden rounded-[24px]">
             {[
-              { k: `Since ${settings.foundedYear}`, v: "Helping local businesses grow" },
+              { k: "30 minutes", v: "A free first call about your business" },
               { k: "Remote-friendly", v: "Calls, audits and reports wherever you are" },
               { k: "8 services", v: "One team, one system" },
               { k: "1 business day", v: "To reply to every audit request" },
@@ -113,7 +112,7 @@ export default async function AboutPage() {
         <div aria-hidden="true" className="leak -left-40 top-10 h-[480px] w-[480px] opacity-30" />
         <div className="container-page">
           <SectionHeading id="different-title" eyebrow="What makes us different" title="What you can expect from TTR." />
-          <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-5">
+          <ul className="mt-14 grid gap-4 md:grid-cols-3 lg:mt-20 lg:gap-5">
             {different.map((d, i) => (
               <li key={d.title} data-reveal style={{ "--i": i } as React.CSSProperties} className="card rounded-[20px] p-6 sm:p-8">
                 <d.icon className="h-6 w-6 text-violet-300" strokeWidth={1.5} aria-hidden="true" />
@@ -144,7 +143,7 @@ export default async function AboutPage() {
       {/* Team */}
       <section aria-labelledby="team-title" className="section-pad relative">
         <div className="container-page">
-          <SectionHeading id="team-title" eyebrow="Leadership" title="The people behind your growth." />
+          <SectionHeading id="team-title" eyebrow="Leadership" title="Meet our founder." />
           <article data-reveal className="mt-14 grid gap-8 rounded-[24px] border border-line bg-ink-900 p-6 sm:grid-cols-[auto_1fr] sm:p-10 lg:mt-20">
             <Image
               src="/team/kia-khamoushi.webp"

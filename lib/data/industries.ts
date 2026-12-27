@@ -10,6 +10,8 @@ export type IndustryPage = {
   eyebrow: string;
   heading: string;
   intro: string;
+  /** One line under the intro about who we work with today. */
+  clients?: string;
   mockup: MockupKind;
   painsHeading: string;
   pains: Step[];
@@ -36,6 +38,7 @@ export const industryPages: IndustryPage[] = [
     heading: "Dental marketing that brings more new patients to your chair.",
     intro:
       "We help dental practices attract the patients they want, from new families to implant and cosmetic cases. We get your practice found on Google, Maps and AI search, run ads for the treatments you want more of, and make sure every call and form gets a fast reply so more of those leads book.",
+    clients: "Dental practices in Florida and California work with us today.",
     mockup: "ai-answer",
     painsHeading: "Sound familiar?",
     pains: [
@@ -47,8 +50,8 @@ export const industryPages: IndustryPage[] = [
     systemHeading: "The TTR system for dental practices.",
     systemIntro: "Six services that work together, each with a clear job. Most practices start with two or three and add more as they grow.",
     system: [
-      { slug: "seo", why: "Rank for \"dentist near me\" and your key treatments, and win a spot in the map pack." },
-      { slug: "search-everywhere-optimization", why: "Get recommended when patients ask AI tools for a dentist or a specialist nearby." },
+      { slug: "seo", why: "Work on your place in the map results, and in searches like \"dentist near me\" and your key treatments." },
+      { slug: "search-everywhere-optimization", why: "Help AI tools understand your practice, for patients who ask them for a dentist or a specialist nearby." },
       { slug: "google-ads", why: "Treatment-specific campaigns for implants, Invisalign and emergency visits, each with its own page." },
       { slug: "meta-ads", why: "New patient offers and reactivation campaigns for past patients on Facebook and Instagram." },
       { slug: "gohighlevel-crm", why: "Instant replies, reminders that cut no-shows and review requests after every visit." },
@@ -104,7 +107,7 @@ export const industryPages: IndustryPage[] = [
     eyebrow: "Home services marketing",
     heading: "Home services marketing that keeps your crews booked.",
     intro:
-      "We help HVAC, plumbing, roofing, electrical, landscaping, cleaning and other home service companies get more calls from homeowners nearby and book more of them into real jobs. That means winning the map pack, running ads that ring the phone and answering every call, even when your team is out on a job.",
+      "We help home service companies get more calls from homeowners nearby and book more of them into real jobs. That means working on your place in the map results, running ads that ring the phone and answering every call, even when your team is out on a job.",
     mockup: "ads",
     painsHeading: "Sound familiar?",
     pains: [
@@ -116,10 +119,10 @@ export const industryPages: IndustryPage[] = [
     systemHeading: "The TTR system for home service companies.",
     systemIntro: "Six services that work together, each with a clear job. Most companies start with the map pack and ads, then add follow up automation.",
     system: [
-      { slug: "seo", why: "Win the map pack in your service area for urgent searches like \"AC repair near me\"." },
+      { slug: "seo", why: "Work on your place in the map results for urgent searches like \"AC repair near me\"." },
       { slug: "google-ads", why: "Search and Local Services Ads that put you in front of people who need help right now." },
       { slug: "meta-ads", why: "Seasonal offers like AC tune-ups, roof inspections or gutter cleaning to fill slow weeks." },
-      { slug: "search-everywhere-optimization", why: "Get named when homeowners ask AI tools who to call for a leak, an outage or a repair." },
+      { slug: "search-everywhere-optimization", why: "Help AI tools understand what you do, for homeowners who ask them about a leak, an outage or a repair." },
       { slug: "gohighlevel-crm", why: "Missed call text back, estimate follow ups and review requests after every job." },
       { slug: "ai-agents", why: "Pick up calls and book visits while your team is on a job, day or night." },
     ],
@@ -136,7 +139,7 @@ export const industryPages: IndustryPage[] = [
     month: [
       { title: "Every week", text: "Ads and Local Services Ads tuned, with budget moved to the jobs and areas that pay best." },
       { title: "Every month", text: "New service or area pages and Google Business Profile posts with real job photos." },
-      { title: "Every job", text: "An automatic review request, so your rating keeps climbing in the map pack." },
+      { title: "Every job", text: "An automatic review request, to help you earn new reviews." },
       { title: "Every call", text: "Missed calls get an instant text back, and we review response times and booking rates." },
       { title: "Month end", text: "A plain-English report on calls, booked jobs and cost per lead, by channel." },
     ],
@@ -144,7 +147,7 @@ export const industryPages: IndustryPage[] = [
     faqs: [
       {
         question: "Which home service businesses do you work with?",
-        answer: "HVAC, plumbing, roofing, electrical, landscaping, cleaning, pest control, pool service, remodeling and similar local service companies.",
+        answer: "Local service companies that live on calls and booked jobs. Today that includes a hardscaping company. The same work can fit roofing, HVAC, plumbing, electrical, cleaning and other local trades.",
       },
       {
         question: "Do you manage Google Local Services Ads?",

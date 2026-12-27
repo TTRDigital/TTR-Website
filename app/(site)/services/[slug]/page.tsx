@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Building2, Check, Phone, Quote, Stethoscope, Wrench } from "lucide-react";
-import { getServiceSummaries, getSiteSettings, getTestimonials } from "@/lib/content";
+import { getServiceSummaries, getSiteSettings } from "@/lib/content";
 import { getPostsForService } from "@/lib/blog";
 import { servicePages } from "@/lib/data/services";
 import { getServicePageData } from "@/lib/cms-pages";
@@ -31,7 +31,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata(props: PageProps<"/services/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
-  const page = await getServicePageData(slug, []);
+  const page = await getServicePageData(slug);
   if (!page) return {};
   return pageMetadata({
     title: page.seo.title,
@@ -44,13 +44,12 @@ export async function generateMetadata(props: PageProps<"/services/[slug]">): Pr
 
 export default async function ServicePage(props: PageProps<"/services/[slug]">) {
   const { slug } = await props.params;
-  const [settings, services, testimonials, posts] = await Promise.all([
+  const [settings, services, posts] = await Promise.all([
     getSiteSettings(),
     getServiceSummaries(),
-    getTestimonials(),
     getPostsForService(slug),
   ]);
-  const page = await getServicePageData(slug, testimonials);
+  const page = await getServicePageData(slug);
   if (!page) notFound();
   const related = page.related.map((r) => services.find((s) => s.slug === r)).filter((s) => !!s);
   const testimonial = page.testimonial;

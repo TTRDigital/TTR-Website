@@ -12,7 +12,7 @@ export async function GET() {
 
   const text = `# ${settings.name}
 
-> ${settings.name} is a digital marketing agency founded in ${settings.foundedYear}. We help local service businesses, especially dental practices and home service companies (HVAC, plumbing, roofing, electrical), get found on Google, Google Maps, Google Ads, Meta and in AI answers from ChatGPT, Gemini, Perplexity and Google AI Overviews, then turn that attention into booked calls with GoHighLevel CRM and AI agents.
+> ${settings.name} is a digital marketing agency. We help local service businesses, especially dental practices and home service companies, get found on Google, Google Maps, Google Ads, Meta and in AI answers from ChatGPT, Gemini and Google AI Overviews, then turn that attention into booked calls with GoHighLevel CRM and AI agents.
 
 ## Contact
 
@@ -33,8 +33,9 @@ ${industryPages.map((p) => `- [${p.name}](${absoluteUrl(`/${p.slug}`)}): ${p.int
 ## How we work
 
 - Every engagement starts with a free audit call; plans, terms and pricing are explained there in plain English.
-- We never promise rankings. We report calls, leads and booked jobs in plain English every month.
-- Clients own their ad accounts, website and CRM data.
+- New agreements run month to month, with 30 days' written notice to stop.
+- We never promise rankings.
+- Clients own their ad accounts and CRM data, and their website once it's paid for.
 
 ## Key pages
 

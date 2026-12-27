@@ -11,7 +11,7 @@ export const fallbackHome: HomeContent = {
   hero: {
     eyebrow: "Digital marketing agency",
     heading: "Get found everywhere your customers search.",
-    text: "Google, Maps, ads and AI answers like ChatGPT and Gemini. We put your business in front of people ready to buy, then turn those searches into booked calls.",
+    text: "For dental practices and home service companies: your website, Google, Maps and ads. Start with a free 30-minute call. You leave with a short list of what to fix first, whether or not you hire us.",
   },
   logos: {
     heading: "Trusted by local businesses",
@@ -63,33 +63,25 @@ export const fallbackHome: HomeContent = {
   searchEverywhere: {
     eyebrow: "Search Everywhere Optimization",
     heading: "Your customers don't just Google anymore.",
-    text: "They search Google, check the map and ask ChatGPT, Gemini or Perplexity who to call. Search Everywhere Optimization makes your business the clear, trusted answer in all of them.",
+    text: "They search Google, check the map and ask ChatGPT or Gemini who to call. Search Everywhere Optimization helps all of them find and understand your business.",
     points: [
       "Clear pages with direct answers that AI tools can quote",
       "The same name, address and phone on every listing",
       "Reviews and mentions that build trust with every platform",
-      "Monthly checks of where you show up, and where you do not yet",
+      "Checks of where you show up, and where you do not yet",
     ],
-    platforms: ["Google Search", "Google Maps", "AI Overviews", "ChatGPT", "Gemini", "Perplexity"],
+    platforms: ["Google Search", "Google Maps", "AI Overviews", "ChatGPT", "Gemini"],
   },
   results: {
     eyebrow: "Results",
-    heading: "Real numbers from real clients.",
-    intro: "We report on calls, leads and booked jobs, not vanity metrics. Here is some of what that work has produced.",
+    heading: "What you can count on.",
+    intro: "",
     stats: [
-      { value: "411%", countTo: 411, suffix: "%", label: "more organic traffic, year over year" },
-      { value: "688%", countTo: 688, suffix: "%", label: "more keywords ranking in Google's top 10" },
-      { value: "10-15", label: "cases a day for one client, up from 2" },
-      { value: "2015", label: "helping businesses grow since" },
+      { value: "30 minutes", label: "a free call about your business" },
+      { value: "30 days", label: "the notice to stop, on our new month-to-month agreements" },
+      { value: "Yours", label: "the Google Ads account and all of its data" },
     ],
     cases: [
-      {
-        client: "Displays & Holders",
-        industry: "Growing business",
-        challenge: "Stuck at about 2 cases a day.",
-        result: "Now 10 to 15 cases a day, in the CEO's own words.",
-        metricLabel: "Chris Aaron, CEO",
-      },
       {
         client: "[CLIENT NAME]",
         industry: "Dental practice",
@@ -182,12 +174,12 @@ export const fallbackHome: HomeContent = {
       {
         question: "How long does SEO take to work?",
         answer:
-          "Most businesses see movement within the first few months, with steadier growth after that. It depends on your competition, your website and how much work is needed up front. Google Ads can bring calls within the first few weeks, so many clients run both while SEO builds.",
+          "SEO usually takes a few months to show movement, and longer to show steady growth. It depends on your competition, your website and how much work is needed up front. Google Ads can bring calls within the first few weeks, so some clients run both while SEO builds.",
       },
       {
         question: "Do you require long contracts?",
         answer:
-          "We explain the terms, the length and how to cancel before you sign anything, in plain English. Ask us on your audit call and we will walk you through the options for your situation.",
+          "No. Our new agreements run month to month. You can stop with 30 days' written notice.",
       },
       {
         question: "How will I know it's working?",
@@ -197,7 +189,7 @@ export const fallbackHome: HomeContent = {
       {
         question: "What is Search Everywhere Optimization?",
         answer:
-          "People now search on Google, Google Maps, YouTube and AI tools like ChatGPT, Gemini and Perplexity. Search Everywhere Optimization makes your business easy to find and easy to recommend in all of those places, not just in the classic blue links.",
+          "People now search on Google, Google Maps, YouTube and AI tools like ChatGPT and Gemini. Search Everywhere Optimization makes your business easy to find and easy to recommend in all of those places, not just in the classic blue links.",
       },
       {
         question: "Can you promise I will be number one on Google?",
@@ -207,7 +199,7 @@ export const fallbackHome: HomeContent = {
       {
         question: "What kinds of businesses do you work with?",
         answer:
-          "Mostly local service businesses. Dental practices and home service companies like HVAC, plumbing, roofing and cleaning are our main focus, along with other small and mid-sized businesses that live on calls and booked appointments.",
+          "Mostly local service businesses. Dental practices and home service companies are our main focus, along with other small and mid-sized businesses that live on calls and booked appointments.",
       },
       {
         question: "Can we work together remotely?",
