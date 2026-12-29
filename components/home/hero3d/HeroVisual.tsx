@@ -138,8 +138,8 @@ export function HeroVisual({ posterSrc, heroId }: { posterSrc: string; heroId: s
         src={posterSrc}
         alt="Decorative 3D graphic"
         fill
-        loading="eager"
-        fetchPriority="high"
+        // The home page's LCP (TTR-5660): preloaded from <head> so it starts before the page's scripts and styles (Next 16's preload; not with fetchPriority).
+        preload
         quality={50}
         sizes="(min-width: 1024px) 56vw, (min-width: 640px) 92vw, 88vw"
         className={`${posterMoving ? "orb-poster " : ""}object-contain transition-opacity duration-[900ms] ease-out-expo ${ready ? "opacity-0" : "opacity-100"}`}
