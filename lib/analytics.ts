@@ -55,8 +55,7 @@ export function firstPhoneTap(href: string) {
 }
 
 /**
- * True only when /api/lead says it delivered the lead ({ ok: true, delivered: true }). The spam trap answers { ok: true }
- * and an unconfigured inbox { ok: true, delivered: false }: neither is a lead.
+ * True only when /api/lead says it delivered the lead ({ ok: true, delivered: true }). Only then is the visitor thanked and a lead counted.
  */
 export function leadDelivered(body: unknown) {
   return !!body && typeof body === "object" && (body as { delivered?: unknown }).delivered === true;

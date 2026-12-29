@@ -161,10 +161,10 @@ export function LeadForm({
         }
         throw new Error(String(res.status));
       }
-      const body = await res.json().catch(() => null);
+      // Thanked, and counted as one generate_lead (TTR-3457), only when the server says that it delivered the lead.
+      if (!leadDelivered(await res.json().catch(() => null))) throw new Error("not delivered");
       setStatus("success");
-      // One generate_lead, only for a lead the server delivered (not the spam trap's quiet "ok"; TTR-3457).
-      if (leadDelivered(body)) track("generate_lead", { service: values.service, form: variant });
+      track("generate_lead", { service: values.service, form: variant });
       window.setTimeout(() => router.push("/thank-you"), 1400);
     } catch {
       setStatus("error");

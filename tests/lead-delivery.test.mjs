@@ -42,7 +42,7 @@ test("a message that reads as a pitch is delivered whole, and marked", async () 
   assert.deepEqual(await send({ message }), { status: 200, ok: true, delivered: true });
   assert.equal(delivered.length, 1);
   assert.equal(delivered[0].message, message);
-  assert.match(delivered[0].spam_check, /^likely pitch: /);
+  assert.equal(delivered[0].spam_check, "likely pitch: double your leads, free audit of your website");
   assert.ok(delivered[0].tags.includes("likely-pitch"));
 });
 

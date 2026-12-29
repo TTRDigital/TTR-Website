@@ -163,6 +163,6 @@ test("a seller who writes 'interested in', 'open to' or 'yes' is still a likely 
 
 test("the reason never repeats a sender's name, number or link, because it is logged", () => {
   const { reason } = pitchVerdict("I am Ana Diaz, no: I am ana diaz seo expert. Free ana audit of your site. WhatsApp https://wa.me/13055550142");
-  assert.equal(reason, "pitch: i am \u2026 seo expert, free \u2026 audit of your site, whatsapp, wa.me");
+  assert.equal(reason, "i am \u2026 seo expert, free \u2026 audit of your site, whatsapp, wa.me");
   assert.equal(pitchVerdict("Text me at wa.me/13055550142 or https://ana.example").reason, "wa.me, 1 link");
 });

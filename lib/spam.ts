@@ -6,7 +6,7 @@
  *   suspect : it could be either. Marked "possible pitch".
  *
  * Both are delivered: a customer can always write a sentence that fits these rules, and reading one more pitch costs less than losing a customer.
- * To see fewer pitches, filter on the marks in GoHighLevel, where nothing is lost. Before a phrase goes into OFFERS, ask whether a dentist,
+ * To be alerted less, sort on the marks in GoHighLevel, where nothing is lost. Before a phrase goes into OFFERS, ask whether a dentist,
  * builder or spa owner could write it about their own business, their last agency, or the free audit this site offers.
  * No imports, so tests can run it directly.
  */
@@ -93,7 +93,7 @@ export function pitchVerdict(message?: string | null): SpamVerdict {
   // One offer alone can be a customer's sentence that happens to fit, so it takes a second offer, or two more signs.
   const offerCount = offers.filter((o) => !SLOGAN.test(o)).length + (offers.some((o) => SLOGAN.test(o)) ? 1 : 0);
   const pitch = offerCount >= 2 || (offerCount === 1 && either.length + (links ? 1 : 0) >= 2);
-  if (pitch && text.search(ASKS_FOR_HELP) === -1) return { spam: true, suspect: false, reason: `pitch: ${reason}` };
+  if (pitch && text.search(ASKS_FOR_HELP) === -1) return { spam: true, suspect: false, reason };
 
   const suspect = offers.length >= 1 || either.length >= 2 || (either.length === 1 && links >= 1) || links >= 3;
   return { spam: false, suspect, reason: suspect ? reason : "" };
