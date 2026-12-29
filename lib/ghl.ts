@@ -138,8 +138,8 @@ function noteFor(lead: LeadInput, meta: SubmissionMeta) {
 
 /**
  * "suspected-spam" is added when one spam signal fired, so nothing real is
- * ever lost. "possible-pitch" is added when the message could be a seller's
- * pitch or a real request (lib/spam.ts). "sms-opt-in-service" and "sms-opt-in-marketing" mark the text
+ * ever lost. "likely-pitch" is added when the message reads as a seller's pitch,
+ * "possible-pitch" when it could be that or a real request (lib/spam.ts). "sms-opt-in-service" and "sms-opt-in-marketing" mark the text
  * categories the person ticked; "sms-no-consent" means neither was ticked.
  */
 function leadTags(lead: LeadInput, spamCheck: string) {
@@ -151,7 +151,7 @@ function leadTags(lead: LeadInput, spamCheck: string) {
     "website-lead",
     `service-${slugify(lead.service)}`,
     ...(sms.length ? sms : ["sms-no-consent"]),
-    ...(spamCheck === "ok" ? [] : [spamCheck.startsWith("possible pitch") ? "possible-pitch" : "suspected-spam"]),
+    ...(spamCheck === "ok" ? [] : [spamCheck.match(/^(?:likely|possible) pitch/)?.[0].replace(" ", "-") ?? "suspected-spam"]),
   ];
 }
 

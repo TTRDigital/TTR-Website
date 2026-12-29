@@ -1,36 +1,37 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pitchVerdict } from "../lib/spam.ts";
+import { linkInName, pitchVerdict } from "../lib/spam.ts";
 
-test("the seller pitch from Dec 17 is screened", () => {
+test("the seller pitch from Dec 17 is a likely pitch", () => {
   const message = "Hi TTR team, I saw you pair GoHighLevel with AI agents for dental practices. I'm a developer doing white-label GHL builds and integrations for agencies. Live dental demo: https://offstagebuild.com/demo/dental?ref=ttr If you ever need extra hands on builds, I'd be glad to start with one small paid test. Bogdan";
-  assert.equal(pitchVerdict({ name: "Bogdan Lipatov", message }).spam, true);
+  assert.equal(pitchVerdict(message).spam, true);
 });
 
-test("a customer asking for help is not screened", () => {
+test("a customer asking for help is not a likely pitch", () => {
   for (const message of [
     "I own a dental practice in Miami and want more new patients. Can you help with SEO and a new website?",
     "We need web design and Google Ads for our roofing company. Please call me after 3.",
     "Looking for a quote on a link to my existing site fix and a better logo",
     "",
-  ]) assert.equal(pitchVerdict({ name: "Pat Smith", message }).spam, false, message);
+  ]) assert.equal(pitchVerdict(message).spam, false, message);
 });
 
-test("a link in the name is screened, many links alone are delivered and marked", () => {
-  const links = pitchVerdict({ message: "see http://a.com http://b.com http://c.com" });
+test("a link in the name is a bot, many links alone are a possible pitch", () => {
+  const links = pitchVerdict("see http://a.com http://b.com http://c.com");
   assert.equal(links.spam, false);
   assert.equal(links.suspect, true);
-  assert.equal(pitchVerdict({ name: "http://spam.example", message: "hello" }).spam, true);
+  assert.equal(linkInName("http://spam.example"), true);
+  assert.equal(linkInName("Pat Smith"), false);
 });
 
 test("a single seller phrase with no link is let through", () => {
-  assert.equal(pitchVerdict({ message: "We need a quick chat about our budget." }).spam, false);
+  assert.equal(pitchVerdict("We need a quick chat about our budget.").spam, false);
 });
 
-test("review-selling pitches with a WhatsApp link are screened", () => {
+test("review-selling pitches with a WhatsApp link are likely pitches", () => {
   const message = "We are members of the GMB expert team. We can post reviews from local guides account. Our reviews never remove 100% guarantee, you only pay after complete remove. Add my WhatsApp: WhatsApp Number: +17864299301 WhatsApp link: wa.me/message/DBGX5LDPYS46M1";
-  assert.equal(pitchVerdict({ name: "Karen Johanna", message }).spam, true);
-  assert.equal(pitchVerdict({ message: "Can you help us get more Google reviews? https://mysite.com" }).spam, false);
+  assert.equal(pitchVerdict(message).spam, true);
+  assert.equal(pitchVerdict("Can you help us get more Google reviews? https://mysite.com").spam, false);
 });
 
 // Made-up people and businesses. Most use this site's own words ("free audit", "our services"), which the first version of the screen counted as a pitch.
@@ -59,7 +60,7 @@ const honest = [
 ];
 
 for (const [who, message] of honest) {
-  test(`a real request is never dropped: ${who}`, () => assert.equal(pitchVerdict({ name: "Pat Smith", message }).spam, false, message));
+  test(`a real request is not a likely pitch: ${who}`, () => assert.equal(pitchVerdict(message).spam, false, message));
 }
 
 const pitches = [
@@ -76,10 +77,10 @@ const pitches = [
 ];
 
 for (const [who, message] of pitches) {
-  test(`a sales pitch is dropped: ${who}`, () => assert.equal(pitchVerdict({ name: "Sam Seller", message }).spam, true, message));
+  test(`a sales pitch is a likely pitch: ${who}`, () => assert.equal(pitchVerdict(message).spam, true, message));
 }
 
-test("customers who use a seller's words about themselves, or about someone else, still reach us", () => {
+test("customers who use a seller's words about themselves, or about someone else, are not likely pitches", () => {
   for (const message of [
     "I've been looking for agencies like yours that understand dentists. Please call me after 4.",
     "I'm a freelance makeup artist and my site gets no bookings. https://www.lenabeauty.example",
@@ -99,11 +100,11 @@ test("customers who use a seller's words about themselves, or about someone else
     "My nephew built the site and I can put you in touch with him. https://www.trueformcontracting.example",
     "We're a PR firm and our clients keep asking for SEO. Would you be our white label partner? https://www.northshorepr.example",
     "We want to show up on Google Maps. We help our patients smile, https://www.brightharborsmiles.example",
-  ]) assert.equal(pitchVerdict({ message }).spam, false, message);
+  ]) assert.equal(pitchVerdict(message).spam, false, message);
 });
 
 test("line breaks inside a phrase do not hide a pitch", () => {
-  assert.equal(pitchVerdict({ message: "We can boost\nyour   sales with overflow\nwork. https://inboxhero.example" }).spam, true);
+  assert.equal(pitchVerdict("We can boost\nyour   sales with overflow\nwork. https://inboxhero.example").spam, true);
 });
 
 test("asking for our free audit is not even marked", () => {
@@ -112,23 +113,23 @@ test("asking for our free audit is not even marked", () => {
     "Free audit please. https://www.riverstonespa.example",
     "Get my free growth audit. www.lotusdayspa.example",
     "I am interested in your services for my practice, https://www.solanodental.example",
-  ]) assert.deepEqual(pitchVerdict({ message }), { spam: false, suspect: false, reason: "" }, message);
+  ]) assert.deepEqual(pitchVerdict(message), { spam: false, suspect: false, reason: "" }, message);
 });
 
-test("a message that could be either is delivered and marked", () => {
-  const v = pitchVerdict({ message: "Our agency specialises in home care, we offer live-in carers. https://www.stillwatercare.example" });
+test("a message that could be either is a possible pitch", () => {
+  const v = pitchVerdict("Our agency specialises in home care, we offer live-in carers. https://www.stillwatercare.example");
   assert.equal(v.spam, false);
   assert.equal(v.suspect, true);
   assert.match(v.reason, /our agency/);
 });
 
-test("someone who asks for help is never dropped, even with a seller's phrase", () => {
-  const v = pitchVerdict({ message: "Do you do white label SEO? We need a partner for our clients. https://www.northshoredesign.example" });
+test("someone who asks for help is not a likely pitch, even with a seller's phrase", () => {
+  const v = pitchVerdict("Do you do white label SEO? We need a partner for our clients. https://www.northshoredesign.example");
   assert.equal(v.spam, false);
   assert.equal(v.suspect, true);
 });
 
-test("awkward but honest messages with two seller's phrases are delivered and marked", () => {
+test("awkward but honest messages with two seller's phrases are possible pitches", () => {
   for (const message of [
     "Are you open to white label SEO? We are a web design agency with 30 clients.",
     "We are a web design company in Queens. Interested in white label SEO for our clients.",
@@ -141,13 +142,13 @@ test("awkward but honest messages with two seller's phrases are delivered and ma
     "I am an SEO specialist with five years of experience applying for a position on your team. My portfolio is https://ana.example",
     "I'm a reporter covering cold email. Interested in a comment on link building scams, DA 50 sites and dofollow links.",
   ]) {
-    const v = pitchVerdict({ message });
+    const v = pitchVerdict(message);
     assert.equal(v.spam, false, message);
     assert.equal(v.suspect, true, message);
   }
 });
 
-test("a seller who writes 'interested in', 'open to' or 'yes' is still dropped", () => {
+test("a seller who writes 'interested in', 'open to' or 'yes' is still a likely pitch", () => {
   for (const message of [
     "Are you interested in high DA backlinks? We offer link building from $50.",
     "Interested in white label SEO? We are a white label agency and work under your brand.",
@@ -157,11 +158,11 @@ test("a seller who writes 'interested in', 'open to' or 'yes' is still dropped",
     "I'm very interested in helping you increase your traffic. We offer SEO.",
     "Just reply yes please and we can rank your website. We offer SEO at low cost.",
     "Your rankings dropped? We can help you. We offer SEO and link building.",
-  ]) assert.equal(pitchVerdict({ message }).spam, true, message);
+  ]) assert.equal(pitchVerdict(message).spam, true, message);
 });
 
 test("the reason never repeats a sender's name, number or link, because it is logged", () => {
-  const { reason } = pitchVerdict({ message: "I am Ana Diaz, no: I am ana diaz seo expert. Free ana audit of your site. WhatsApp https://wa.me/13055550142" });
+  const { reason } = pitchVerdict("I am Ana Diaz, no: I am ana diaz seo expert. Free ana audit of your site. WhatsApp https://wa.me/13055550142");
   assert.equal(reason, "pitch: i am \u2026 seo expert, free \u2026 audit of your site, whatsapp, wa.me");
-  assert.equal(pitchVerdict({ message: "Text me at wa.me/13055550142 or https://ana.example" }).reason, "wa.me, 1 link");
+  assert.equal(pitchVerdict("Text me at wa.me/13055550142 or https://ana.example").reason, "wa.me, 1 link");
 });

@@ -3,7 +3,7 @@ import { leadSchema } from "@/lib/lead";
 import { MIN_FILL_MS } from "@/lib/lead-options";
 import { ghlConfig, ghlWebhookUrl, sendLeadToGhl, sendLeadToWebhook } from "@/lib/ghl";
 import { recaptchaSecret, verifyRecaptcha } from "@/lib/recaptcha";
-import { pitchVerdict } from "@/lib/spam";
+import { linkInName, pitchVerdict } from "@/lib/spam";
 
 /* Best-effort per-IP rate limit (per server instance). */
 const WINDOW_MS = 10 * 60 * 1000;
@@ -18,6 +18,10 @@ function rateLimited(ip: string) {
   if (hits.size > 5000) hits.clear();
   return recent.length > MAX_PER_WINDOW;
 }
+
+/** Nobody gets this one, so the visitor is told to call, never that we got it. */
+const notSent = (status: number) =>
+  NextResponse.json({ ok: false, error: "We could not send your request. Please call us instead." }, { status });
 
 export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
@@ -65,34 +69,24 @@ export async function POST(request: Request) {
     if (check.verdict === "flag") captchaNote = check.note;
   }
 
-  // Sellers pitching their own services through the form (lib/spam.ts): a plain pitch is never delivered, the sender still sees success, logged for
-  // review. A message that could be either is delivered below, marked as a possible pitch.
-  const pitch = pitchVerdict({ name: lead.name, message: lead.message, business: lead.business });
-  if (pitch.spam) {
-    console.warn("[lead] Dropped as a pitch:", pitch.reason, lead.email);
-    return NextResponse.json({ ok: true });
+  // Two signs of a bot, and the only sends that are dropped: a web address as the name, and a filled hidden field (people never see
+  // it, and autofill is kept out of it with autocomplete off).
+  if (linkInName(lead.name) || lead.hp_ttr) {
+    console.warn(`[lead] Dropped as spam (${lead.hp_ttr ? "hidden field filled" : "link in name"})`, lead.email);
+    return notSent(403);
   }
-  // A filled hidden field is a bot: people never see it (autofill is kept out of it with autocomplete off). Dropped on its own.
-  if (lead.hp_ttr) {
-    console.warn("[lead] Dropped as spam (hidden field filled)", lead.email);
-    return NextResponse.json({ ok: true });
-  }
+  // Sellers pitching their own services (lib/spam.ts). No list of phrases tells them from customers every time, so the message is
+  // delivered, with a mark that GoHighLevel can filter on.
+  const pitch = pitchVerdict(lead.message);
 
-  // Spam: drop only when both signals agree (hidden field filled AND sent
-  // faster than a person can type). One signal alone can be autofill or a
-  // fast typist, so that lead is delivered with a "suspected-spam" tag.
-  const trapFilled = !!lead.hp_ttr;
+  // One doubt alone can be a fast typist, a check that was down or a customer's own words, so that lead is delivered with a tag.
   const tooFast = lead.elapsed_ms !== undefined && lead.elapsed_ms < MIN_FILL_MS;
-  if (trapFilled && tooFast) {
-    console.warn("[lead] Dropped as spam (hidden field filled and sent in", lead.elapsed_ms, "ms)", lead.email);
-    return NextResponse.json({ ok: true });
-  }
-  const spamCheck = trapFilled
-    ? "suspect: hidden field filled"
-    : tooFast
-      ? `suspect: sent in ${lead.elapsed_ms} ms`
-      : captchaNote
-        ? `suspect: ${captchaNote}`
+  const spamCheck = tooFast
+    ? `suspect: sent in ${lead.elapsed_ms} ms`
+    : captchaNote
+      ? `suspect: ${captchaNote}`
+      : pitch.spam
+        ? `likely pitch: ${pitch.reason}`
         : pitch.suspect
           ? `possible pitch: ${pitch.reason}`
           : "ok";
@@ -101,9 +95,9 @@ export async function POST(request: Request) {
   const cfg = ghlConfig();
   if (!webhookUrl && !cfg) {
     console.warn(
-      "[lead] No delivery configured. Lead accepted but NOT sent anywhere. Add GHL_WEBHOOK_URL (or GHL_LOCATION_ID + GHL_API_KEY) in Vercel.",
+      "[lead] No delivery configured, so the lead was NOT sent anywhere. Add GHL_WEBHOOK_URL (or GHL_LOCATION_ID + GHL_API_KEY) in Vercel.",
     );
-    return NextResponse.json({ ok: true, delivered: false });
+    return notSent(502);
   }
 
   // Webhook and API run side by side; the lead counts as saved if either works.
@@ -126,5 +120,5 @@ export async function POST(request: Request) {
   }
   // Nothing saved the lead. Tell the visitor so they can call instead of
   // believing a lost lead went through.
-  return NextResponse.json({ ok: false, error: "We could not send your request. Please call us instead." }, { status: 502 });
+  return notSent(502);
 }

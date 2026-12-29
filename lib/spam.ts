@@ -2,11 +2,12 @@
  * Pitch screen for the TTR website's contact form (Kia, Dec 17: "I'm getting so much spam, block the bots and spam").
  * A seller offers us help. A real customer asks for it, often in the same words: "SEO", "our services", "free audit", "I saw your ad".
  *
- *   spam    : a seller's offer to us. Never delivered (the visitor still sees success, so a seller learns nothing) and logged.
- *   suspect : it could be either. Delivered, marked as a possible pitch. When in doubt a request must reach us.
+ *   spam    : reads as a seller's offer to us. Marked "likely pitch".
+ *   suspect : it could be either. Marked "possible pitch".
  *
- * The visitor is told "We got it" either way, so a real customer who is dropped never knows to call. Before a phrase goes into OFFERS, ask whether
- * a dentist, builder or spa owner could write it about their own business, their last agency, or the free audit this site offers.
+ * Both are delivered: a customer can always write a sentence that fits these rules, and reading one more pitch costs less than losing a customer.
+ * To see fewer pitches, filter on the marks in GoHighLevel, where nothing is lost. Before a phrase goes into OFFERS, ask whether a dentist,
+ * builder or spa owner could write it about their own business, their last agency, or the free audit this site offers.
  * No imports, so tests can run it directly.
  */
 
@@ -48,7 +49,7 @@ const EITHER = any(
 /** After "interested in": what a seller wants from us, never a customer. */
 const SELLER_WANTS =
   "(?:an? |the |your |some |paid )?(?:guest|sponsor|publish|contribut|writ|post|plac|partner|collaborat|work|help|offer|sell|advertis|exchang|link|backlink|discuss|explor|connect|speak|talk|(?:increas|boost|grow|improv|rank)[a-z]* your)";
-/** The writer asks for something for themselves, or quotes someone else. Such a message is never dropped, whatever phrases it has. */
+/** The writer asks for something for themselves, or quotes someone else. Such a message is never a likely pitch, whatever phrases it has. */
 const ASKS_FOR_HELP = any(
   "(?:i|we|and)(?:(?:'d| would) (?:really |also )?(?:like|love)|(?: really| also| just)? (?:need|want))(?! to (?:offer|introduce|share|publish|contribute|partner|connect|discuss|explore|help you|show you|send you|work with you|know if|know who|see if)\\b)",
   "help (?:us|me|my|our)(?! (?:clients|customers|partners)\\b)",
@@ -76,11 +77,12 @@ export type SpamVerdict = { spam: boolean; suspect: boolean; reason: string };
 const report = (text: string, phrases: RegExp) =>
   [...text.matchAll(phrases)].map(([phrase, ...own]) => own.reduce((p: string, words) => (words ? p.replace(words, "\u2026 ") : p), phrase));
 
-/** Pure: is this send a seller's pitch, a possible one, or neither? */
-export function pitchVerdict(input: { name?: string; message?: string | null; business?: string }): SpamVerdict {
-  if (/https?:\/\//i.test(String(input.name ?? ""))) return { spam: true, suspect: false, reason: "link in name" };
+/** A web address where a name belongs: a bot, not a person. */
+export const linkInName = (name: string) => /https?:\/\//i.test(name);
 
-  const text = String(input.message ?? "").toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ");
+/** Pure: is this message a seller's pitch, a possible one, or neither? */
+export function pitchVerdict(message?: string | null): SpamVerdict {
+  const text = String(message ?? "").toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ");
   const links = text.match(URL_RE)?.length ?? 0;
   const offers = [...new Set(text.match(OFFERS) ?? [])];
   // The offers are taken out first, so one phrase never counts twice.

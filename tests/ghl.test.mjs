@@ -66,3 +66,11 @@ test("an error for the log holds none of the contact's details", async () => {
   answers.upsert = () => new Response("<p>Ana Diaz</p>", { status: 400 });
   await assert.rejects(sendLeadToGhl(cfg, lead, meta), /answered 400: \(no message\)$/);
 });
+
+test("the tag says why a lead is marked", async () => {
+  const sent = [];
+  mock.method(globalThis, "fetch", async (_url, init) => (sent.push(JSON.parse(init.body)), Response.json({})));
+  for (const spamCheck of ["ok", "likely pitch: we offer seo", "possible pitch: whatsapp", "suspect: sent in 900 ms"])
+    await sendLeadToWebhook("https://hook.example/x", lead, meta, spamCheck);
+  assert.deepEqual(sent.map((b) => b.tags.slice(3)), [[], ["likely-pitch"], ["possible-pitch"], ["suspected-spam"]]);
+});
