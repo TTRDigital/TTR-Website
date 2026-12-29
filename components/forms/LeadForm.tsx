@@ -58,6 +58,8 @@ export function LeadForm({
 
   // A press from before the scripts came that still needs the "I'm not a robot" tick. It goes out by itself after the tick.
   const [waitsForTick, setWaitsForTick] = useState(false);
+  /** The answer is at the top of the form, off the screen of someone who has just pressed the button. */
+  const showSummary = () => document.getElementById(`${uid}-summary`)?.scrollIntoView({ block: "center" });
   const press = () => formRef.current?.querySelector<HTMLButtonElement>("[type=submit]")?.click();
 
   // Before anything else can happen on the page: React doesn't know the words that were typed (or that the browser put
@@ -116,6 +118,7 @@ export function LeadForm({
         return;
       }
       setSummary("Please tick \u201cI\u2019m not a robot\u201d below the form, then send again.");
+      showSummary();
       return;
     }
     setSummary("");
@@ -153,7 +156,7 @@ export function LeadForm({
           captcha.current?.reset();
           setSummary(data.error ?? "We could not confirm you are human. Please try again.");
           setStatus("idle");
-          document.getElementById(`${uid}-summary`)?.scrollIntoView({ block: "center" });
+          showSummary();
           return;
         }
         throw new Error(String(res.status));
