@@ -3,7 +3,7 @@ import { getNavigation, getServiceSummaries, getSiteSettings } from "@/lib/conte
 import { earlyFormScript } from "@/lib/early-form";
 import { revealScript } from "@/lib/reveal-script";
 import { siteSchema } from "@/lib/schema";
-import { JsonLd } from "@/components/ui/JsonLd";
+import { SiteJsonLd } from "@/components/ui/JsonLd";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
@@ -23,7 +23,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
   const [settings, services, nav] = await Promise.all([getSiteSettings(), getServiceSummaries(), getNavigation()]);
   return (
     <>
-      <JsonLd data={siteSchema(settings)} />
+      <SiteJsonLd data={siteSchema(settings)} />
       {/* Before the form in the HTML: holds a press on its button until the form's own script is there */}
       <script dangerouslySetInnerHTML={{ __html: earlyFormScript }} />
       <a
