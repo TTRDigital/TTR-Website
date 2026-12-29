@@ -2,7 +2,7 @@ import { ViewTransition, type ReactNode } from "react";
 import { getNavigation, getServiceSummaries, getSiteSettings } from "@/lib/content";
 import { revealScript } from "@/lib/reveal-script";
 import { siteSchema } from "@/lib/schema";
-import { JsonLd } from "@/components/ui/JsonLd";
+import { SiteJsonLd } from "@/components/ui/JsonLd";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
@@ -22,7 +22,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
   const [settings, services, nav] = await Promise.all([getSiteSettings(), getServiceSummaries(), getNavigation()]);
   return (
     <>
-      <JsonLd data={siteSchema(settings)} />
+      <SiteJsonLd data={siteSchema(settings)} />
       <a
         href="#main"
         className="sr-only z-[100] rounded-full bg-hi px-5 py-3 font-medium text-ink-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
