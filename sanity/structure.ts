@@ -17,6 +17,7 @@ export const structure: StructureResolver = (S) =>
       S.listItem().title("Services").icon(Layers).child(S.documentTypeList("service").title("Services").defaultOrdering([{ field: "order", direction: "asc" }])),
       S.listItem().title("Industries").icon(Building2).child(S.documentTypeList("nichePage").title("Industry pages")),
       S.listItem().title("Pages").icon(FileText).child(S.documentTypeList("page").title("Pages")),
+      S.listItem().title("Page additions (TTR OS)").icon(Sparkles).child(S.documentTypeList("pageAddition").title("Page additions").defaultOrdering([{ field: "path", direction: "asc" }])),
       S.divider(),
       S.listItem()
         .title("Blog")

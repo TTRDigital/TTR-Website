@@ -4,6 +4,7 @@ import { getServicePage, type ServicePage } from "@/lib/data/services";
 import { getIndustryPage, type IndustryPage } from "@/lib/data/industries";
 import type { Faq, Step, Testimonial } from "@/lib/content";
 import type { MockupKind } from "@/components/mockups/ServiceMockups";
+import { ADDITION_QUERY, additionPaths, cleanAddition, type PageAddition } from "@/lib/page-addition";
 
 /* Service and industry pages: Sanity wins field by field, lib/data fills gaps. */
 
@@ -150,4 +151,11 @@ export async function getIndustryData(slug: string): Promise<IndustryPage> {
     faqs: pickList(faqs(d.faqs), base.faqs),
     ctaHeading: pick(d.ctaHeading, base.ctaHeading),
   };
+}
+
+/* ---------- TTR OS page additions (TTR-6092) ---------- */
+
+/** The published addition for the page at `path` (lib/page-addition.ts), or null; its draft only in a signed TTR OS preview. */
+export async function getPageAddition(path: string): Promise<PageAddition | null> {
+  return cleanAddition(await sanityFetch<unknown>(ADDITION_QUERY, { paths: additionPaths(path) }, ["pageAddition"]));
 }

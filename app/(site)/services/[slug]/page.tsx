@@ -6,7 +6,9 @@ import { ArrowRight, ArrowUpRight, Building2, Check, Phone, Quote, Stethoscope, 
 import { getServiceSummaries, getSiteSettings, getTestimonials } from "@/lib/content";
 import { getPostsForService } from "@/lib/blog";
 import { servicePages } from "@/lib/data/services";
-import { getServicePageData } from "@/lib/cms-pages";
+import { getPageAddition, getServicePageData } from "@/lib/cms-pages";
+import { applyBanner } from "@/lib/page-addition";
+import { AddedSections } from "@/components/sections/AddedSections";
 import { isPlaceholder, showPlaceholders } from "@/lib/placeholders";
 import { absoluteUrl } from "@/lib/site";
 import { PageHero } from "@/components/sections/PageHero";
@@ -50,8 +52,10 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
     getTestimonials(),
     getPostsForService(slug),
   ]);
-  const page = await getServicePageData(slug, testimonials);
+  const [page, addition] = await Promise.all([getServicePageData(slug, testimonials), getPageAddition(`/services/${slug}`)]);
   if (!page) notFound();
+  // A published TTR OS page addition (lib/page-addition.ts): its H1, opening sentence and sections. Without one the page is exactly as before.
+  const banner = applyBanner(page.heading, page.intro, addition);
   const related = page.related.map((r) => services.find((s) => s.slug === r)).filter((s) => !!s);
   const testimonial = page.testimonial;
   const showProofPlaceholder = !!page.proof.placeholder && (showPlaceholders || !isPlaceholder(page.proof.placeholder));
@@ -84,8 +88,8 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
           { name: page.title, href: `/services/${slug}` },
         ]}
         eyebrow={page.eyebrow}
-        title={page.heading}
-        intro={<p>{page.intro}</p>}
+        title={banner.heading}
+        intro={<p>{banner.opening}</p>}
         actions={
           <>
             <Button href="#audit" size="lg" magnetic track="audit_cta_click">
@@ -226,6 +230,8 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
           </div>
         </div>
       </section>
+
+      <AddedSections sections={addition?.sections ?? []} />
 
       <FaqSection
         data={{ eyebrow: "FAQ", heading: `${page.title} questions, answered.`, items: page.faqs }}
