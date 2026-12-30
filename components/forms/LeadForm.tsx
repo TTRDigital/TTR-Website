@@ -200,8 +200,9 @@ export function LeadForm({
     onBlur: () => blur(f),
   });
 
+  // data-ttr-skip: /api/lead sends TTR OS its copy of the lead (signed; lib/ttr-os-lead.ts), so the tracker skips this form
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate aria-describedby={`${uid}-summary`}>
+    <form ref={formRef} data-ttr-skip="" onSubmit={onSubmit} noValidate aria-describedby={`${uid}-summary`}>
       <p id={`${uid}-summary`} role="alert" aria-live="assertive" className={summary ? `mb-5 text-small font-medium ${tone.error}` : "sr-only"}>
         {summary}
       </p>

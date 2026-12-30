@@ -4,6 +4,7 @@ import { MIN_FILL_MS } from "@/lib/lead-options";
 import { ghlConfig, ghlWebhookUrl, sendLeadToGhl, sendLeadToWebhook } from "@/lib/ghl";
 import { recaptchaSecret, verifyRecaptcha } from "@/lib/recaptcha";
 import { pitchVerdict } from "@/lib/spam";
+import { sendLeadToTtrOs, siteKey } from "@/lib/ttr-os-lead";
 
 /* Best-effort per-IP rate limit (per server instance). */
 const WINDOW_MS = 10 * 60 * 1000;
@@ -96,20 +97,24 @@ export async function POST(request: Request) {
 
   const webhookUrl = ghlWebhookUrl();
   const cfg = ghlConfig();
-  if (!webhookUrl && !cfg) {
+  const osKey = siteKey();
+  if (!webhookUrl && !cfg && !osKey) {
     console.warn(
       "[lead] No delivery configured. Lead accepted but NOT sent anywhere. Add GHL_WEBHOOK_URL (or GHL_LOCATION_ID + GHL_API_KEY) in Vercel.",
     );
     return NextResponse.json({ ok: true, delivered: false });
   }
 
-  // Webhook and API run side by side; the lead counts as saved if either works.
+  // GoHighLevel's webhook and API, and the TTR OS copy (lib/ttr-os-lead.ts: signed with TTR_FORM_SECRET, so it counts only when
+  // TTR OS kept the lead), run side by side; the lead counts as saved if any of them works. The form carries data-ttr-skip, so
+  // the TTR OS tracker in the browser no longer sends its own copy.
   const jobs: { name: string; run: Promise<unknown> }[] = [];
   if (webhookUrl) jobs.push({ name: "webhook", run: sendLeadToWebhook(webhookUrl, lead, meta, spamCheck) });
   if (cfg) jobs.push({ name: "api", run: sendLeadToGhl(cfg, lead, meta, spamCheck) });
+  if (osKey) jobs.push({ name: "ttr-os", run: sendLeadToTtrOs(lead, meta, spamCheck) });
   const results = await Promise.allSettled(jobs.map((j) => j.run));
   results.forEach((r, i) => {
-    if (r.status === "rejected") console.error(`[lead] GoHighLevel ${jobs[i].name} delivery failed`, r.reason);
+    if (r.status === "rejected") console.error(`[lead] ${jobs[i].name === "ttr-os" ? "TTR OS" : `GoHighLevel ${jobs[i].name}`} delivery failed`, r.reason);
   });
 
   if (results.some((r) => r.status === "fulfilled")) {
