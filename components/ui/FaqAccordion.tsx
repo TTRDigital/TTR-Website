@@ -9,8 +9,9 @@ import type { Faq } from "@/lib/content";
  * so search engines and AI crawlers can read them; collapsed panels are
  * visually hidden and removed from the tab order.
  */
-export function FaqAccordion({ items, light = false }: { items: Faq[]; light?: boolean }) {
-  const [open, setOpen] = useState<number | null>(0);
+export function FaqAccordion({ items, light = false, collapsed = false }: { items: Faq[]; light?: boolean; collapsed?: boolean }) {
+  // The first answer starts open unless the page asks for all collapsed.
+  const [open, setOpen] = useState<number | null>(collapsed ? null : 0);
   const base = useId();
 
   return (
