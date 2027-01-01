@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/ga/atlanta-digital-marketing",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ga/atlanta-digital-marketing/",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}
