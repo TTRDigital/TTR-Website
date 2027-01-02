@@ -15,8 +15,8 @@ test("phone_call_click: a normal link never counts, the first phone tap counts o
 
 test("generate_lead: only a delivered lead counts", () => {
   assert.equal(leadDelivered({ ok: true, delivered: true }), true);
-  assert.equal(leadDelivered({ ok: true }), false); // spam trap
-  assert.equal(leadDelivered({ ok: true, delivered: false }), false); // inbox not set up
+  assert.equal(leadDelivered({ ok: true }), false);
+  assert.equal(leadDelivered({ ok: true, delivered: false }), false);
   assert.equal(leadDelivered({ ok: false, error: "We could not send your request." }), false);
   assert.equal(leadDelivered(null), false);
 });
