@@ -55,8 +55,8 @@ export function Hero({ hero, settings }: { hero: HomeContent["hero"]; settings: 
             aria-label="Why owners trust TTR"
           >
             <li className="flex items-center gap-2">
-              <span className="font-display text-hi">Since {settings.foundedYear}</span>
-              helping local businesses grow
+              <span className="font-display text-hi">Month to month</span>
+              on new agreements
             </li>
             <li className="flex items-center gap-2">
               <Layers className="h-4 w-4 text-violet-300" strokeWidth={1.5} aria-hidden="true" />

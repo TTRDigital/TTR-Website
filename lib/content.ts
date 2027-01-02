@@ -33,7 +33,6 @@ export type SiteSettings = {
   country: string;
   hoursText: string;
   mapsUrl: string;
-  foundedYear: number;
   googleRating: string | null;
   reviewCount: string | null;
   social: { label: string; href: string; network: "facebook" | "instagram" | "linkedin" }[];
@@ -112,7 +111,6 @@ export const fallbackSettings: SiteSettings = {
   hoursText: "Monday to Friday, 9 AM to 5 PM",
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=TTR+Digital+Marketing%2C+1000+Brickell+Ave+Ste+715%2C+Miami%2C+FL+33131",
-  foundedYear: 2015,
   googleRating: "[GOOGLE RATING]",
   reviewCount: "[REVIEW COUNT]",
   badges: [],
@@ -135,7 +133,7 @@ export const fallbackServices: ServiceSummary[] = [
     slug: "search-everywhere-optimization",
     title: "Search Everywhere Optimization",
     shortTitle: "Search Everywhere",
-    summary: "Be the business that Google, Maps and AI tools like ChatGPT and Gemini recommend.",
+    summary: "Help Google, Maps and AI tools like ChatGPT and Gemini find and understand your business.",
   },
   {
     slug: "google-ads",
@@ -153,7 +151,7 @@ export const fallbackServices: ServiceSummary[] = [
     slug: "website-design",
     title: "Website Design",
     shortTitle: "Websites",
-    summary: "Fast, mobile-friendly websites that rank well and turn visitors into calls.",
+    summary: "Fast, mobile-friendly websites, built for search and made to turn visitors into calls.",
   },
   {
     slug: "social-media-marketing",
@@ -172,22 +170,6 @@ export const fallbackServices: ServiceSummary[] = [
     title: "AI Agents",
     shortTitle: "AI Agents",
     summary: "AI assistants that answer calls and chats, qualify leads and book appointments 24/7.",
-  },
-];
-
-export const fallbackTestimonials: Testimonial[] = [
-  {
-    quote: "We used to only get 2 cases per day, now we're getting 10 to 15 per day.",
-    name: "Chris Aaron",
-    role: "CEO",
-    company: "Displays & Holders",
-  },
-  {
-    quote:
-      "They are professional. They are quick. They are always on top of it and I couldn't be happier with them.",
-    name: null,
-    role: null,
-    company: "TTR Digital client",
   },
 ];
 
@@ -217,7 +199,6 @@ type SanitySettings = Partial<{
   postalCode: string;
   hoursText: string;
   mapsUrl: string;
-  foundedYear: number;
   googleRating: string;
   reviewCount: string;
   social: { network: SiteSettings["social"][number]["network"]; url: string }[];
@@ -229,7 +210,7 @@ const socialLabels: Record<string, string> = { facebook: "Facebook", instagram: 
 export async function getSiteSettings(): Promise<SiteSettings> {
   const data = await sanityFetch<SanitySettings>(
     `*[_id == "siteSettings"][0]{
-      phone, email, street, city, region, postalCode, hoursText, mapsUrl, foundedYear, googleRating, reviewCount,
+      phone, email, street, city, region, postalCode, hoursText, mapsUrl, googleRating, reviewCount,
       social[]{network, url},
       "badges": badges[show == true]{name, "url": image.asset->url}
     }`,
@@ -253,7 +234,6 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     postalCode: pick(data?.postalCode, f.postalCode),
     hoursText: pick(data?.hoursText, f.hoursText),
     mapsUrl: pick(data?.mapsUrl, f.mapsUrl),
-    foundedYear: pick(data?.foundedYear, f.foundedYear),
     googleRating: pick(data?.googleRating, f.googleRating),
     reviewCount: pick(data?.reviewCount, f.reviewCount),
     social: social.length ? social : f.social,
@@ -307,13 +287,14 @@ export async function getServiceSummaries(): Promise<ServiceSummary[]> {
   });
 }
 
+/** Client quotes come from the studio only, once their Show on site switch is on. */
 export async function getTestimonials(): Promise<Testimonial[]> {
   const data = await sanityFetch<Testimonial[]>(
-    `*[_type == "testimonial" && defined(quote)] | order(order asc){quote, name, role, company}`,
+    `*[_type == "testimonial" && show == true && defined(quote)] | order(order asc){quote, name, role, company}`,
     {},
     ["testimonial"],
   );
-  return pickList(data, fallbackTestimonials).map((t) => ({
+  return (data ?? []).map((t) => ({
     quote: t.quote.replace(/(\d+)-(\d+)/g, "$1 to $2"),
     name: t.name ?? null,
     role: t.role ?? null,
@@ -323,7 +304,7 @@ export async function getTestimonials(): Promise<Testimonial[]> {
 
 export async function getCaseStudies(): Promise<CaseStudy[]> {
   const data = await sanityFetch<(CaseStudy & { attribution?: string })[]>(
-    `*[_type == "caseStudy" && defined(client)] | order(order asc){client, industry, challenge, result, attribution}`,
+    `*[_type == "caseStudy" && show == true && defined(client)] | order(order asc){client, industry, challenge, result, attribution}`,
     {},
     ["caseStudy"],
   );
@@ -367,7 +348,7 @@ type SanityHome = Partial<{
   resultsEyebrow: string;
   resultsHeading: string;
   resultsIntro: string;
-  stats: Stat[];
+  stats: (Stat & { show?: boolean })[];
   resultsFootnote: string;
   resultsVideoUrl: string;
   resultsVideoTitle: string;
@@ -421,13 +402,14 @@ export async function getHomeContent(): Promise<HomeContent> {
       heading: pick(d.seHeading, f.searchEverywhere.heading),
       text: pick(d.seText, f.searchEverywhere.text),
       points: pickList(d.sePoints, f.searchEverywhere.points),
-      platforms: pickList(d.sePlatforms, f.searchEverywhere.platforms).slice(0, 6),
+      // Perplexity is not one of the tools we check.
+      platforms: pickList(d.sePlatforms?.filter((p) => p !== "Perplexity"), f.searchEverywhere.platforms).slice(0, 6),
     },
     results: {
       eyebrow: pick(d.resultsEyebrow, f.results.eyebrow),
       heading: pick(d.resultsHeading, f.results.heading),
       intro: pick(d.resultsIntro, f.results.intro),
-      stats: pickList(d.stats?.filter((x) => x?.value), f.results.stats),
+      stats: pickList(d.stats?.filter((x) => x?.show && x.value), f.results.stats),
       cases,
       footnote: pick(d.resultsFootnote, f.results.footnote),
       video: (() => {

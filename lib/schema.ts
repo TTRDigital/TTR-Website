@@ -26,7 +26,6 @@ export function siteSchema(settings: SiteSettings) {
           "Digital marketing agency for local businesses: SEO, AI search optimization, Google Ads, Meta Ads, websites, social media, GoHighLevel CRM and AI agents.",
         telephone: settings.phoneHref.replace(/^tel:/, ""),
         email: settings.email,
-        foundingDate: String(settings.foundedYear),
         address: {
           "@type": "PostalAddress",
           streetAddress: settings.street,

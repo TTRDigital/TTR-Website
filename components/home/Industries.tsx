@@ -45,7 +45,7 @@ export function Industries({ data }: { data: HomeContent["industries"] }) {
                     {card.title}
                   </h3>
                   <p className="mt-4 max-w-md text-body">{card.text}</p>
-                  <ul className="mt-6 flex flex-wrap gap-2" aria-label={`${card.eyebrow} we work with`}>
+                  <ul className="mt-6 flex flex-wrap gap-2" aria-label={`${card.eyebrow}: examples`}>
                     {card.tags.map((t) => (
                       <li key={t} className="rounded-full border border-line-strong px-3 py-1 text-micro text-body">
                         {t}

@@ -11,6 +11,8 @@ export function Results({ data }: { data: HomeContent["results"] }) {
     (c) => showPlaceholders || ![c.client, c.challenge, c.result].some((v) => isPlaceholder(v)),
   );
 
+  const columns = data.stats.length === 3 ? "lg:grid-cols-3" : data.stats.length === 2 ? "sm:grid-cols-2" : "grid-cols-2 lg:grid-cols-4";
+
   return (
     <section id="results" aria-labelledby="results-title" className="section-pad relative scroll-mt-24 overflow-hidden">
       <div aria-hidden="true" className="leak left-1/2 top-0 h-[480px] w-[720px] -translate-x-1/2 opacity-35" />
@@ -26,17 +28,18 @@ export function Results({ data }: { data: HomeContent["results"] }) {
           <SectionHeading id="results-title" eyebrow={data.eyebrow} title={data.heading} intro={data.intro} />
         )}
 
-        <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-[24px] border border-line bg-line lg:mt-20 lg:grid-cols-4">
+        <dl className={`mt-14 grid gap-px overflow-hidden rounded-[24px] border border-line bg-line lg:mt-20 ${columns}`}>
           {data.stats.map((s, i) => (
             <div key={s.label} data-reveal style={{ "--i": i } as React.CSSProperties} className="flex flex-col-reverse justify-end bg-ink-950 p-6 sm:p-8 lg:p-10">
               <dt className="mt-3 text-small text-body">{s.label}</dt>
-              <dd className="text-gradient font-display text-[clamp(2.5rem,1.6rem+3.4vw,4.5rem)] font-semibold leading-none tracking-[-0.04em]">
+              <dd className={`text-gradient font-display font-semibold tracking-[-0.04em] ${data.stats.length > 3 ? "text-[clamp(2.5rem,1.6rem+3.4vw,4.5rem)] leading-none" : "text-[clamp(2.25rem,1rem+2.25vw,3.25rem)] leading-[1.2]"}`}>
                 {s.countTo ? <CountUp to={s.countTo} prefix={s.prefix} suffix={s.suffix} /> : s.value}
               </dd>
             </div>
           ))}
         </dl>
 
+        {cases.length ? (
         <ul className="mt-6 grid gap-4 md:grid-cols-3 lg:gap-5">
           {cases.map((c, i) => (
             <li
@@ -77,6 +80,7 @@ export function Results({ data }: { data: HomeContent["results"] }) {
             </li>
           ))}
         </ul>
+        ) : null}
         <p className="mt-8 text-micro text-meta">{data.footnote}</p>
       </div>
     </section>

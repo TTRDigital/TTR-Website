@@ -3,17 +3,15 @@ import { ArrowRight, Check } from "lucide-react";
 import type { HomeContent } from "@/lib/content";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-/* Platform positions around the central node, in % of the square. */
-const spots = [
-  { x: 50, y: 9 },
-  { x: 88, y: 30 },
-  { x: 88, y: 70 },
-  { x: 50, y: 91 },
-  { x: 12, y: 70 },
-  { x: 12, y: 30 },
-];
+/* Platform positions around the central node, in % of the square: evenly spaced, the first at the top. */
+const spotsFor = (count: number) =>
+  Array.from({ length: count }, (_, i) => {
+    const angle = ((i * 360) / count - 90) * (Math.PI / 180);
+    return { x: Math.round(50 + 40 * Math.cos(angle)), y: Math.round(50 + 41 * Math.sin(angle)) };
+  });
 
 export function SearchEverywhere({ data }: { data: HomeContent["searchEverywhere"] }) {
+  const spots = spotsFor(data.platforms.length);
   return (
     <section aria-labelledby="se-title" className="section-pad relative overflow-hidden">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-dots opacity-50 [mask-image:radial-gradient(60%_60%_at_70%_50%,#000,transparent)]" />
@@ -134,7 +132,7 @@ export function SearchEverywhere({ data }: { data: HomeContent["searchEverywhere
                 <li
                   key={p}
                   className="absolute -translate-x-1/2 -translate-y-1/2"
-                  style={{ left: `${spots[i % spots.length].x}%`, top: `${spots[i % spots.length].y}%` }}
+                  style={{ left: `${spots[i].x}%`, top: `${spots[i].y}%` }}
                 >
                   <span className="se-node block" style={{ "--i": i } as React.CSSProperties}>
                     <span className="se-float flex items-center gap-2 whitespace-nowrap rounded-full border border-line-strong bg-ink-850/95 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.8)] px-3 py-1.5 text-micro font-medium text-hi sm:px-4 sm:py-2 sm:text-small" style={{ animationDelay: `${i * -0.9}s` }}>

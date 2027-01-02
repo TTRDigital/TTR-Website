@@ -53,7 +53,7 @@ export const siteSettings = defineType({
     defineField({ name: "postalCode", type: "string", group: "contact" }),
     defineField({ name: "hoursText", title: "Hours", type: "string", group: "contact" }),
     defineField({ name: "mapsUrl", title: "Google Maps link", type: "url", group: "contact", description: "Your Google Business Profile or a Maps search link." }),
-    defineField({ name: "foundedYear", title: "Year founded", type: "number", group: "trust" }),
+    defineField({ name: "foundedYear", title: "Year founded", type: "number", group: "trust", deprecated: { reason: "The site no longer shows a year." }, readOnly: true }),
     defineField({ name: "googleRating", title: "Google rating", type: "string", group: "trust", description: "For example 4.9. Leave empty to hide." }),
     defineField({ name: "reviewCount", title: "Number of Google reviews", type: "string", group: "trust" }),
     defineField({
@@ -425,8 +425,9 @@ export const testimonial = defineType({
     defineField({ name: "company", type: "string" }),
     defineField({ name: "order", type: "number" }),
     defineField({ name: "stats", type: "array", of: [{ type: "stat" }] }),
+    defineField({ name: "show", title: "Show on site", type: "boolean", initialValue: false, description: "Switch on only with the client's yes." }),
   ],
-  preview: { select: { title: "name", subtitle: "quote" }, prepare: ({ title, subtitle }) => ({ title: title ?? "Unnamed client", subtitle }) },
+  preview: { select: { title: "name", quote: "quote", show: "show" }, prepare: ({ title, quote, show }) => ({ title: title ?? "Unnamed client", subtitle: `${show ? "Shown" : "Hidden"}: ${quote ?? ""}` }) },
 });
 
 export const caseStudy = defineType({
@@ -441,11 +442,12 @@ export const caseStudy = defineType({
     defineField({ name: "industry", title: "Client type", type: "string" }),
     defineField({ name: "challenge", type: "string" }),
     defineField({ name: "result", type: "string" }),
-    defineField({ name: "attribution", title: "Source of the result", type: "string", description: "For example: Chris Aaron, CEO." }),
+    defineField({ name: "attribution", title: "Source of the result", type: "string", description: "For example: the owner's name and role." }),
     defineField({ name: "services", type: "array", of: [{ type: "reference", to: [{ type: "service" }] }] }),
     defineField({ name: "order", type: "number" }),
+    defineField({ name: "show", title: "Show on site", type: "boolean", initialValue: false, description: "Switch on only with the client's yes and a current source." }),
   ],
-  preview: { select: { title: "client", subtitle: "industry" } },
+  preview: { select: { title: "client", industry: "industry", show: "show" }, prepare: ({ title, industry, show }) => ({ title, subtitle: `${show ? "Shown" : "Hidden"}: ${industry ?? ""}` }) },
 });
 
 export const faq = defineType({

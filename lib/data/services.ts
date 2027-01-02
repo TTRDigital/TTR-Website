@@ -21,7 +21,6 @@ export type ServicePage = {
   process: Step[];
   proof: {
     stats?: { value: string; label: string }[];
-    testimonialIndex?: number;
     placeholder?: string;
   };
   audiences: { dental: string; homeServices: string; other: string };
@@ -38,7 +37,7 @@ export const servicePages: ServicePage[] = [
     seo: {
       title: "Local SEO Services | TTR Digital Marketing",
       description:
-        "Local SEO that gets your business into Google search and the map pack, then turns that traffic into calls. Free SEO audit from our team.",
+        "Local SEO that works on your place in Google search and the map results, so more people nearby can find and call you. Free SEO audit from our team.",
     },
     eyebrow: "Local SEO",
     heading: "SEO that puts you in front of local customers ready to call.",
@@ -58,7 +57,7 @@ export const servicePages: ServicePage[] = [
         heading: "Why local SEO pays off",
         paragraphs: [
           "Most people pick a business from the top few results or the three listings in the map pack. If you are not there, you are invisible to them. Unlike ads, you do not pay for each visit, and good rankings keep working month after month. That is why SEO often becomes the lowest cost source of leads over time.",
-          "It is not instant. Most businesses see movement in the first few months and steadier growth after that. Many of our clients run Google Ads at the same time, so the phone rings while organic rankings build.",
+          "It is not instant. Expect a few months before you see movement, and longer for steady growth. Some of our clients run Google Ads at the same time, so the phone rings while organic rankings build.",
         ],
       },
       {
@@ -82,15 +81,11 @@ export const servicePages: ServicePage[] = [
       { title: "Measure and adjust", text: "We track calls, forms and rankings, then adjust the plan every month based on what works." },
     ],
     proof: {
-      stats: [
-        { value: "411%", label: "more organic traffic, year over year, for one SEO client" },
-        { value: "688%", label: "more keywords ranking in Google's top 10" },
-      ],
-      testimonialIndex: 0,
+      placeholder: "[CLIENT RESULT]",
     },
     audiences: {
-      dental: "Rank for searches like \"dentist near me\", \"emergency dentist\" and the treatments you want more of, from implants to Invisalign.",
-      homeServices: "Win the map pack in your service area for urgent searches like \"AC repair near me\" or \"emergency plumber\".",
+      dental: "Work on your place in searches like \"dentist near me\", \"emergency dentist\" and the treatments you want more of, from implants to Invisalign.",
+      homeServices: "Work on your place in the map results for urgent searches like \"AC repair near me\" or \"emergency plumber\".",
       other: "Any local business that depends on calls, forms or bookings from people nearby.",
     },
     related: ["search-everywhere-optimization", "google-ads", "website-design"],
@@ -98,7 +93,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "How long does SEO take to work?",
         answer:
-          "Most businesses start to see movement within the first few months, with steadier growth after that. It depends on your competition, your site and how much work is needed up front.",
+          "SEO usually takes a few months to show movement, and longer to show steady growth. It depends on your competition, your site and how much work is needed up front.",
       },
       {
         question: "What is the difference between SEO and Google Ads?",
@@ -135,20 +130,20 @@ export const servicePages: ServicePage[] = [
     seo: {
       title: "Search Everywhere Optimization: Google + AI Search | TTR",
       description:
-        "Get found and recommended in Google, Maps, AI Overviews, ChatGPT, Gemini and Perplexity. Search Everywhere Optimization from TTR.",
+        "Help Google, Maps, AI Overviews, ChatGPT and Gemini find and understand your business. Search Everywhere Optimization from TTR.",
     },
     eyebrow: "AI search and SEO",
-    heading: "Be the business Google, Maps and AI tools recommend.",
+    heading: "Help Google, Maps and AI tools find and understand your business.",
     intro:
-      "Search Everywhere Optimization makes your business easy to find and easy to recommend wherever people search: Google, Google Maps, YouTube and AI tools like ChatGPT, Gemini, Perplexity and Google's AI Overviews. It is for local businesses that want to show up when a customer asks \"who is the best near me?\", not only when they type a keyword.",
+      "Search Everywhere Optimization makes your business easy to find and easy to recommend wherever people search: Google, Google Maps, YouTube and AI tools like ChatGPT, Gemini and Google's AI Overviews. It is for local businesses that want to show up when a customer asks \"who is the best near me?\", not only when they type a keyword.",
     mockup: "ai-answer",
     included: [
-      { title: "AI visibility check", text: "We ask the major AI tools the questions your customers ask and record who gets recommended today." },
+      { title: "AI visibility check", text: "We ask ChatGPT and Google's AI the questions your customers ask and record who gets recommended today." },
       { title: "Answer-first pages", text: "We rewrite key pages so they answer common questions directly, in a way AI tools can understand and quote." },
       { title: "Structured data", text: "Schema markup that tells search engines exactly who you are, what you do and where you work." },
       { title: "Consistent business details", text: "Your name, address, phone and hours made consistent across maps, directories and profiles." },
       { title: "Reviews and mentions", text: "A plan to grow reviews and earn mentions on trusted local sites, two signals AI tools lean on heavily." },
-      { title: "Monthly visibility tracking", text: "We re-test your key questions every month and report where you show up and where you do not yet." },
+      { title: "Visibility tracking", text: "We test your key questions again and report where you show up and where you do not yet." },
     ],
     sections: [
       {
@@ -167,7 +162,7 @@ export const servicePages: ServicePage[] = [
       {
         heading: "How we measure it",
         paragraphs: [
-          "Rankings alone do not show AI visibility. We keep a list of the questions your customers really ask, test them in the major AI tools every month and track how often your business appears, right next to your Google rankings, calls and leads.",
+          "Rankings alone do not show AI visibility. We keep a list of the questions your customers really ask, test them in ChatGPT and Google's AI and track how often your business appears, right next to your Google rankings, calls and leads.",
         ],
       },
     ],
@@ -175,7 +170,7 @@ export const servicePages: ServicePage[] = [
       { title: "Find the gaps", text: "We test the questions your customers ask and see who gets recommended today, and why." },
       { title: "Make your site easy to quote", text: "We rewrite key pages with direct answers, FAQs and structured data." },
       { title: "Build trust signals", text: "Reviews, citations, mentions and consistent details tell every platform you are legitimate." },
-      { title: "Track and expand", text: "We re-check visibility every month and add new questions and topics as you grow." },
+      { title: "Track and expand", text: "We check visibility again and add new questions and topics as you grow." },
     ],
     proof: { placeholder: "[CLIENT RESULT]" },
     audiences: {
@@ -198,17 +193,17 @@ export const servicePages: ServicePage[] = [
       {
         question: "How do you measure AI search visibility?",
         answer:
-          "We regularly test the questions your customers ask in the major AI tools and track how often your business appears, alongside normal Google rankings and leads.",
+          "We regularly test the questions your customers ask in ChatGPT and Google's AI and track how often your business appears, alongside normal Google rankings and leads.",
       },
       {
         question: "Which AI tools do you focus on?",
         answer:
-          "Google's AI Overviews, ChatGPT, Gemini and Perplexity, plus Google Maps and classic search. They overlap a lot, so the same work helps across all of them.",
+          "Google's AI Overviews, ChatGPT and Gemini, plus Google Maps and classic search. They overlap a lot, so the same work helps across all of them.",
       },
       {
         question: "How long until AI tools mention my business?",
         answer:
-          "It varies. AI tools update at different speeds and some rely on data that refreshes over weeks or months. We track progress monthly and start with the fixes that help everywhere, like clear pages, reviews and consistent details.",
+          "It varies. AI tools update at different speeds and some rely on data that refreshes over weeks or months. We track progress and start with the fixes that help everywhere, like clear pages, reviews and consistent details.",
       },
       {
         question: "Do I still need regular SEO?",
@@ -257,7 +252,7 @@ export const servicePages: ServicePage[] = [
       {
         heading: "Ads and SEO work better together",
         paragraphs: [
-          "Ads bring leads now. SEO lowers your cost per lead over time. Many clients run both, using ad data to learn which searches turn into the best customers, then going after those same searches with SEO.",
+          "Ads bring leads now. SEO lowers your cost per lead over time. Some clients run both, using ad data to learn which searches turn into the best customers, then going after those same searches with SEO.",
         ],
       },
     ],
@@ -422,7 +417,7 @@ export const servicePages: ServicePage[] = [
       {
         heading: "Built for search from the start",
         paragraphs: [
-          "Every site we build has clean structure, page titles, schema markup and internal links, so it is ready for SEO and AI search on launch day. If you are replacing an old site, we map every old page to its new home and set up redirects so you keep the rankings you have earned.",
+          "Every site we build has clean structure, page titles, schema markup and internal links, so it is ready for SEO and AI search on launch day. If you are replacing an old site, we map every old page to its new home and set up redirects so Google and your visitors can find the new pages.",
         ],
       },
       {
@@ -437,7 +432,7 @@ export const servicePages: ServicePage[] = [
       { title: "Design", text: "We design the look on mobile first, then desktop, and refine it with your feedback." },
       { title: "Write", text: "We write clear copy for each page and send it to you for review." },
       { title: "Build and connect", text: "We build the site, connect forms and tracking and test on every device." },
-      { title: "Launch and grow", text: "We launch with redirects in place so you keep your rankings, then keep improving." },
+      { title: "Launch and grow", text: "We launch with your old pages sent to the new ones, then keep improving." },
     ],
     proof: { placeholder: "[CLIENT RESULT]" },
     audiences: {
@@ -448,8 +443,9 @@ export const servicePages: ServicePage[] = [
     related: ["seo", "google-ads", "gohighlevel-crm"],
     faqs: [
       {
-        question: "Can you redesign my current site without losing rankings?",
-        answer: "Yes. We map every old page to its new home and set up redirects, so search engines and visitors land in the right place.",
+        question: "Will a new website hurt my Google rankings?",
+        answer:
+          "It can, for a while. Google has to read the new site, and some pages may drop before they recover. Before launch we list your old pages and send each one to the closest new page. We can't promise there won't be a dip.",
       },
       {
         question: "Will I be able to edit the site myself?",
@@ -468,7 +464,7 @@ export const servicePages: ServicePage[] = [
         question: "Can you build landing pages for my ads?",
         answer: "Yes. We build fast, focused landing pages for Google Ads and Meta Ads offers, with tracking and CRM forms included.",
       },
-      { question: "Who owns the website?", answer: "You do. The site, its content and its domain belong to your business." },
+      { question: "Who owns the website?", answer: "You do, once it's paid for. That covers the site, its content and its design." },
     ],
     formService: "Website Design",
   },

@@ -1,6 +1,7 @@
 import "server-only";
 
 import { draftMode } from "next/headers";
+import { withCurrentWording } from "@/lib/current-wording";
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET ?? "production";
@@ -31,6 +32,8 @@ async function draftsOn(): Promise<boolean> {
  *   /api/revalidate can refresh content on publish.
  * - Never throws: returns null on any failure so pages fall back to
  *   lib/content.ts defaults and the site keeps working.
+ * - Earlier default wording still stored in the studio comes back as the
+ *   current wording (lib/current-wording.ts).
  */
 export async function sanityFetch<T>(
   query: string,
@@ -59,7 +62,7 @@ export async function sanityFetch<T>(
       return null;
     }
     const json = (await res.json()) as { result?: T };
-    return json.result ?? null;
+    return withCurrentWording(json.result ?? null);
   } catch (error) {
     console.warn("[sanity] fetch failed, using fallbacks", error);
     return null;

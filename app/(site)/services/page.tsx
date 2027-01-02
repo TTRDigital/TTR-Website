@@ -21,7 +21,7 @@ export const metadata: Metadata = pageMetadata({
 
 const why = [
   { icon: Layers, title: "One team, one system", text: "SEO, ads, your website, your CRM and AI agents work together instead of in separate silos." },
-  { icon: BarChart3, title: "Reporting on real outcomes", text: "We report calls, leads and booked jobs in plain English, not just clicks and impressions." },
+  { icon: BarChart3, title: "Focused on real outcomes", text: "We plan the work around calls, leads and booked jobs, not just clicks and impressions." },
   { icon: Sparkles, title: "Built for AI search", text: "Every plan helps you show up in Google and in AI answers like ChatGPT, Gemini and AI Overviews." },
   { icon: Zap, title: "Fast follow up included", text: "We connect every channel to instant follow up, so the leads you pay for do not go cold." },
 ];

@@ -33,7 +33,12 @@ export function IndustryTemplate({ page, settings, services, testimonials }: Pro
         breadcrumbs={[{ name: page.name, href: `/${page.slug}` }]}
         eyebrow={page.eyebrow}
         title={page.heading}
-        intro={<p>{page.intro}</p>}
+        intro={
+          <>
+            <p>{page.intro}</p>
+            {page.clients ? <p className="mt-4 text-hi">{page.clients}</p> : null}
+          </>
+        }
         actions={
           <>
             <Button href="#audit" size="lg" magnetic track="audit_cta_click">
@@ -100,7 +105,7 @@ export function IndustryTemplate({ page, settings, services, testimonials }: Pro
         <section aria-labelledby="trades-title" className="relative pb-16 lg:pb-24">
           <div className="container-page">
             <h2 id="trades-title" data-reveal className="font-sans text-micro font-medium uppercase tracking-[0.18em] text-meta">
-              Trades we work with
+              Trades this can fit
             </h2>
             <ul className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[20px] border border-line bg-line sm:grid-cols-4">
               {page.trades.map((t, i) => (

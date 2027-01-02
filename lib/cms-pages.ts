@@ -41,21 +41,21 @@ type SanityService = Partial<{
   process: Partial<Step>[];
   audiences: Partial<{ dental: string; homeServices: string; other: string }>;
   related: (string | null)[];
-  proofStats: { value: string; label: string }[];
-  proofTestimonial: { quote: string; name?: string; role?: string; company?: string } | null;
+  proofStats: { value: string; label: string; show?: boolean }[];
+  proofTestimonial: { quote: string; name?: string; role?: string; company?: string; show?: boolean } | null;
   proofResult: string;
   faqs: Partial<Faq>[];
   seo: Partial<{ title: string; description: string }>;
 }>;
 
-export async function getServicePageData(slug: string, fallbackTestimonials: Testimonial[]): Promise<ServicePageData | null> {
+export async function getServicePageData(slug: string): Promise<ServicePageData | null> {
   const base = getServicePage(slug);
   if (!base) return null;
   const doc = await sanityFetch<SanityService | null>(
     `*[_type == "service" && slug.current in $slugs][0]{
       title, eyebrow, heading, intro, mockup, included, body, process, audiences,
       "related": related[]->slug.current,
-      proofStats, "proofTestimonial": proofTestimonial->{quote, name, role, company},
+      proofStats, "proofTestimonial": proofTestimonial->{quote, name, role, company, show},
       proofResult, faqs, seo
     }`,
     { slugs: [slug, ...legacySlugs(slug)] },
@@ -63,7 +63,6 @@ export async function getServicePageData(slug: string, fallbackTestimonials: Tes
   );
   const d = doc ?? {};
   const related = (d.related ?? []).map((r) => (r ? canonical(r) : null)).filter((r): r is string => !!r && r !== slug);
-  const fallbackTestimonial = base.proof.testimonialIndex !== undefined ? (fallbackTestimonials[base.proof.testimonialIndex] ?? null) : null;
   const t = d.proofTestimonial;
   return {
     ...base,
@@ -82,14 +81,14 @@ export async function getServicePageData(slug: string, fallbackTestimonials: Tes
     },
     related: pickList(related, base.related),
     proof: {
-      stats: pickList((d.proofStats ?? []).filter((s) => s?.value && s?.label), base.proof.stats ?? []),
+      stats: pickList((d.proofStats ?? []).filter((s) => s?.show && s.value && s.label), base.proof.stats ?? []),
       placeholder: pick(d.proofResult, base.proof.placeholder ?? ""),
     },
     faqs: pickList(faqs(d.faqs), base.faqs),
     body: Array.isArray(d.body) && d.body.length ? d.body : null,
-    testimonial: t?.quote
+    testimonial: t?.show && t.quote
       ? { quote: t.quote.replace(/(\d+)-(\d+)/g, "$1 to $2"), name: t.name ?? null, role: t.role ?? null, company: t.company ?? null }
-      : fallbackTestimonial,
+      : null,
   };
 }
 
