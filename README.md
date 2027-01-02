@@ -63,7 +63,7 @@ Without the secret the route answers `503` and the site keeps its 5 minute refre
 
 ## Leads (TTR OS)
 
-The form posts to `/api/lead`. It checks the fields, the hidden honeypot, the time taken to fill the form, the optional reCAPTCHA and a per-IP limit, then sends the lead to TTR OS (`lib/ttr-os.ts`): a form post to `https://portal.ttrdigitalmarketing.com/api/site/form`, signed with the site's form secret (the TTR-4129 contract, the same as the agency's client sites). TTR OS keeps the lead, sends the team's alerts and answers what it did. The visitor sees the thank-you page only when TTR OS kept it (`{ ok: true, delivered: true }`, which also fires the `generate_lead` conversion); otherwise the form asks them to call. Nothing goes to GoHighLevel any more (TTR-4581, Jan 2027).
+The form posts to `/api/lead`. It checks the fields, the hidden honeypot, the time taken to fill the form, the optional reCAPTCHA and a per-IP limit, then sends the lead to TTR OS (`lib/ttr-os.ts`): a form post to `https://portal.ttrdigitalmarketing.com/api/site/form`, signed with the site's form secret (the TTR-4129 contract, the same as the agency's client sites). TTR OS keeps the lead, sends the team's alerts and answers what it did. The visitor sees the thank-you page only when TTR OS kept it (`{ ok: true, delivered: true }`, which also fires the `generate_lead` conversion); otherwise the form asks them to call. A press on the button before the page's scripts have loaded is held and sent once they are there (`lib/early-form.ts`); after 15 seconds of waiting the form shows the phone number. Nothing goes to GoHighLevel any more (TTR-4581, Jan 2027).
 
 - `TTR_FORM_SECRET` (Vercel, Production and Preview): the form secret made on the TTR OS side. Without it the route answers "please call" and logs which setting is missing.
 - `TTR_SITE_KEY` (optional): the TTR OS site key; the default is the tracker's public key (`lib/ttr-os.ts` `SITE_KEY`).
@@ -83,7 +83,7 @@ Only text a lead whose record shows the matching consent: service texts need ser
 
 The legal pages are `/privacy-policy` (`/privacy` redirects there) and `/terms`; their text is in Studio > Pages and was written by `scripts/a2p-legal-pages.mjs`. The legal entity name, `TTR Digital Marketing LLC`, is `legalName` in `lib/site.ts` and shows in the footer, on the contact page and in the schema.
 
-**Human check (Google reCAPTCHA v2, "I'm not a robot" checkbox).** Every form shows the checkbox under the fields (the compact version on small phones). The form will not send until it is ticked, and the server confirms each tick with Google before a lead is sent. A missing or rejected tick is blocked and the visitor is asked to tick again or call. If Google cannot be reached, or the secret key is wrong, leads are still delivered (flagged `suspected-spam`) so nothing is lost. Blocked attempts are logged in Vercel as `[lead] Blocked by reCAPTCHA`.
+**Human check (Google reCAPTCHA v2, "I'm not a robot" checkbox).** Every form shows the checkbox under the fields (the compact version on small phones). The form will not send until it is ticked, and the server confirms each tick with Google before a lead is sent. A missing or rejected tick is blocked and the visitor is asked to tick again or call. If Google cannot be reached, or the secret key is wrong, leads are still delivered (with a note in `spam_check`) so nothing is lost. Blocked attempts are logged in Vercel as `[lead] Blocked by reCAPTCHA`.
 
 Setup:
 
@@ -92,9 +92,9 @@ Setup:
 3. In the reCAPTCHA admin console (google.com/recaptcha/admin), the key's **Domains** must include `ttrdigitalmarketing.com` (covers www) and `ttr-website-nu.vercel.app`.
 4. Open `/api/status` on the live site: `captcha.active: true` means it is enforcing.
 
-**Spam handling.** A submission is dropped only when both spam signals agree: the hidden field is filled *and* it was sent in under 2.5 seconds. With just one signal (browser autofill can fill hidden fields, and some people type fast) the lead is still delivered, with the tag `suspected-spam` and a `spam_check` field saying why. Every drop and delivery is logged in Vercel (Logs, search `[lead]`).
+**Spam handling.** Only what a bot does is refused: a filled hidden field, or a web address as the name. The visitor is then asked to call, never told that we got it. Everything a person could have written goes to TTR OS, which screens every message itself. Where the site is unsure, the field `spam_check` on the lead says why: sent in under 2.5 seconds, Google could not be reached, or words that sellers often use (`lib/spam.ts`). A real customer can carry such a note, so never hide or skip leads because of it. Every refusal and delivery is logged in Vercel (Logs, search `[lead]`).
 
-If both are set, both run and the lead counts as saved when either succeeds. With neither set, the form still shows success and the server logs a warning, but leads are not saved anywhere. If every configured delivery fails (after one retry), the visitor sees a message asking them to call.
+A message over 2,000 characters goes in two fields, `message` and `message_rest`, because TTR OS keeps 2,000 of each. If TTR OS doesn't say that it kept the lead (one more try when it is busy or out of reach), the visitor is asked to call.
 
 ## Analytics
 
