@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { leadSchema } from "@/lib/lead";
 import { MIN_FILL_MS } from "@/lib/lead-options";
-import { ghlConfig, ghlWebhookUrl, sendLeadToGhl, sendLeadToWebhook } from "@/lib/ghl";
+import { sendToTtrOs, ttrOsSettings } from "@/lib/ttr-os";
+import { SMS_CONSENT, SMS_CONSENT_VERSION } from "@/lib/sms-consent";
 import { recaptchaSecret, verifyRecaptcha } from "@/lib/recaptcha";
 import { pitchVerdict } from "@/lib/spam";
 
@@ -94,32 +95,62 @@ export async function POST(request: Request) {
         ? `suspect: ${captchaNote}`
         : "ok";
 
-  const webhookUrl = ghlWebhookUrl();
-  const cfg = ghlConfig();
-  if (!webhookUrl && !cfg) {
-    console.warn(
-      "[lead] No delivery configured. Lead accepted but NOT sent anywhere. Add GHL_WEBHOOK_URL (or GHL_LOCATION_ID + GHL_API_KEY) in Vercel.",
-    );
-    return NextResponse.json({ ok: true, delivered: false });
+  // Every lead goes to TTR OS, signed with the site's form secret (TTR-4581, Jan 2027: no GoHighLevel copy). TTR OS keeps it,
+  // sends the team's alerts and answers what it did; "delivered" means TTR OS kept it. The form carries data-ttr-skip, so the
+  // tracker doesn't file the same lead a second time.
+  const { settings, missing } = ttrOsSettings();
+  if (!settings) {
+    console.error(`[lead] Not sent: ${missing.join(" and ")} is not set in Vercel. The visitor was asked to call.`);
+    return NextResponse.json({ ok: false, error: "We could not send your request. Please call us instead." }, { status: 502 });
   }
-
-  // Webhook and API run side by side; the lead counts as saved if either works.
-  const jobs: { name: string; run: Promise<unknown> }[] = [];
-  if (webhookUrl) jobs.push({ name: "webhook", run: sendLeadToWebhook(webhookUrl, lead, meta, spamCheck) });
-  if (cfg) jobs.push({ name: "api", run: sendLeadToGhl(cfg, lead, meta, spamCheck) });
-  const results = await Promise.allSettled(jobs.map((j) => j.run));
-  results.forEach((r, i) => {
-    if (r.status === "rejected") console.error(`[lead] GoHighLevel ${jobs[i].name} delivery failed`, r.reason);
-  });
-
-  if (results.some((r) => r.status === "fulfilled")) {
+  // The SMS consent record (Twilio A2P 10DLC) goes with the lead, as GoHighLevel had it: each opt-in apart, the exact wording
+  // agreed to, the version, and when, where and from which address (only when a box was ticked).
+  const service = lead.sms_consent_service === true, marketing = lead.sms_consent_marketing === true, anyConsent = service || marketing;
+  const fields: Record<string, string> = {
+    Business: lead.business,
+    Website: lead.website ?? "",
+    Service: lead.service,
+    "SMS consent (service)": service ? "yes" : "no",
+    "SMS consent (marketing)": marketing ? "yes" : "no",
+    "SMS consent version": lead.sms_consent_version || SMS_CONSENT_VERSION,
+    "SMS consent service text": service ? SMS_CONSENT.service : "",
+    "SMS consent marketing text": marketing ? SMS_CONSENT.marketing : "",
+    "SMS consent at": anyConsent ? meta.at : "",
+    "SMS consent page": anyConsent ? lead.page_url ?? "" : "",
+    "SMS consent IP": anyConsent ? ip : "",
+    "SMS consent browser": anyConsent ? meta.userAgent : "",
+  };
+  const message = [lead.message ?? "", captchaNote ? `(reCAPTCHA: ${captchaNote})` : ""].filter(Boolean).join("\n\n");
+  // A test from the agency's own address with [TEST] in it: TTR OS files it as a test and alerts nobody.
+  const test = /\[test\]/i.test(`${lead.name} ${lead.message ?? ""}`) && /@ttrdigitalmarketing\.com$/i.test(lead.email);
+  try {
+    const kept = await sendToTtrOs(
+      {
+        form: "Website form",
+        name: lead.name,
+        email: lead.email,
+        phone: lead.phone,
+        message,
+        fields,
+        page: lead.page_url || "https://www.ttrdigitalmarketing.com/",
+        referrer: lead.referrer,
+        landing: lead.landing_page,
+        possibleSpam: spamCheck !== "ok",
+        test,
+        ip,
+        userAgent: meta.userAgent,
+      },
+      settings,
+    );
     console.info(
-      "[lead] Delivered via",
-      jobs.filter((_, i) => results[i].status === "fulfilled").map((j) => j.name).join(" + "),
+      "[lead] Kept by TTR OS",
+      kept.outcome || "",
       `sms service=${lead.sms_consent_service ? "yes" : "no"} marketing=${lead.sms_consent_marketing ? "yes" : "no"}`,
       spamCheck === "ok" ? "" : `(${spamCheck})`,
     );
     return NextResponse.json({ ok: true, delivered: true });
+  } catch (err) {
+    console.error("[lead]", (err as Error).message);
   }
   // Nothing saved the lead. Tell the visitor so they can call instead of
   // believing a lost lead went through.

@@ -59,6 +59,9 @@ const nextConfig: NextConfig = {
   // Old WordPress URLs end in a slash. The redirects handle the slash
   // themselves so every old link reaches its new page in a single 301.
   skipTrailingSlashRedirect: true,
+  // The site's CSS (about 18 KB) goes in the page itself instead of two files that hold up the first paint
+  // (PageSpeed render-blocking on /home-services-marketing and the town pages; TTR-5660). Same styles.
+  experimental: { inlineCss: true },
   async redirects() {
     return redirects;
   },

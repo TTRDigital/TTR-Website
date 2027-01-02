@@ -1,3 +1,5 @@
+import { altFor } from "@/lib/seo-overrides";
+
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET ?? "production";
 
@@ -9,10 +11,12 @@ export function sanityImage(image: SanityImageRef | null | undefined) {
   const m = ref?.match(/^image-([a-f0-9]+)-(\d+)x(\d+)-(\w+)$/);
   if (!m || !projectId) return null;
   const [, id, w, h, ext] = m;
+  const url = `https://cdn.sanity.io/images/${projectId}/${dataset}/${id}-${w}x${h}.${ext}`;
   return {
-    url: `https://cdn.sanity.io/images/${projectId}/${dataset}/${id}-${w}x${h}.${ext}`,
+    url,
     width: Number(w),
     height: Number(h),
-    alt: image?.alt ?? "",
+    // A picture with no alt text of its own takes the one seo/overrides.json holds for it, if any.
+    alt: altFor(image?.alt, [url]),
   };
 }

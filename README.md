@@ -61,28 +61,15 @@ Pages refresh from Sanity every 5 minutes on their own. The webhook makes a publ
 
 Without the secret the route answers `503` and the site keeps its 5 minute refresh.
 
-## Leads (GoHighLevel)
+## Leads (TTR OS)
 
-The form posts to `/api/lead`. It checks the fields, the hidden honeypot, the time taken to fill the form and a per-IP limit, then delivers the lead in one or both of these ways.
+The form posts to `/api/lead`. It checks the fields, the hidden honeypot, the time taken to fill the form, the optional reCAPTCHA and a per-IP limit, then sends the lead to TTR OS (`lib/ttr-os.ts`): a form post to `https://portal.ttrdigitalmarketing.com/api/site/form`, signed with the site's form secret (the TTR-4129 contract, the same as the agency's client sites). TTR OS keeps the lead, sends the team's alerts and answers what it did. The visitor sees the thank-you page only when TTR OS kept it (`{ ok: true, delivered: true }`, which also fires the `generate_lead` conversion); otherwise the form asks them to call. Nothing goes to GoHighLevel any more (TTR-4581, Jan 2027).
 
-### Inbound webhook (`GHL_WEBHOOK_URL`)
-
-Every valid submission is POSTed as JSON to the GoHighLevel workflow webhook. Set the URL in Vercel as `GHL_WEBHOOK_URL`; it is not in the code because this repository is public and anyone with the URL could send fake leads. Fields sent:
-
-`source`, `submitted_at`, `name`, `first_name`, `last_name`, `email`, `phone` (E.164, e.g. `+17865550199`), `phone_raw`, `business_name`, `website`, `service_interest`, `message`, `tags` (`website-lead`, `service-<interest>`, the SMS tags below, plus `suspected-spam` when flagged), `spam_check` (`ok` or the reason), `page_url` (where the form was sent), `landing_page` (first page of the visit), `referrer`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `gclid`, `fbclid`, and the SMS consent fields below.
-
-In the workflow, map these to contact fields with "Create/Update Contact", then add your notifications.
-
-### API (`GHL_LOCATION_ID` + `GHL_API_KEY`, optional)
-
-1. Upserts the contact in GoHighLevel (API v2, `services.leadconnectorhq.com`) with source "Website form".
-2. Adds the tags `website-lead` and `service-<interest>`, for example `service-google-ads`. Existing tags are kept.
-3. Adds a note with the message, the page, the referrer and any UTM, gclid or fbclid values.
-
-To switch it on, add these in Vercel and redeploy:
-
-- `GHL_LOCATION_ID`: GoHighLevel > Settings > Business Profile > Location ID.
-- `GHL_API_KEY`: GoHighLevel > Settings > Private Integrations > create a token with the **contacts.write** scope.
+- `TTR_FORM_SECRET` (Vercel, Production and Preview): the form secret made on the TTR OS side. Without it the route answers "please call" and logs which setting is missing.
+- `TTR_SITE_KEY` (optional): the TTR OS site key; the default is the tracker's public key (`lib/ttr-os.ts` `SITE_KEY`).
+- The form has `data-ttr-skip`, so the TTR OS tracker doesn't file the same lead a second time.
+- Fields sent: name, email, phone, message, the page, the visit's first referrer and landing page (with any utm, gclid or fbclid codes), and as extra fields the business, website, service and the SMS consent record below. A message with `[TEST]` from an `@ttrdigitalmarketing.com` address is filed as a test and alerts nobody.
+- `GET /api/status` says whether TTR OS delivery is set up (names only, never values).
 
 ### SMS consent (Twilio A2P 10DLC)
 
@@ -90,11 +77,9 @@ Every form has two separate, optional SMS boxes, both unticked by default: **ser
 
 Each lead carries its consent record:
 
-- Tags: `sms-opt-in-service`, `sms-opt-in-marketing`, or `sms-no-consent` when neither box was ticked.
-- Webhook fields: `sms_consent_service` and `sms_consent_marketing` (`yes`/`no`), `sms_consent_service_text` and `sms_consent_marketing_text` (the exact wording agreed to, only for a ticked box), `sms_consent_version`, `sms_consent_at` (server time, ISO), `sms_consent_phone` (E.164), `sms_consent_page`, `sms_consent_ip`, `sms_consent_user_agent`. The time, phone, page, IP and browser fields are empty when neither box was ticked.
-- With the API option, the same record is written to the contact note.
+- Fields on the lead in TTR OS: SMS consent (service) and (marketing) (`yes`/`no`), the exact wording agreed to for each ticked box, the wording version, and when, on which page, from which IP and browser (empty when neither box was ticked).
 
-In GoHighLevel, map these fields to contact custom fields so the record is kept, and only send texts from workflows filtered on the matching tag: service texts need `sms-opt-in-service`, marketing texts need `sms-opt-in-marketing`. Contacts tagged `sms-no-consent` must not be texted. STOP and HELP are handled by the messaging system (GoHighLevel / Twilio), not this website.
+Only text a lead whose record shows the matching consent: service texts need service consent, marketing texts need marketing consent. A lead with neither must not be texted. STOP and HELP are handled by the messaging system (Twilio), not this website.
 
 The legal pages are `/privacy-policy` (`/privacy` redirects there) and `/terms`. The Privacy Policy's text is in `lib/data/privacy-policy.ts`: editing "Privacy Policy" in the studio changes nothing on the site. If you change what the site loads or where the forms send people's details, change that text in the same pull request. The Terms are in Studio > Pages and were written by `scripts/a2p-legal-pages.mjs`. The legal entity name, `TTR Digital Marketing LLC`, is `legalName` in `lib/site.ts` and shows in the footer, on the contact page and in the schema.
 
