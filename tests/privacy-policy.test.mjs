@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path/posix";
 import { PRIVACY_UPDATED, privacyIntro, privacyLines } from "../lib/data/privacy-policy.ts";
 import { legalBody } from "../lib/legal-text.ts";
 import { GA_ID } from "../lib/analytics.ts";
@@ -28,6 +29,33 @@ test("the policy names every outside service the site may load", () => {
     assert.ok(known, `${host} is allowed in next.config.ts: say what it does in lib/data/privacy-policy.ts, then add it here`);
     if (known[1]) assert.ok(text.includes(known[1]), `the policy doesn't name ${known[1]} (${host})`);
   }
+});
+
+test("the policy names everyone the form's details are sent to", () => {
+  // /api/lead and every file of ours that it uses. A new package could send too, so it has to be added here by hand.
+  const PACKAGES = ["next/server", "server-only", "node:crypto", "zod"];
+  const files = new Map();
+  const follow = (path) => {
+    if (files.has(path)) return;
+    const code = readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+    files.set(path, code);
+    for (const [, from] of code.matchAll(/(?:\bfrom|\bimport|\bimport\(|\brequire\()\s*["'`]([^"'`]+)["'`]/g)) {
+      if (/^(@\/|\.)/.test(from)) follow(`${from.startsWith("@/") ? from.slice(2) : join(dirname(path), from)}`.replace(/(\.ts)?$/, ".ts"));
+      else assert.ok(PACKAGES.includes(from), `${path} uses ${from}: if it sends form details, say to whom in lib/data/privacy-policy.ts, then add it here`);
+    }
+  };
+  follow("app/api/lead/route.ts");
+  assert.ok(files.has("lib/ttr-os.ts"));
+  for (const [path, code] of files) {
+    for (const [, host] of code.matchAll(/https?:\/\/([^\s"'`/]+)/g)) {
+      if (host === "www.ttrdigitalmarketing.com") continue; // this site
+      const known = NAMED.find(([re]) => re.test(host));
+      assert.ok(known?.[1] && text.includes(known[1]), `${path} has the address ${host}: say what it gets in lib/data/privacy-policy.ts, then add it above`);
+    }
+  }
+  const sent = privacyLines.find((line) => line.startsWith("When you press the button to send a form"));
+  assert.match(sent, /sends your details to TTR OS/);
+  assert.doesNotMatch(sent, /GoHighLevel/);
 });
 
 test("Google Analytics is described while it is on", () => {

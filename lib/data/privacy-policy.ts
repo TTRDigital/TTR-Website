@@ -5,7 +5,7 @@
  *
  * Formatting: "## " heading, "- " bullet, **bold**, [label](url). Change PRIVACY_UPDATED with the text.
  */
-export const PRIVACY_UPDATED = "December 27, 2026";
+export const PRIVACY_UPDATED = "January 2, 2027";
 
 export const privacySeo = {
   title: "Privacy Policy | TTR Digital Marketing",
@@ -23,7 +23,7 @@ export const privacyLines = [
   "- Your website address and any message you write, if you give them.",
   "- Your text message choices: whether you ticked the box for service messages, the box for marketing messages, or neither. When you tick a box, we also record the date and time, the page you were on, the phone number you entered, the exact consent wording and its version, and your IP address and browser type, as a record of your consent.",
   "- How you found us and where you sent the form: the page you sent it from, the first page you visited, the website that sent you, and any campaign tags in the link (such as UTM, gclid or fbclid values).",
-  "When you press the button to send a form, your details go to GoHighLevel, our customer relationship management system, and a copy goes to TTR OS, our own business software. TTR OS runs on hosting, database and AI services from other companies. We check forms for spam automatically, and a message that looks like spam may not reach us.",
+  "When you press the button to send a form, our website sends your details to TTR OS, our own business software, together with your IP address and browser type. TTR OS runs on hosting, database and AI services from other companies, and may pass your details on to service providers, such as those listed below. We check forms for spam automatically, and a message that looks like spam may not reach us.",
   "## Information collected automatically",
   "Like most websites, our servers and service providers receive basic technical data when you visit, such as your IP address, browser and device type, the pages you view and the time of your visit.",
   "## How we use your information",
@@ -39,7 +39,7 @@ export const privacyLines = [
   "Giving us your phone number on a form does not sign you up for text messages. We text you only if you tick a text message box, and only in the categories you tick.",
   "## Service providers that process your information",
   "We use these providers to run our website and business. They process information on our behalf and only as needed to provide their service to us, except that Google may also use information as described below this list:",
-  "- **GoHighLevel (LeadConnector):** our customer relationship management system. It stores form submissions and consent records and sends our emails and text messages.",
+  "- **GoHighLevel (LeadConnector):** a customer relationship management system. It received the details from our forms until January 2, 2027, and may still store them. We may also use it to send emails and text messages.",
   "- **Twilio:** delivers our text messages to mobile carriers.",
   "- **Vercel:** hosts this website and TTR OS, and provides Vercel Web Analytics and Speed Insights.",
   "- **Google reCAPTCHA:** the \"I'm not a robot\" check on our forms. It is subject to the [Google Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms).",
