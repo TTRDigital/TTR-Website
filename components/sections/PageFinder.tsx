@@ -17,6 +17,7 @@ const pages = [
   { href: "/services/ai-agents", title: "AI agents", hint: "Answer and book 24/7" },
   { href: "/dental-marketing", title: "Dental marketing", hint: "More new patients" },
   { href: "/home-services-marketing", title: "Home services marketing", hint: "More booked jobs" },
+  { href: "/day-spa-marketing", title: "Day spa marketing", hint: "Guests on your quiet days" },
   { href: "/about", title: "About TTR", hint: "Who we are" },
   { href: "/blog", title: "Blog", hint: "Guides and advice" },
   { href: "/contact", title: "Contact and free audit", hint: "Talk to us" },

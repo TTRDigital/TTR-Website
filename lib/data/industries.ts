@@ -17,6 +17,14 @@ export type IndustryPage = {
   systemIntro: string;
   system: { slug: string; why: string }[];
   trades?: { name: string; text: string }[];
+  /** Small heading over the trades grid. */
+  tradesHeading?: string;
+  /** Longer sections on what is particular to this kind of business. */
+  detail?: { eyebrow: string; heading: string; sections: { heading: string; paragraphs: string[] }[] };
+  /** Work we have done for clients of this kind. Facts only, no client names or numbers. */
+  experience?: { eyebrow: string; heading: string; text: string; items: string[] };
+  /** Line under "What working together looks like." Left out, the shared one shows. */
+  monthIntro?: string;
   month: Step[];
   proofPlaceholder: string;
   faqs: Faq[];
@@ -169,6 +177,151 @@ export const industryPages: IndustryPage[] = [
       },
     ],
     ctaHeading: "Ready to keep your crews busy?",
+  },
+  {
+    slug: "day-spa-marketing",
+    name: "Day spa marketing",
+    seo: {
+      title: "Day Spa Marketing Agency for Your Quiet Days | TTR",
+      description:
+        "Marketing for day spas and massage studios. Website, Google, ads, social and email, aimed at the days you still have room. Free audit.",
+    },
+    eyebrow: "Day spa marketing agency",
+    heading: "Day spa marketing for the days you still have room.",
+    intro:
+      "You probably don't need help selling a Saturday in December. A Tuesday afternoon in September is harder. We can run your website, Google listing, ads, posts and emails, and we start with the hours that you can still sell.",
+    mockup: "spa-week",
+    painsHeading: "Sound familiar?",
+    pains: [
+      { title: "Full weekends, empty weekdays", text: "Saturday is booked out. On Tuesday your therapists are waiting for guests." },
+      { title: "Deal guests who never return", text: "A discount site fills the room once. The next visit goes to whoever has the next deal." },
+      { title: "The same calls all day", text: "Are you open on the holiday? Do I need an appointment? How late can I cancel? The guest standing at the desk has to wait while someone answers." },
+      { title: "Posts, but no idea if they work", text: "The photos get likes. You can't tell if they bring in bookings." },
+    ],
+    detail: {
+      eyebrow: "What's different about a spa",
+      heading: "Six things to get right first.",
+      sections: [
+        {
+          heading: "Spend on the days that have room",
+          paragraphs: [
+            "Before we touch an ad, we ask which days and hours you can still sell. If Saturday is already full, you'd be paying for guests that you have to turn away.",
+            "So the quiet Tuesday gets the ad, the Monday email goes to people who've been before, and the weekend mostly sells itself.",
+          ],
+        },
+        {
+          heading: "Do the math before you run a deal",
+          paragraphs: [
+            "Say a $120 massage sells for $60, and the deal site keeps half. You get $30. If the therapist earns $45 for that hour, you've paid $15, plus the laundry, to meet one guest. If the therapist was on shift with nobody to see, the math looks better.",
+            "That can still be worth it if enough of them come back at full price. Put in your own numbers. If you can't tell who came back, start there, before the next deal.",
+          ],
+        },
+        {
+          heading: "Treat gift cards as two campaigns",
+          paragraphs: [
+            "The person who buys a gift card usually isn't the person who uses it. The first campaign sells the card before the holidays, Valentine's Day and Mother's Day.",
+            "The second is easy to forget. It brings the new guest in during a quiet week, and gives them a reason to come back once the card is spent.",
+          ],
+        },
+        {
+          heading: "Give one answer everywhere",
+          paragraphs: [
+            "Holiday hours, what a visit includes, how late someone can cancel. If your website says one thing and the front desk says another, a guest finds out at the door, and may write a review about it.",
+            "Put your rules on one written sheet, with a date on it. Then check the website, the Google listing, the posts and whoever answers the phone against it, above all before a holiday.",
+          ],
+        },
+        {
+          heading: "Be careful with photos",
+          paragraphs: [
+            "People come to you to be left alone, often in a robe. A photo with a stranger in the background can cost you more than it brings in.",
+            "Pictures of the rooms, taken in good light, are usually enough. Anyone who can be recognized in a picture should have agreed to it first.",
+          ],
+        },
+        {
+          heading: "Count what really happened",
+          paragraphs: [
+            "A gift card sold online is a sale. A question on the phone is an inquiry. A tap on Call in your Google listing is only a tap. It doesn't show whether anyone answered.",
+            "Whoever does your marketing, ask to see each one under its own name.",
+          ],
+        },
+      ],
+    },
+    systemHeading: "What we can run for your spa.",
+    systemIntro: "You don't need all six. Start with what guests already see: the Google listing, the website and the hours on both. We can also write and send emails to your past guests.",
+    system: [
+      { slug: "seo", why: "Show up on Google and on the map when someone nearby searches for a massage, a facial or a day spa." },
+      { slug: "website-design", why: "Prices, hours and rules that a guest can find on a phone in a few seconds, and an easy way to buy or book." },
+      { slug: "google-ads", why: "Search and video ads for people close enough to come, aimed at the visits you want more of." },
+      { slug: "meta-ads", why: "Facebook and Instagram ads for a weekday offer, a new treatment or a gift card, shown to people near you." },
+      { slug: "social-media-marketing", why: "Posts planned ahead, so that nobody at the desk has to think of one. You see each post before it goes out." },
+      { slug: "ai-agents", why: "An AI phone assistant for the questions you answer all day, set up with your own rules. For the rest, it tells callers how to reach you." },
+    ],
+    tradesHeading: "Who this is for",
+    trades: [
+      { name: "Day spas", text: "Massage, body and skin treatments under one roof." },
+      { name: "Massage studios", text: "A few rooms, and therapists' hours to fill." },
+      { name: "Facial and skin care", text: "Guests you'd like to see again in a month or so." },
+      { name: "Nails, brows and waxing", text: "Regulars, and the gaps between them." },
+    ],
+    experience: {
+      eyebrow: "Spa experience",
+      heading: "What we've done for day spas.",
+      text: "We've worked with a day spa since 2021, and we work with two today. We don't name them here. This is the work that we've done for one or both of them:",
+      items: [
+        "Websites, hosting and updates",
+        "Google search and Google listings",
+        "Facebook and Instagram posts",
+        "Email to past guests",
+        "Facebook and Instagram ads",
+        "Google and YouTube ads",
+        "Holiday and gift card campaigns",
+        "An AI phone assistant for common questions",
+      ],
+    },
+    monthIntro: "You tell us which days have room. We plan the month around them.",
+    month: [
+      { title: "Before the month", text: "You tell us what has room and what's changing. We plan posts, emails and ads around it." },
+      { title: "Your yes", text: "You see each post and email before it goes out, and you can change or stop any of them." },
+      { title: "Every week", text: "We look at what your ads cost and what came of them. Your budget changes only when you say so." },
+    ],
+    proofPlaceholder: "[DAY SPA CLIENT RESULT]",
+    faqs: [
+      {
+        question: "Do you work with medical spas?",
+        answer:
+          "This page is about day spas. A medical spa treats patients, so the rules on claims, photos and health information are stricter. If you run one, tell us when you call, because the work is planned differently.",
+      },
+      {
+        question: "What does day spa marketing cost?",
+        answer:
+          "It depends on how much you need. A massage studio with three rooms and a spa with twenty aren't the same job. After the free audit you get a plan and a quote, before you decide anything. Ad spend is separate, and you pay it straight to Google or Meta.",
+      },
+      {
+        question: "Do I have to sign a long contract?",
+        answer: "No. Our spa work runs month to month. The notice period is in the agreement, and we explain it before you sign.",
+      },
+      {
+        question: "Who owns the website, the ad accounts and the guest list?",
+        answer:
+          "The ad accounts and the guest list are yours. So is a website that we build for you, once it's paid for. Have that written into the agreement before you start, with us or with anyone else, and make sure that you can sign in to each one yourself.",
+      },
+      {
+        question: "Should I stop using Groupon?",
+        answer:
+          "Not before you've done the math. Take what you keep from each deal, subtract what the visit costs you, and look at how many of those guests came back at full price. If you don't know the last number, finding it out comes first.",
+      },
+      {
+        question: "Will it work with my booking software?",
+        answer:
+          "Tell us which one you use, and we'll check what it can do before we promise anything. At the least, your website, ads and emails can send guests straight to your booking page.",
+      },
+      {
+        question: "Most of our guests just walk in. How will we know what works?",
+        answer:
+          "You won't be able to trace every guest, and we won't pretend that you can. What can be counted is online bookings and gift cards, calls, and direction requests on Google, each on its own. Set those next to how busy the desk was on the same days last year.",
+      },
+    ],
+    ctaHeading: "Which days would you like to fill?",
   },
 ];
 
