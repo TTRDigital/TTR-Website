@@ -42,8 +42,8 @@ export type TtrOsLead = {
    *  ttr_u. TTR OS works out the source from them; the codes also go as f_utm_*, f_gclid and f_fbclid. */
   referrer?: string;
   landing?: string;
-  /** The spam filter was not sure. */
-  possibleSpam?: boolean;
+  /** Why this site was unsure about the message (empty: it wasn't). Goes as f_spam_check. */
+  spamCheck?: string;
   /** TTR OS files it as a test and alerts nobody. */
   test?: boolean;
   ip?: string;
@@ -52,9 +52,14 @@ export type TtrOsLead = {
 
 /** TTR OS keeps 2,000 characters of a field, and reads (and checks the signature on) the first 60,000 of the body. */
 const MAX_MESSAGE = 2000;
-const CUT = " [cut here: the email has the whole message]";
+const MORE = " [continues in the field message_rest]";
 
-const cutMessage = (s: string) => (s.length > MAX_MESSAGE ? s.slice(0, MAX_MESSAGE - CUT.length) + CUT : s);
+/** The form takes 3,000 characters, so a long message goes in two fields: nothing of it is lost. */
+const splitMessage = (s: string): Record<string, string> => {
+  if (s.length <= MAX_MESSAGE) return { f_message: s };
+  const at = MAX_MESSAGE - MORE.length;
+  return { f_message: s.slice(0, at) + MORE, f_message_rest: s.slice(at, at + MAX_MESSAGE) };
+};
 
 /** The campaign codes TTR OS reads from a form (f_<code>), the same list as the tracker's. */
 export const ATTRIBUTION_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid"] as const;
@@ -72,7 +77,7 @@ const webAddress = (v: string | undefined) => {
 /** A field label as a form key: "SMS consent (service)" -> "sms_consent_service". */
 const keyOf = (label: string) => label.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40) || "field";
 /** Keys the copy sets itself; a field with the same key never replaces them. */
-const OWN = new Set(["form", "name", "email", "phone", "message", "spam_check", "test", ...ATTRIBUTION_KEYS]);
+const OWN = new Set(["form", "name", "email", "phone", "message", "message_rest", "spam_check", "test", ...ATTRIBUTION_KEYS]);
 
 /** The exact text to send and sign. With these limits it stays under 60,000 characters in any script. */
 export function ttrOsBody(lead: TtrOsLead, key: string, now = Date.now()): string {
@@ -105,10 +110,10 @@ export function ttrOsBody(lead: TtrOsLead, key: string, now = Date.now()): strin
     f_name: lead.name.slice(0, 200),
     f_email: lead.email.slice(0, 254),
     f_phone: lead.phone.slice(0, 100),
-    f_message: cutMessage(lead.message),
+    ...splitMessage(lead.message),
     ...extra,
     ...codes,
-    ...(lead.possibleSpam ? { f_spam_check: "The website's filter was not sure about this message" } : {}),
+    ...(lead.spamCheck ? { f_spam_check: `The website was not sure about this message: ${lead.spamCheck}`.slice(0, 500) } : {}),
     ...(lead.test ? { f_test: "1" } : {}),
     // This site runs no BotID check: "unknown" is kept, tagged unverified and screened as usual.
     ttr_bot: "unknown",
@@ -125,8 +130,8 @@ export const ttrOsSignature = (body: string, secret: string) => createHmac("sha2
 /** TTR OS's own short words only: an answer must never carry a visitor's details into the log. */
 const word = (v: unknown) => (typeof v === "string" && /^[a-z0-9_]{1,40}$/i.test(v) ? v : "");
 
-/** What TTR OS did with a message it kept. whole: nothing was cut. "not_customer": it took it for a sales pitch and filed it apart. */
-export type Kept = { outcome: string; whole: boolean };
+/** What TTR OS did with a message it kept. "not_customer": it took it for a sales pitch and filed it apart. */
+export type Kept = { outcome: string };
 
 /**
  * Hands the lead to TTR OS, with one more try when it is busy, down or out of reach. A silent TTR OS gets no second
@@ -153,7 +158,7 @@ export async function sendToTtrOs(lead: TtrOsLead, { url, key, secret }: { url: 
         cache: "no-store",
       });
       const answer = ((await res.json().catch(() => null)) || {}) as { ok?: unknown; outcome?: unknown; reason?: unknown };
-      if (res.status === 200 && answer.ok === true) return { outcome: word(answer.outcome), whole: lead.message.length <= MAX_MESSAGE };
+      if (res.status === 200 && answer.ok === true) return { outcome: word(answer.outcome) };
       const words = [word(answer.outcome), word(answer.reason)].filter(Boolean).join(", ");
       why = `answered ${res.status}${words ? ` (${words})` : ""}`;
       if (res.status !== 429 && res.status < 500) break;

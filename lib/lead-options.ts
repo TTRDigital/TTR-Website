@@ -24,5 +24,5 @@ export const attributionKeys = [
 
 export const ATTRIBUTION_STORAGE_KEY = "ttr_attribution";
 
-/** Minimum time a human needs to fill the form. Faster submits are dropped as bots. */
+/** Minimum time a human needs to fill the form. Faster submits are delivered with a mark. */
 export const MIN_FILL_MS = 2500;
