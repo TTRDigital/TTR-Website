@@ -81,7 +81,7 @@ Each lead carries its consent record:
 
 Only text a lead whose record shows the matching consent: service texts need service consent, marketing texts need marketing consent. A lead with neither must not be texted. STOP and HELP are handled by the messaging system (Twilio), not this website.
 
-The legal pages are `/privacy-policy` (`/privacy` redirects there) and `/terms`; their text is in Studio > Pages and was written by `scripts/a2p-legal-pages.mjs`. The legal entity name, `TTR Digital Marketing LLC`, is `legalName` in `lib/site.ts` and shows in the footer, on the contact page and in the schema.
+The legal pages are `/privacy-policy` (`/privacy` redirects there) and `/terms`. The Privacy Policy's text is in `lib/data/privacy-policy.ts`: editing "Privacy Policy" in the studio changes nothing on the site. If you change what the site loads or where the forms send people's details, change that text in the same pull request. The Terms are in Studio > Pages and were written by `scripts/a2p-legal-pages.mjs`. The legal entity name, `TTR Digital Marketing LLC`, is `legalName` in `lib/site.ts` and shows in the footer, on the contact page and in the schema.
 
 **Human check (Google reCAPTCHA v2, "I'm not a robot" checkbox).** Every form shows the checkbox under the fields (the compact version on small phones). The form will not send until it is ticked, and the server confirms each tick with Google before a lead is sent. A missing or rejected tick is blocked and the visitor is asked to tick again or call. If Google cannot be reached, or the secret key is wrong, leads are still delivered (flagged `suspected-spam`) so nothing is lost. Blocked attempts are logged in Vercel as `[lead] Blocked by reCAPTCHA`.
 

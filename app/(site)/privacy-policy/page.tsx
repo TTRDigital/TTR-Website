@@ -1,23 +1,28 @@
-import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { getSiteSettings } from "@/lib/content";
-import { getCmsPage } from "@/lib/pages";
+import type { CmsPage } from "@/lib/pages";
+import { legalBody } from "@/lib/legal-text";
+import { PRIVACY_UPDATED, privacyIntro, privacyLines, privacySeo } from "@/lib/data/privacy-policy";
 import { LegalTemplate } from "@/components/sections/LegalTemplate";
 
 export const revalidate = 300;
 
-export async function generateMetadata(): Promise<Metadata> {
-  const page = await getCmsPage("privacy");
-  return pageMetadata({
-    title: page?.seo?.title ?? "Privacy Policy | TTR Digital Marketing",
-    description: page?.seo?.description ?? "How TTR Digital Marketing collects, uses and protects the information you share on our website.",
-    path: "/privacy-policy",
-    ogTitle: "Privacy Policy",
-    eyebrow: "Legal",
-  });
-}
+export const metadata = pageMetadata({
+  ...privacySeo,
+  path: "/privacy-policy",
+  ogTitle: "Privacy Policy",
+  eyebrow: "Legal",
+});
+
+const page: CmsPage = {
+  title: "Privacy Policy",
+  heading: "Privacy Policy",
+  intro: privacyIntro,
+  body: legalBody(privacyLines),
+  seo: privacySeo,
+  updatedAt: new Date(PRIVACY_UPDATED).toISOString(),
+};
 
 export default async function Page() {
-  const [page, settings] = await Promise.all([getCmsPage("privacy"), getSiteSettings()]);
-  return <LegalTemplate page={page} fallbackTitle="Privacy Policy" href="/privacy-policy" settings={settings} />;
+  return <LegalTemplate page={page} fallbackTitle="Privacy Policy" href="/privacy-policy" settings={await getSiteSettings()} />;
 }

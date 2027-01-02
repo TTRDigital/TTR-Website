@@ -3,6 +3,7 @@ import { sanityFetch } from "@/lib/sanity/fetch";
 import { getAllPosts } from "@/lib/blog";
 import { servicePages } from "@/lib/data/services";
 import { industryPages } from "@/lib/data/industries";
+import { PRIVACY_UPDATED } from "@/lib/data/privacy-policy";
 import { absoluteUrl } from "@/lib/site";
 
 export const revalidate = 3600;
@@ -55,7 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("/contact", at(stamps?.pages, "contact"), 0.7),
     entry("/blog", latest(...posts.map((p) => p.updatedAt ?? p.publishedAt)), 0.7, "weekly"),
     ...posts.map((p) => entry(`/blog/${p.slug}`, new Date(p.updatedAt ?? p.publishedAt), 0.6)),
-    entry("/privacy-policy", at(stamps?.pages, "privacy"), 0.2, "yearly"),
+    entry("/privacy-policy", new Date(PRIVACY_UPDATED), 0.2, "yearly"),
     entry("/terms", at(stamps?.pages, "terms"), 0.2, "yearly"),
   ];
 }
